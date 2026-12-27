@@ -1,0 +1,488 @@
+\section{Successive sections of the four-dimensional cube}
+\label{sec:four}
+
+We prove Proposition~\ref{prop:four}. At each of the first two
+regressors we must move the state far enough for the next
+transition while keeping two candidates $m\pm d$ for a single
+row indistinguishable through $x_4$. Several rows will share a
+common set of possible half-differences. This freedom lets us
+choose which row will contain the pair after seeing the third
+regressor.
+
+\subsection{The last two transitions}
+For $D=0$ the first disturbance suffices. Fix a controller and
+take $D>0$, $q=1/D$, $\tau=q^2$. In signed coordinates we
+will take $s=x_1$ positive. Let $B=A/D$, $U=u_1/D$ and write
+\[
+\begin{aligned}
+ z &= x_2/D   = Bs+U+q w_1,\\
+ v &= x_3/D^2 = Bz+u_2/D^2+\tau w_2,\\
+ y &= Bv+u_3/D^3,\qquad x_4=D^3 y+w_3 .
+\end{aligned}
+\]
+Each normalized input is fixed once the preceding states are fixed.
+We seek a pair $m\pm d$ in one row of $B$ such that
+\begin{equation}\label{eq:fourgoal}
+ d s=d z=d v=0,\qquad \on d\ge1,\qquad |d y|\ge16+q+\tau .
+\end{equation}
+Once $d$ annihilates $s,z,v$, the signs of $w_3$ can give
+$D|d x_4|=D^4|d y|+D\on d$. The final choice of row and disturbance
+gives a peak of at least $1+D|d x_4|$ by the argument following
+\eqref{eq:pair}.
+This proves \eqref{eq:fourbound} whenever \eqref{eq:fourgoal} holds.
+After a diagonal change of coordinates we will sometimes estimate
+$|dy|+q^3\on d$ directly.
+
+Suppose we fix the evaluations of each row on $s,z$. In the
+rows indexed by $I$ suppose the possible half-differences contain
+a common compact symmetric set $W$. Put $L(v)=\max_{p\in W}|p v|$.
+For $d\in W$ with $d v=0$ reserve a row $i\in I$ for $m\pm d$.
+In each other row $j\in I$ the interval of values of $y_j$ has length
+at least $2L(v)$. By independence of the rows we can achieve
+\begin{equation}\label{eq:fourwidth}
+ |d y|\ge L(v)\sum_{j\in I\setminus\{i\}}|d_j|.
+\end{equation}
+Thus we can reserve the row with the smallest $|d_i|$ in $I$.
+The following observation allows nonzero evaluations without
+reducing the available half-differences.
+
+\begin{lemma}\label{lem:offcenter}
+Let $Q=-Q$ be a polytope and $\ell$ a linear functional.
+If $c=\min\{|\ell(p)|:p\text{ a vertex of }Q\}$, then
+$Q_t=\{p\in Q:\ell(p)=t\}$ satisfies
+$(Q_t-Q_t)/2=Q_0$ for $|t|\le c$.
+\end{lemma}
+\begin{proof}
+One inclusion follows from symmetry and convexity, and these also
+give equality for $t=0$. If $c>0$, every vertex of $Q_0$ lies on
+an edge joining opposite sides of the central hyperplane. Indeed
+a face of dimension at least two meeting the hyperplane in its
+relative interior would give a segment through that point.
+On the edge the points at levels $t$ and $-t$ have the vertex
+as their midpoint. Negating the point at level $-t$ gives the required
+half-difference. Convexity gives the assertion on all of $Q_0$.
+\end{proof}
+
+\subsection{A large minor or a common square}
+Most constructions use one row, say $k$, equal to $\sigma\one$,
+$\sigma=\pm1$, and prescribe zero on $s$ for the others.
+Here and below coordinate vectors in expressions for rows denote
+their transposes.
+With $S=\on s$ and $w_1=\sigma e_k$ this gives
+\begin{equation}\label{eq:fourhigh}
+ z=U+\sigma(S+q)e_k .
+\end{equation}
+We call the evaluation of a row on $z$ its response. For a response
+of magnitude $R$ we may add $\tau$ in the same direction to the
+corresponding entry of $v$ through $w_2$.
+
+Let $B_2$ be the largest absolute minor of order two of $[s,z]$.
+Suppose the minor on $k,j$ has modulus $M>0$ and, for some
+$i\ne j,k$, the three absolute minors on $k,j,i$ sum to at least
+$B_2$. Write $K_0=\max_{\mx{p}\le1,\, p s=0}|p z|$. We can attain
+\begin{equation}\label{eq:fourgrow}
+ |d y|\ge M K_0/B_2+\tau,\qquad
+ K_0\ge B_2/\mx{s},\qquad \mx d=1.
+\end{equation}
+Indeed choose a maximizing row in position $i$ and take the other
+two unassigned rows zero on $z$. The row sign and the signs of
+$w_2$ give a minor of $[s,z,v]$ on $k,j,i$ of modulus at least
+$M K_0+\tau B_2$ by expansion on the last column. Take a normal
+$d$ to these three columns with $\mx d=1$, and reserve row $j$
+for $\pm d$. In the remaining row outside $k,j,i$ we can use
+the signed cofactors of the last column of $[s,z,v]$ at a maximal
+minor of order three, divided by $B_2$ and extended by zero.
+These annihilate $s,z$ and evaluate to $\pm B_3/B_2$ on $v$,
+where $B_3$ is that maximal modulus. The entry of $d$ in this
+row has modulus at least $(M K_0+\tau B_2)/B_3$, giving
+\eqref{eq:fourgrow}. The bound on $K_0$ follows by cofactors too.
+
+In particular take $s_j=\mx{s}$ and put $F_i=U_i-s_i U_j/s_j$.
+If
+\begin{equation}\label{eq:fourpair}
+ S+\max_i|F_i|\ge16,
+\end{equation}
+use a maximizing $k\ne j$ and $\sigma=\sgn F_k$.
+Then $M=s_j(S+q+|F_k|)$. Choose $i$ outside the pair maximizing
+$|F_i|$. Every minor involving $k$ is bounded in modulus by
+$M+s_j|F_i|$, by subtracting $(U_j/s_j)s$ from $z$.
+Every other minor has modulus at most $2s_j|F_i|$.
+Since the minor on $j,i$ has modulus $s_j|F_i|$, the sum
+condition holds. Since $M K_0/B_2\ge M/s_j\ge16+q$,
+\eqref{eq:fourgrow} proves \eqref{eq:fourgoal}.
+
+For smaller minors we will often vary three rows inside a
+parallelepiped of rows vanishing on $s$. More generally suppose
+the rows can range over
+$\{p+tQ:p\in F,\ |t|\le1\}$ with $F=-F$ and $K=|Qz|>0$.
+Put $J=\max_{p\in F}|p z|$. For each response $c$ with
+$|c|\le K-J$, choose $t=(c-p z)/(Q z)$. The section has
+half-differences containing
+\begin{equation}\label{eq:subtract}
+ W=\{p-((p z)/(Q z))Q:p\in F\}.
+\end{equation}
+
+Suppose $F$ is the square generated by $Q_l,Q_m$ with coefficients
+in $[-1,1]$, where $l,m$ are two of the three indices outside $k$.
+On coordinates $l,m$ let $Q_l,Q_m$ be the coordinate vectors and
+$Q$ vanish. We claim that
+\begin{equation}\label{eq:square}
+ |d y|\ge 2K+\tau,\qquad \on d\ge1
+\end{equation}
+if $K>J$ or a maximal minor of order two uses $k$.
+For $K\le J$ in the latter case use \eqref{eq:fourgrow} with
+$M=B_2$ and $K_0\ge K+J$. Otherwise put
+$r_i=Q_i-((Q_i z)/(Q z))Q$ for $i=l,m$. With all three
+responses outside $k$ zero and $w_2=0$, order $l,m$ so
+$|r_l v|\ge|r_m v|$. Give these two rows responses of
+magnitudes $K+J,K-J$ with signs agreeing with the respective
+evaluations, adding $\tau$ with the same signs in $v$.
+The larger response is attainable on the original parallelepiped.
+The new $v$ satisfies
+\[
+ |r_l v|\ge |r_m v|,\qquad L(v)=|r_l v|+|r_m v|\ge2K+2\tau.
+\]
+The row outside $k,l,m$ and row $m$ retain $W$.
+Reserve the former for $d=r_m-((r_m v)/(r_l v))r_l$, so $d_m=1$.
+Equation~\eqref{eq:fourwidth} proves \eqref{eq:square}.
+
+\subsection{Balanced signs after a diagonal change of coordinates}\label{sec:balanced}
+For $s=(b_0,a,a,a)^{\mathsf T}$ with $b_0=a\ge1$ or
+$3<a<b_0<a+2$, we use balanced signs. The argument for
+\eqref{eq:square} requires the square generated by $Q_l,Q_m$
+and either $K>J$ or a maximal minor of order two using $k$.
+Here we can dispense with both requirements. The first case
+includes $s=\one$.
+Put $T=\diag(a/b_0,1,1,1)$, so $Ts=a\one$. Choose $\sigma=\pm1$
+and order $k,l,m,r$ so that $\sigma TU$ is decreasing with successive
+gaps $g,h,f\ge0$ and $g\ge f$. Reversing order and sign interchanges
+the outer gaps. Use \eqref{eq:fourhigh} and put
+\[
+ \rho=\min_{i\ne k}T_{ii},\quad Z=Tz,\quad V=Tv/\rho,\quad
+ P_0=T_{kk}(S+q),\quad P=P_0+g .
+\]
+Thus the gaps of $\sigma Z$ are $P,h,f$.
+
+In rows $i\ne k$ use coefficient vectors $pT$ with
+$\mx p\le1$, $p\one=0$. The six vertices of this section in $p$
+are the balanced sign vectors, since at least three entries of a
+vertex are signs. The moduli of their evaluations on $Z$ are
+\[
+ K=P+2h+f,\qquad P+f,\qquad C=P-f\ge P_0 .
+\]
+A response $\lambda$ in the coordinates of $V_i$ is implemented by
+$pZ=\rho\lambda/T_{ii}$. We can also add $\pm\tau$ in $V_i$ by
+taking $w_{2,i}=\pm\rho/T_{ii}$. Thus responses up to $K$ in modulus
+are available. By Lemma~\ref{lem:offcenter} every response of modulus
+at most $C$ retains the half-differences
+\[
+ W=\{p:\mx p\le1,\ p\one=p Z=0\}
+\]
+in these $p$ coordinates.
+
+We will find $d'\in W$, $\mx{d'}=1$, $d' V=0$. If row $i$ retains
+$W$, it can hold the pair with half-difference $d=d'T$. Write
+$L(V)=\max_{p\in W}|pV|$. In each other row $j$ retaining $W$ the
+radius in $y_j$ is at least $\rho L(V)$, and $T_{jj}\ge\rho$.
+As in \eqref{eq:fourwidth}, it suffices to prove
+\begin{equation}\label{eq:balanced}
+ L(V)\sum_{j\ne i,\ j\text{ retaining }W}|d'_j|\ge 4P_0+2\tau ,
+\end{equation}
+since then $|d y|\ge \rho^2(4P_0+2\tau)$. For $T=I$ this gives
+\eqref{eq:fourgoal}. Otherwise $S>12$, $a/b_0>3/5$ and
+$\rho^2 T_{kk}\ge 9/25$, as only one coordinate is rescaled.
+Also $\on{d'}\ge2$ by the zero sum, so $\on d\ge1+a/b_0>8/5$.
+Consequently
+\[
+ |d y|+q^3\on d\ge(432+36q+18q^2+40q^3)/25
+              \ge16+q+q^2+q^3 ,
+\]
+using $11-7q+15q^2>0$. This suffices after adding $w_3$.
+
+To prove \eqref{eq:balanced} put $A_m=h/P$, $A_r=(h+f)/P=B_0$.
+For $p\one=pZ=0$ we have
+\begin{align*}
+ p_k&=A_m p_m+A_r p_r,\qquad p_l=-p_k-p_m-p_r,\\
+ pV&=p_m L_m+p_r L_r,\qquad L_i=V_i+A_i V_k-(1+A_i)V_l .
+\end{align*}
+Here $|p_k|\le\max(|p_l|,|p_m|,|p_r|)$. Indeed if $p_k$ has
+opposite sign to $p_m+p_r$, use $p_k=A_m(p_m+p_r)+(f/P)p_r$.
+In particular $(p_m,p_r)=(1,-1)$ gives a member of $W$.
+
+\noindent\textbf{Case 1. $K+C\ge4P_0$.}
+Start with responses zero in rows $l,m,r$ and $w_2=0$.
+Choose $j\in\{m,r\}$ maximizing $|L_j|$, let $i$ be the other
+index and put $\epsilon=\sgn L_j$. In rows $j,i$ change the
+responses to $\epsilon K,-\epsilon C$ and add the corresponding
+noise terms $\epsilon\tau,-\epsilon\tau$. Thus
+\[
+ |L_j|\ge |L_i|,\qquad L(V)\ge |L_j-L_i|\ge K+C+2\tau .
+\]
+Take $d'\in W$ with $d'V=0$, $\mx{d'}=1$. Then
+$|d'_j|\le|d'_i|$, so one of $i,l$ has coefficient of modulus one.
+Both retain $W$. Reserving the other gives \eqref{eq:balanced}.
+
+\noindent\textbf{Case 2. $K+C<4P_0$.}
+Then $g+h<P_0$, so $B_0\le1$ and $2B_0\le1+A_m$ by $f\le g$.
+Use responses $\pm C$ in all three rows $l,m,r$, adding $\pm\tau$
+with matching signs. Write $C'=C+\tau$. Starting from zero
+responses and no noise outside $k$, first choose the sign in row
+$l$ so that $|L_r|\ge(1+B_0)C'$. Order the other two as $j,i$
+by decreasing $|L_j|,|L_i|$ and put $\epsilon=\sgn L_j$.
+Use signs $\epsilon,-\epsilon$ in rows $j,i$. For the resulting
+$V$ put $X=\epsilon L_j$, $Y=\epsilon L_i$. Thus
+\begin{equation}\label{eq:balancegap}
+ X\ge(2+B_0)C',\qquad |Y|\le X,\qquad X-Y\ge2C'.
+\end{equation}
+Let $t=Y/X$, $b=A_j$, $c=A_i$, $R=1+c-(1+b)t$ and
+$N=\max(1,|R|)$. Take
+\[
+ (d'_i,d'_j,d'_l)=(1,-t,-R)/N,\qquad
+ d'_k=A_m d'_m+A_r d'_r .
+\]
+Then $d'_k+d'_l+d'_i+d'_j=0$ and $d'V=0$ since $Y=tX$.
+As $|t|\le1$ and $|d'_k|\le\max(|d'_l|,|d'_i|,|d'_j|)$,
+we have $\mx{d'}=1$ and $d'\in W$.
+Reserve the row with smallest absolute coefficient among $i,j,l$.
+Write $M$ for the sum of the other two absolute coefficients.
+We will obtain $M L(V)\ge4C'$, changing the sign in row $i$
+if necessary. We use
+\begin{equation}\label{eq:balancetest}
+ L(V)\ge\max\{X-Y,\ X-bY/(1+c),\ Y-cX/(1+b)\}.
+\end{equation}
+For the middle term use $p_j=1$, $p_i=-b/(1+c)$, $p_l=-1$.
+Interchanging $i,j$ gives the last term.
+
+If $t<0$, then $1\le R\le(1+B_0)(1-t)$. Thus
+\[
+ M L(V)/C'\ge (2+B_0)(1-t+1/(1+B_0))\ge4 .
+\]
+If $t\ge0$ and $R\ge1$, we have $R\le1+c$ and
+\[
+ 1-\frac{bt}{1+c}=\frac{1+bR/(1+c)}{1+b}
+       \ge \frac{1+B_0 R/(1+B_0)}{1+B_0}.
+\]
+For $p_0=B_0/(1+B_0)$ this yields
+\[
+ M L(V)/C'\ge(2-p_0)(1+p_0R)(1+1/R)\ge4 .
+\]
+Indeed the expression is concave in $p_0$ on $[1-1/R,1/2]$.
+At the left endpoint it is $(1+R)^2/R$, and at the right endpoint
+it is at least $(3/2)(1+1/\sqrt2)^2$.
+
+It remains to consider $t\ge0$, $-1\le R\le1$. Here $M\ge1+\max(t,R)$.
+For $b\le1/3$ use
+\[
+ (1+R)(1-bt/(1+c))\ge(2-(1+b)t)(1-bt)\ge2(1-t)
+\]
+and \eqref{eq:balancegap}. For $b>1/3$ we are done unless
+$(1+\max(t,R))(1-bt/(1+c))X<4C'$. In this event reverse the sign
+of the response and noise in row $i$. This preserves $X$ and gives
+$Y'=Y+2C'$. Since $2b\le1+c$, the new ratio satisfies
+\[
+ 1\ge t'=Y'/X>
+ t+\tfrac12(1-t/2)\big[1+\max\{t,1-3t/2+c(1-t/2)\}\big].
+\]
+Using $t$ in the maximum gives $t<1/2$. The other term gives
+\[
+ t'>1-t/4+3t^2/8+9c/32\ge23/24+9c/32 .
+\]
+Thus $c<4/27$ and $t'-c/(1+b)>23/24-15c/32>8/9$.
+Recompute $d'$ and the reserved row with $t'$ in place of $t$.
+We still have $|1+c-(1+b)t'|\le1$, so $M\ge1+t'$.
+By the last term in \eqref{eq:balancetest},
+$M L(V)/C'>(47/24)(8/9)(7/3)>4$. This proves \eqref{eq:balanced}.
+
+\subsection{First actions that exclude a corner}
+It remains to choose an attainable $s$ for every first input.
+By a signed permutation we may assume $u_0$ is nonnegative and decreasing.
+Call an entry large if it exceeds two. We may take $s_i=1$ for
+all other entries and initially $s_i=u_{0,i}+1$ for the large ones.
+If $S\ge16$, use \eqref{eq:fourpair}. Otherwise, when the large
+entries differ by at most two, we may reduce them in $s$ to the
+smallest of their chosen values by changing $w_0$. For four large
+entries, if the difference exceeds two, the second largest and
+smallest must still differ by less than two since $S<16$.
+We may reduce the largest by two and equalize the other three
+at the smallest value $a>3$. The reduced largest value is less
+than $a+2$, again since $S<16$. Thus zero large entries give
+$s=\one$ and four give either $b_0=a>3$ or $3<a<b_0<a+2$
+in Section~\ref{sec:balanced}. For the remaining cases use
+$S,U$ at the chosen $s$. We may assume \eqref{eq:fourpair}
+fails for every $j$ with $s_j=\mx s$.
+
+\noindent\textbf{Case 1. One large entry, or two with gap greater than two.}
+We have $s=(a,b,1,1)^{\mathsf T}$ with $a>3$ and either $b=1$
+or $3<b<a-2$. As $a\ge b+2$, the rows vanishing on $s$ fill
+the parallelepiped with generators
+\[
+ Q_i=e_i-(s_i/a)e_1,\qquad i=2,3,4
+\]
+and coefficients in $[-1,1]$. Choose $k$ with $s_k=1$ maximizing
+$p=|Q_k U|$ among those indices. Use \eqref{eq:fourhigh} with
+$\sigma=\sgn(Q_k U)$. Take $Q=Q_k$ and the other two generators
+for $F$ in \eqref{eq:subtract}, so $K=S+q+p$. For $b=1$, the
+minor on $1,k$ has modulus $aK=B_2$, since $|Q_i z|\le K$ for
+all $i$ and the last three components of $z$ differ by at most $2K$.
+For $b>3$, $S>10$ and $|Q_2 U|<16-S$ give $J\le p+16-S<K$.
+Thus if $S+p\ge8$, \eqref{eq:square} suffices.
+
+Otherwise $b=1$, $p<2$ and $J\le2p$, so $K-J\ge4+q$.
+We can keep the same square in all three rows outside $k$.
+In rows $l,m$ take responses of magnitude $K-J$ with signs that
+increase the magnitudes of $r_l v,r_m v$ respectively, adding
+$\tau$ with matching signs. These two choices are independent,
+and row one can have response zero. Label the resulting magnitudes
+$X\ge Y\ge K-J+\tau$. Order $l,m$ so $X=|r_l v|$.
+Use $d=r_m-((r_m v)/(r_l v))r_l$, reserving row one. By \eqref{eq:fourwidth},
+\[
+ |d y|\ge(X+Y)(1+Y/X)\ge4Y ,
+\]
+which proves \eqref{eq:fourgoal}.
+
+\noindent\textbf{Case 2. Two large entries differing by at most two.}
+Here $s=(a,a,1,1)^{\mathsf T}$, $a>3$. Put $X=|U_1-U_2|$ and
+\[
+ b=1-1/a,\qquad Q=b(e_1-e_2),\qquad
+ Q_i=e_i-(e_1+e_2)/(2a)\quad(i=3,4).
+\]
+All combinations of $Q,Q_3,Q_4$ with coefficients of modulus at
+most one vanish on $s$ and lie in the cube.
+If $X\ge4$ choose $k=1$ in \eqref{eq:fourhigh} with
+$\sigma=\sgn(Q U)$. Then $K=b(S+q+X)\ge8+2q/3$.
+A maximal minor uses $k$, since the minor on $1,2$ has modulus
+$a(S+q+X)$ and those avoiding $k$ have moduli at most $a(16-S)$
+by failure of \eqref{eq:fourpair} at $j=2$. Thus \eqref{eq:square}
+applies.
+
+If $X<4$ choose $k$ from $3,4$ maximizing $|Q_k U|$ and use
+$\sigma=\sgn(Q_k U)$. Write $l$ for the other index. In
+\eqref{eq:subtract} use $Q_k$ in place of $Q$, with $Q,Q_l$
+generating the square. Responses of modulus at most
+\[
+ R=|Q_k z|-|Q_l U|-bX\ge2a+2+q-4b\ge16/3+q
+\]
+retain the square generated by
+$r=Q-((Q z)/(Q_k z))Q_k$ and $p=Q_l-((Q_l z)/(Q_k z))Q_k$.
+Take opposite responses of modulus $R$ in rows one and two,
+adding $\tau$ with the same signs, to obtain $|r v|\ge2b(R+\tau)$
+in one orientation. The same magnitude in row $l$ with suitable
+sign gives $|p v|\ge R+\tau$ without changing $r v$.
+Write $H=R+\tau$, $Y=|p v|\ge H$, $Z=|r v|\ge2bH$.
+Thus $L(v)\ge Y+Z$. In \eqref{eq:fourwidth} reserve the row with
+smallest absolute coefficient among $1,2,l$. If $Y\le Z$ take
+$d=p-((p v)/(r v))r$, so $|d_l|=1$ and $|d_1-d_2|=2bY/Z$.
+Consequently
+\[
+ |d y|\ge(Y+Z)(1+bY/Z)\ge(1+2b)(3/2)H .
+\]
+The product increases in $Y$ and, for $Y\le Z$, in $Z$.
+If $Y>Z$ take $d=r-((r v)/(p v))p$. Then $|d_1-d_2|=2b$ and
+$|d y|\ge2b(Y+Z)\ge8b^2H$. Both bounds are at least $7H/2$,
+as required.
+
+\noindent\textbf{Case 3. Three equal large entries in $s$.}
+Here $s_1=s_2=s_3=a>3$, $s_4=1$. With the input $U$ fixed, put
+\[
+ \mu=\midpt[\min_{j\le3}U_j,\max_{j\le3}U_j],\qquad
+ c_i=\operatorname{clip}(\mu-U_i),\quad z_i=U_i+c_i\quad(i\le3).
+\]
+The spread of $z_1,z_2,z_3$ is at most $(14-S)_+$
+by failure of \eqref{eq:fourpair}. Put
+\[
+ E=\frac{e_1+e_2+e_3}{S-1},\qquad Q=e_4-E,\qquad
+ b=1-2/(S-1)\ge7/9.
+\]
+Take row four equal to $\sigma\one$ and $w_1=\sigma e_4$, choosing
+$\sigma$ so $K=|Qz|\ge S+q$. In row $i\le3$ use
+\[
+ c_i E+p+tQ,\qquad |t|\le1,\quad
+ p_4=0,\quad p\one=0,\quad\mx p\le b .
+\]
+These rows belong to the cube and evaluate to $c_i$ on $s$.
+Here $J=\max|p z|$ is $b$ times the spread of $z_1,z_2,z_3$. Thus
+\[
+ R=K-J\ge S+q-b(14-S)_+\ge62/9+q
+\]
+by $S>10$ and monotonicity in $S$.
+By \eqref{eq:subtract}, allowing for the translation $c_i E$,
+we can vary $v_i$ independently over intervals of radius
+$R+\tau$ while retaining the same $W$ in the first three rows.
+
+Write $\widehat v=v-((Qv)/(Qz))z$. Choose $j\le3$ minimizing
+$z_j/(Qz)$, and write $l,m$ for the other two indices.
+For $p_*=2e_j-e_l-e_m$ we have $p_* z/(Qz)\le0$.
+Thus in $p_*\widehat v$ the coefficients of $v_1,v_2,v_3$
+are those of $p_*$ plus the same nonpositive number
+$p_* z/((S-1)Qz)$. Their absolute sum is at least four.
+We can therefore choose
+$|p_*\widehat v|\ge4(R+\tau)$.
+
+Order the first three entries of $\widehat v$ by decreasing value
+with successive gaps $G_1,G_2$. Then $L(v)=b(G_1+G_2)$ since
+each half-difference in \eqref{eq:subtract} evaluates to $p\widehat v$.
+In this order choose
+\[
+ (p_i)_{i\le3}=b(-G_2,G_1+G_2,-G_1)/(G_1+G_2).
+\]
+The corresponding $d$ annihilates $v$. Its first three entries
+differ from those of $p$ by a common shift, so their spread is
+$b(1+\max(G_1,G_2)/(G_1+G_2))\ge3b/2>1$. The two largest moduli
+among the first three entries have sum at least this spread. By \eqref{eq:fourwidth},
+\[
+ |d y|\ge b^2(G_1+G_2+\max(G_1,G_2))
+        \ge b^2|p_*\widehat v|\ge4b^2(R+\tau)>16+q+\tau .
+\]
+
+\noindent\textbf{Case 4. Three large entries with spread exceeding two.}
+Here $s_1-s_3>2$, $s_1\ge s_2\ge s_3>3$, $s_4=1$ and $12<S<16$.
+Let $X=16-S$. First consider
+\[
+ J_0=\max\{|p U|:\ p_4=0,\ p s=0,\ \mx p\le1\}.
+\]
+If $J_0\ge X$, choose a maximizing vertex. At least two of its
+first three coordinates have modulus one. Take $k\in\{2,3\}$
+with $|p_k|=1$ and use \eqref{eq:fourhigh} with the sign giving
+$K_0\ge |p z|=S+q+J_0\ge16+q$. After subtracting $(U_1/s_1)s$
+from $z$, the first entry is zero and all entries outside $k$
+have modulus less than $X$, by failure of \eqref{eq:fourpair}.
+The minor on $1,k$ has modulus at least $s_1(S+q-X)>2s_1 X$,
+so a largest minor uses $k$. Apply \eqref{eq:fourgrow} with
+$M=B_2$.
+
+Suppose $J_0<X$. Put $E=(e_1+e_2+e_3)/(S-1)$, $Q=e_4-E$,
+$b=1-1/(S-1)$ and
+\[
+ F=\{p:p_4=0,\ p s=0,\ \mx p\le b\}.
+\]
+The rows $p+tQ$ with $p\in F$ and $|t|\le1$ lie in the cube
+and vanish on $s$. Use $k=4$ in \eqref{eq:fourhigh} with
+$\sigma=\sgn(Q U)$, so $K=|Q z|\ge S+q$. Responses of modulus
+$R=K-bX>8+q$ retain the set $W$ of half-differences in
+\eqref{eq:subtract}.
+With opposite responses of modulus $R$ in rows three and two,
+adding $\tau$ with matching signs, and zero in row one, we obtain
+\[
+ L(v)\ge b(1+s_3/s_2)(R+\tau)
+\]
+for one orientation. Indeed take $p=b(e_3-(s_3/s_2)e_2)$, whose
+difference between these entries is unchanged by subtracting a
+multiple of $Q$.
+
+By dimension choose $p\in F$ with $\mx p=b$ such that the
+corresponding $d$ in \eqref{eq:subtract} annihilates $v$.
+An entry of $p$ of modulus $b$ requires an opposite sign of
+magnitude at least $b s_3/(S-1-s_3)$ by $p s=0$.
+Thus the spread of the first three entries of $d$ is at least
+$b(1+s_3/(S-1-s_3))>1$. By \eqref{eq:fourwidth},
+\[
+ |d y|\ge b^2(1+s_3/s_2)(1+s_3/(S-1-s_3))(R+\tau).
+\]
+For $S$ in $[12,13]$, $[13,14]$, $[14,16]$ respectively, use
+$s_3/s_2\ge3/4,3/5,1/2$ since $s_2<S-9$ and $2s_2<S-4$.
+Also $s_3/(S-1-s_3)\ge3/(S-4)$. Bounding $b^2$ and $S$ from
+below and $bX$ from above by separate endpoint bounds gives
+$17500/1089$, $16093/900$, $252/13$, respectively, for the
+constant term. Each exceeds sixteen and the coefficient of
+$q+\tau$ is at least one. This proves \eqref{eq:fourgoal} and
+Proposition~\ref{prop:four}.\qed\par

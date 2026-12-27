@@ -1,0 +1,142 @@
+\section{What can be forced in three transitions?}\label{sec:plane}
+
+The main constraint on a lower bound is that all observations must
+be possible for one matrix. Fix a controller. We may prescribe an
+observation $y_t$ after seeing $u_t$ provided the updated sets
+\eqref{eq:row} are nonempty. At the end of a finite history choose
+one row from each final set and put $w_s=y_s-Ax_s$ for every step
+of the history. These disturbances are admissible. Induction gives
+the same states and hence the same controls for this single $A$.
+Extending the disturbances by zeros gives a play in \eqref{eq:value}.
+For an infinite history the same argument applies by nested
+compactness. Signed permutations of state coordinates conjugate
+the plant and act on disturbances and controls as on states.
+We may therefore use them after observing an action, without any
+symmetry assumption on the controller.
+
+\subsection{The ambiguity of a pair of rows}
+Two alternatives $m+d,m-d$ belong to $F_{i,t}$ exactly when
+\begin{equation}\label{eq:pair}
+ |m_j|+|d_j|\le D\quad(1\le j\le n),\qquad
+ |y_{s,i}-m x_s|+|d x_s|\le1\quad(s<t).
+\end{equation}
+For any given $u_{t,i}$ these alternatives and the next disturbance
+allow a peak of at least $1+|d x_t|$. Conversely the maximum of
+$|d x_t|$ over pairs is $\rad(F_{i,t}x_t)$. Thus a bound on all
+such pairs gives a bound on the next state under $K^{\rm f}$.
+
+We first use the same family of pairs to find the planar value
+through $x_3$ and the restrictions on actions that meet this value.
+
+\begin{proposition}\label{prop:necessary}
+In the plane,
+\begin{equation}\label{eq:p3}
+ V_3=P(D)\le\gamma_2(D).
+\end{equation}
+If a policy attains $V_3$ and $D>0$, then $u_0$ satisfies
+\eqref{eq:initial}. With $u_0=0$, every corner
+$x_1\in\{-1,1\}^2$ requires $u_1$ parallel to $x_1$. For
+$x_1=\one$ and $y_1=\pm(1,-1-2D)^{\mathsf T}$ it also requires
+$u_{2,1}=0$, with the corresponding conclusion in signed and
+permuted coordinates.
+\end{proposition}
+
+\begin{proof}
+At $D=0$ the zero policy attains one, and the first disturbance
+can give $1+\mx{u_0}$. Take $D>0$.
+
+\noindent\textbf{Lower bound and first actions.}
+Choose the first disturbance with each entry of magnitude one
+and aligned with $u_0$. In signed, ordered coordinates write
+$x_1=(s,t)^{\mathsf T}$, $s\ge t\ge1$, and set $L=1+D(s+t)$.
+Since $x_0=0$ left both row squares intact, $y_1$ can be
+any point of $[-L,L]^2$. Thus $\mx{x_2}$ can reach at least $L$. Hence we can suppose
+\begin{equation}\label{eq:firstbudget}
+ s+t\le2+2D ,
+\end{equation}
+as otherwise $P(D)$ has already been exceeded on some history.
+
+For $t/s\le\alpha\le1$ with $D(\alpha s-t)\le1$, put
+$d=D(\alpha,-1)$. For either $\sigma=\pm1$ prescribe
+\[
+ y_1=\sigma(L-2D\alpha s,-L)^{\mathsf T}.
+\]
+For the second row take $-\sigma D(1,1)$ and noise $-\sigma$. The first row can be
+$\sigma D(1-\alpha,0)\pm d$ since the absolute residual at its
+center is $1-D(\alpha s-t)$. Choosing $\sigma$ to reinforce the
+projection of the action yields
+\begin{equation}\label{eq:family}
+ |d x_2|=|d u_1|+D F(\alpha),\qquad
+ F(\alpha)=(1+\alpha)L-2D\alpha^2s .
+\end{equation}
+Here $L-2D\alpha s\ge0$. By \eqref{eq:pair} it suffices to
+find $F(\alpha)\ge2+2D$.
+
+For $D\ge1/2$ use $\alpha=t/s$. We have
+\begin{equation}\label{eq:strictfirst}
+ F(t/s)=1+t/s+D(s+2t-t^2/s).
+\end{equation}
+This increases in $t\in[1,s]$. At $t=1$ its derivative in $s$
+is $D+(D-1)/s^2$, positive for $s>1$. Thus the minimum is
+$2+2D$, with equality only when $s=t=1$.
+
+For $0<D<1/2$, \eqref{eq:firstbudget} gives $D(s-t)<1$,
+so $\alpha=1$ is allowed. Now $F(1)=2+2Dt$. Equality requires
+$t=1$, so $u_0$ is on an axis. If $s>1$, every $\alpha$ just
+below one is admissible. To keep $F(\alpha)\le F(1)$ we need
+$F'(1)=1+D-3Ds\ge0$. Together with \eqref{eq:firstbudget} this
+gives \eqref{eq:initial} because $\mx{u_0}=s-1$.
+
+Finally at $s=t=1$, \eqref{eq:family} with $\alpha=1$ requires
+$(1,-1)u_1=0$. For either sign the two first rows then give
+predictions $\pm(P(D)-1)$ at $x_2$, whence $u_{2,1}=0$.
+
+\noindent\textbf{Matching three-step policy.}
+Take $u_0=u_1=0$. The second state has norm at most $1+2D$.
+For a pair in row $i$ after observing $x_2$, write $j$ for
+the other coordinate and put
+\[
+ a=|d_i|,\quad b=|d_j|,\qquad s=|x_{1,i}|,\quad t=|x_{1,j}|.
+\]
+Here $s,t\le1$. By \eqref{eq:pair},
+\[
+ |x_{2,i}|\le1+D(s+t)-as-bt-|as-bt|
+             =1+D(s+t)-2\max(as,bt).
+\]
+The corresponding bound for $|x_{2,j}|$ is $1+D(s+t)$. Hence
+\begin{equation}\label{eq:third}
+ |d x_2|\le a+b+D(a+b)(s+t)-2a\max(as,bt)\le2D+2D^2.
+\end{equation}
+To see the last inequality put $E=D(a+b)$. If $a\ge b$,
+use $\max(as,bt)\ge as$ to bound the terms after $a+b$ by
+$E+(E-2a^2)_+$. If $a\le b$, use $\max(as,bt)\ge bt$
+to get $2E-2ab$ since $E\ge2ab$. Both bounds are at most
+$2D^2$ by $E\le2D^2$ and $E-ab=D^2-(D-a)(D-b)$. Centering at $x_2$ proves
+\eqref{eq:p3}.
+\end{proof}
+
+\subsection{Parity and the third state}
+Equality in \eqref{eq:third} is possible at a corner $x_1$ with
+half-difference $D\varepsilon$, where $\varepsilon$ is a sign
+row perpendicular to $x_1$. Such a sign row exists in every even
+dimension. In odd dimension one coefficient
+can be reduced to control the projection on $x_1$. The resulting
+optimization is a quadratic in that coefficient.
+
+\begin{theorem}\label{thm:third}
+For $n\ge2$ put $B=(n-1)D(1+nD)$ and
+$p_*=\min\{D,1,(1+D)/4\}$. Then
+\[
+ V_3=1+B+
+ \begin{cases}
+ D,& n\ \text{even},\\
+ p_*(1+D-2p_*),&n\ \text{odd}.
+ \end{cases}
+\]
+The policy $u_0=u_1=0$ followed by $K^{\rm f}$ at $x_2$ attains
+this value.
+\end{theorem}
+
+Proposition~\ref{prop:necessary} proves the planar case.
+Appendix~\apref{sec:parity} proves the other cases, including
+the lower bound for actions that preclude a corner.

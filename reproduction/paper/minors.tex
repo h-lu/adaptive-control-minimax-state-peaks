@@ -1,0 +1,295 @@
+\section{Peaks and determinants of consecutive states}\label{sec:minors}
+
+A planar pair can be large in a direction transverse to the last
+state. In dimension $n$ we can reserve a new row for each of $n$
+successive directions. We prove the lower bound in
+\eqref{eq:polynomial} this way. For the upper bound we choose a
+row $d_t$ at each time with $d_t x_t=R_{t+1}-1$ and small
+evaluations on earlier states. A determinant identity
+then bounds the magnitude of the last state in each window of
+$n+1$ transitions. With a different predictor, the same identity
+gives a peak bound independent of $n$ when $a=nD$ is fixed.
+
+\subsection{Prescribing one more row of the plant}\label{sec:cofactors}
+We maximize the modulus of a minor over two families of index sets.
+The unrestricted maximum controls the evaluation of a new row.
+For the second maximum the index set must include every row already
+assigned, so a row outside it is available for the next choice.
+
+\begin{proof}[Proof of the lower bound in \eqref{eq:polynomial}]
+Fix a controller. The outward first disturbance gives
+$|x_{1,j}|\ge1$ in every coordinate. Write $X_t=[x_1,\ldots,x_t]$,
+and let $B_t$ be its largest absolute minor of order $t$, with
+$B_0=1$. At time $t$ let $I$ consist of the $t-1$ row indices of
+$A$ already assigned. Every unassigned row will vanish on
+$x_1,\ldots,x_{t-1}$. Let $M_t$ be the largest absolute $t$-row
+minor of $X_t$ whose index set contains $I$. Initially $M_1=B_1$.
+For $t<n$ each index outside a minor attaining $M_t$ is
+available for assignment.
+
+For $t>1$ and $B_{t-1}>0$, expand a minor attaining $B_t$ in its
+last column. The cofactors, signed to give a positive determinant
+and divided by $B_{t-1}$, give a row $v$ supported on those indices
+with
+\[
+ \mx v\le1,\qquad v x_j=0\ (j<t),\qquad v x_t=B_t/B_{t-1}.
+\]
+At $t=1$ use $v_j=\sgn(x_{1,j})$, so $v x_1=\on{x_1}\ge B_1$.
+
+If $t<n$, add an index $k$ outside a minor attaining $M_t$ and
+choose row $k$ of $A$ to be $\pm Dv$. The coefficient of
+$x_{t+1,k}$ in the enlarged determinant has magnitude $M_t$.
+With the other unused rows zero on $x_t$, all other contributions
+before noise are fixed by the action and the assigned rows.
+Choose the row sign and the signs of $w_t$ to add to their
+absolute contribution. Adding $k$ to $I$ gives
+\begin{equation}\label{eq:grow}
+ M_{t+1}\ge(1+D v x_t)M_t,\qquad
+ M_{t+1}/B_t\ge D M_t/B_{t-1}.
+\end{equation}
+This also proves positivity of the minors used at each step.
+At $t=1$ the other disturbance in the two-row determinant contributes
+$|x_{1,k}|$, so
+\[
+ M_2/B_1\ge D\on{x_1}+1+1/B_1\ge nD+c(D).
+\]
+For $D\ge1$ use $\on{x_1}-n\ge B_1-1$ and
+$D(B_1-1)+1/B_1\ge1$. Finally $M_n=B_n$. The last unused row
+$\pm Dv$ and one disturbance give
+$\mx{x_{n+1}}\ge1+D B_n/B_{n-1}$. Iteration of \eqref{eq:grow}
+gives \eqref{eq:polynomial} on the lower side. Each assigned
+row vanishes on all regressors on which zero had been prescribed,
+so the completed matrix gives exactly this history.
+\end{proof}
+
+\subsection{An identity for a window of observations}
+The next lemma isolates the linear algebra needed for two different
+upper bounds. All indices are local to a window. In particular
+$x_0$ can be any regressor.
+
+\begin{lemma}\label{lem:window}
+For rows $d_i\in\R^{1\times n}$ and columns $x_i\in\R^n$,
+$0\le i\le n$, let $R_1,\ldots,R_{n+1}>0$. For $0\le j\le n$
+let $W_j$ have rows $d_j,\ldots,d_n$ and set
+\[
+ Z_j=[x_{j+1}/R_{j+1},\ldots,x_n/R_n],\qquad
+ p_j=(R_{j+1}\mathbf1_{\{i=j\}}-d_i x_j)_{i=j}^n .
+\]
+Then, with $Z_n$ empty,
+\begin{equation}\label{eq:window}
+ R_{n+1}=\sum_{j=0}^n\det[p_j,W_j Z_j].
+\end{equation}
+\end{lemma}
+\begin{proof}
+The square matrix $(d_i x_j)_{i,j=0}^n$ has rank at most $n$.
+Change its columns in increasing order of $j$, replacing the
+diagonal element in column $j$ by $R_{j+1}$ and all entries below
+it by zero. The determinant change in this column is
+\[
+ (R_1\cdots R_j)\det[p_j,W_j[x_{j+1},\ldots,x_n]],
+\]
+since the preceding columns are already triangular. The initial
+determinant is zero and the final one is $R_1\cdots R_{n+1}$.
+Division by $R_1\cdots R_n$ gives \eqref{eq:window}.
+\end{proof}
+
+For the functional midpoint, the entries of $p_j$ are small by
+consistency. A single extra observation can improve the term
+with $j=0$. In Section~\ref{sec:horizon} we use this improvement
+after switching from a finite policy to functional centering.
+
+\begin{proof}[Proof of the upper bound in \eqref{eq:polynomial}]
+Return to $R_t=\max(1,\mx{x_t})$. Choose a coordinate attaining
+$\mx{x_{t+1}}$ and two feasible rows attaining the endpoints of
+its prediction interval at $x_t$. Orient and scale their
+half-difference to get $d_t$ with
+\begin{equation}\label{eq:wits}
+ \mx{d_t}\le D,\qquad d_t x_t=R_{t+1}-1,\qquad
+ |d_t x_s|\le1\quad(t-n\le s<t).
+\end{equation}
+Here $F_{i,t}$ is the row set used for centering, with
+\eqref{eq:row} restricted to the last $n$ completed transitions
+in the short version. In the chosen coordinate $i$, \eqref{eq:two} gives
+$0\le R_{t+1}-1\le\rad(F_{i,t}x_t)$. The right side is the
+absolute evaluation of the unscaled half-difference.
+Thus a scale in $[0,1]$ suffices,
+including zero when the radius vanishes. The last inequalities
+follow from \eqref{eq:pair} in either version.
+For initial windows pad the history with zero states and rows.
+
+Relabel any $n+1$ consecutive transitions as $0,\ldots,n$.
+In \eqref{eq:window} we have $\mx{p_j}\le1$. With $k=n-j$,
+factor
+\[
+ [p_j,W_j Z_j]=[p_j,W_j]\begin{pmatrix}1&0\\0&Z_j\end{pmatrix}.
+\]
+In the Cauchy--Binet expansion every nonzero term uses the first
+index. The other $k$ indices can be chosen in $\binom nk$ ways.
+The two minors have moduli at most $H_{k+1}D^k$ and $H_k$,
+respectively. Summing proves the claimed polynomial bound.
+
+In the term of order $n$, the determinant factors as
+$\det[p_0,W_0]\det Z_0$. If for some nonzero $v$ all the rows
+satisfy $|d_i v|\le1$, replace a column of $W_0$ corresponding
+to a largest coordinate of $v$ by $W_0v$. The first determinant
+changes in modulus by the factor $\mx v$. Now two columns are
+bounded by one, giving the additional estimate
+\begin{equation}\label{eq:reduced}
+ |\det[p_0,W_0 Z_0]|\le H_{n+1}H_n D^{n-1}/\mx v .
+\end{equation}
+\end{proof}
+
+\subsection{A bound with absolute comparison constants}
+The bounds in \eqref{eq:polynomial} answer the fixed-dimensional question.
+When $D=a/n$ with fixed $a>1$, the prior still allows unstable
+plants in every dimension. The next result gives a bound on their
+minimax peak independent of $n$ and locates the change of growth
+when $a$ increases.
+
+\begin{theorem}\label{thm:joint}
+Put $a=nD$. For all $n\ge1$ and $D\ge0$, with absolute comparison
+constants,
+\begin{equation}\label{eq:joint}
+ \log\gamma_n(D)\asymp
+ \begin{cases}
+ a,&0\le a\le1,\\
+ a^2,&1\le a\le\sqrt n,\\
+ n(1+\log(a/\sqrt n)),&a\ge\sqrt n .
+ \end{cases}
+\end{equation}
+In particular for $a\ge\sqrt{en}$,
+\begin{equation}\label{eq:largejoint}
+ 1+e^{-3n}\sqrt{n!}\,D^n\le\gamma_n(D)
+ \le\sqrt n\,(n+1)^2(\sqrt n\,D)^n .
+\end{equation}
+\end{theorem}
+
+To prove the upper bound we use the matrix of least Frobenius
+norm consistent with the data. The sum of squared changes of
+this matrix is bounded. In the expansion \eqref{eq:window} we
+can use this information in every term. For $k\ge1$ put
+$b_k(a)=(a/\sqrt k)^k$, $b_0(a)=1$ and
+\[
+ \mathcal B_n(a)=\sum_{k=0}^n(2k+1)b_k(a),\qquad
+ \mathcal B_\infty(a)=\sum_{k=0}^\infty b_k(a).
+\]
+The infinite sum converges for all $a$ by the root test.
+
+\begin{proposition}\label{prop:energy}
+Let $M_t$ minimize the squared Frobenius norm among matrices with
+rows in \eqref{eq:row}. The policy $u_t=-M_t x_t$ guarantees
+\begin{equation}\label{eq:energy}
+ \sup_t\mx{x_t}\le
+ \min\{\sqrt n\,\mathcal B_n(a),\ 1+a \mathcal B_n(a),\ 1+a \mathcal B_\infty(a)\}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+The minimizer is unique by strict convexity. Differentiating
+along the segment from $M_t$ to any feasible $M$ gives
+$\|M-M_t\|_F^2\le\|M\|_F^2-\|M_t\|_F^2$. Thus
+\begin{equation}\label{eq:budget}
+ r_t=\|M_{t+1}-M_t\|_F,\qquad \sum_{t\ge0}r_t^2\le\|A\|_F^2\le a^2.
+\end{equation}
+Row by row this also gives $\eu{A_i-M_{t,i}}\le\eu{A_i}\le a/\sqrt n$.
+Let $z_t=x_t/\sqrt n$, $S_t=\eu{z_t}$ and $Q_t=\max(1,S_t)$.
+Since $M_{t+1}$ explains the last observation,
+\[
+ z_{t+1}=(M_{t+1}-M_t)z_t+e_t,\qquad \eu{e_t}\le1 .
+\]
+Hence $S_{t+1}\le1+r_t S_t$ and $\mx{x_{t+1}}\le1+aS_t$.
+The product of any $k$ distinct increments $r_t$ is at most
+$b_k(a)$ by \eqref{eq:budget} and the arithmetic-geometric mean
+inequality. Iteration gives $S_t\le \mathcal B_\infty(a)$.
+
+To truncate at $n$ take $d_t=z_{t+1}^{\mathsf T}(M_{t+1}-M_t)/S_{t+1}$
+for $S_{t+1}>1$ and $d_t=0$ otherwise. Then
+\[
+ \eu{d_t}\le r_t,\qquad |d_t z_t-Q_{t+1}|\le1,\qquad
+ |d_t z_s|\le2\quad(s<t).
+\]
+The last bound holds because both estimates satisfy all earlier
+slabs. Apply \eqref{eq:window} to $z_t,Q_t$ on a window, padding
+by zeros as needed. For $k=n-j$ the first column has absolute
+sum at most $2k+1$. In its cofactor expansion, each $k$-row minor
+of the remaining product is bounded by the product of the $k$
+row norms and $k$ normalized column norms. This follows from
+Cauchy--Binet and Cauchy--Schwarz on the minors of the factors,
+then the Gram determinant bound. The column norms are at most
+one, so each cofactor is bounded by $b_k(a)$. This gives
+$Q_{n+1}\le \mathcal B_n(a)$ in local indices and proves \eqref{eq:energy}.
+\end{proof}
+
+\subsection{Lower bounds at the appropriate dimension}
+For the converse, the analogue of having a budget for the squared
+increments is to retain many possible matrix completions. We use
+Gaussian measure on a subspace of matrices to quantify the choices
+left after specifying their action on successive orthogonal
+directions. The proof in Appendix~\apref{sec:dimension} uses
+log-concavity of Gaussian marginals on convex sets
+\cite[Theorem~6]{Prekopa}. We fix the feedback first and use
+Gaussian measure only to select a deterministic matrix.
+
+\begin{proposition}\label{prop:gauss}
+For every $n\ge1$ and $D\ge0$,
+\begin{equation}\label{eq:gauss}
+ \gamma_n(D)\ge1+e^{-3n}\sqrt{n!}\,D^n .
+\end{equation}
+\end{proposition}
+
+For $a$ appreciably smaller than $\sqrt n$, it is more effective to
+use \eqref{eq:gauss} on averages of groups of coordinates. Their
+dynamics have a larger entry bound with the same disturbance bound.
+
+\begin{lemma}\label{lem:group}
+If $1\le k\le n$ and $m=\lfloor n/k\rfloor$, then
+$\gamma_n(D)\ge\gamma_k(mD)$.
+\end{lemma}
+\begin{proof}
+Choose disjoint groups $G_1,\ldots,G_k$ of $m$ coordinates.
+For a plant $B$ with entry bound $mD$ in dimension $k$, put
+\[
+ A_{G_i,G_j}=(B_{ij}/m)\one\one^{\mathsf T},\qquad
+ w_{t,r}=\bar w_{t,i}\quad(r\in G_i),
+\]
+where $\bar w_t$ is the disturbance in dimension $k$. Set all
+other entries and disturbances to zero. The group averages satisfy
+\begin{align*}
+ \bar x_{t+1}&=B\bar x_t+\bar u_t+\bar w_t,\\
+ x_{t+1,r}-\bar x_{t+1,i}&=u_{t,r}-\bar u_{t,i}\quad(r\in G_i).
+\end{align*}
+Unused coordinates satisfy $x_{t+1,r}=u_{t,r}$.
+From rest the controller can thus reconstruct the full history
+from the average history and its own past actions.
+It induces a causal policy in dimension $k$. Taking worst cases
+and then infima gives the claim since $\mx{\bar x_t}\le\mx{x_t}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:joint}]
+Lemma~\ref{lem:group} with $k=1$ and $m=n$ gives
+$\gamma_n(D)\ge\gamma_1(nD)=1+a$.
+For general $k$, Lemma~\ref{lem:group}, \eqref{eq:gauss},
+$m\ge n/(2k)$ and $k!\ge(k/e)^k$ give
+\begin{equation}\label{eq:envelope}
+ \gamma_n(D)\ge1+\max_{1\le k\le n} b_k(ca),\qquad
+ c=e^{-7/2}/2 .
+\end{equation}
+For $a\le1$ the upper bound $1+a\mathcal B_\infty(1)$ suffices.
+For $1\le a\le\sqrt n$ choose $k=\lfloor c^2a^2/e\rfloor$
+if $c^2a^2/e\ge2$. Then $\log b_k(ca)\ge k/2\ge c^2a^2/(4e)$.
+In the remaining bounded interval use $\gamma_n(D)\ge1+a$.
+For the upper estimate, the maximum of $t\log(a/\sqrt t)$ over
+$t>0$ is $a^2/(2e)$, and $b_k(a)\le e^{-k/2}$ for $k\ge ea^2$.
+By \eqref{eq:energy},
+\begin{equation}\label{eq:infinite}
+ \log\gamma_n(D)\le a^2/(2e)+O(\log(1+a))\qquad(a\ge1).
+\end{equation}
+
+For $a\ge\sqrt n$ the result at $\sqrt n$ and monotonicity in
+$D$ give a lower bound of order $n$ for the logarithm. Also
+\eqref{eq:gauss} gives $n\log(a/\sqrt n)-7n/2$. Together they
+give the lower bound in \eqref{eq:joint}. For the upper bound
+use \eqref{eq:infinite} through $\sqrt{en}$. Beyond that point
+$b_k(a)$ increases for $0\le k\le n$, so
+$\gamma_n(D)\le\sqrt n\,(n+1)^2(a/\sqrt n)^n$ by
+\eqref{eq:energy}. This proves \eqref{eq:largejoint} as well.
+\end{proof}

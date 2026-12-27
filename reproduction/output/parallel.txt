@@ -1,0 +1,52 @@
+short (1, 1) (29314137, 88)
+short (1, -1) (1118349, 41)
+short (-1, 1) (914602, 43)
+short (-1, -1) (12679, 33)
+Total short 31359767 88
+wide (1, 1) (2592836, 45)
+wide (1, -1) (306740, 37)
+wide (-1, 1) (267113, 39)
+wide (-1, -1) (3551, 25)
+Total wide 3170240 45
+small (1, 1) (47, 9)
+small (1, -1) (20, 6)
+small (-1, 1) (85, 11)
+small (-1, -1) (10, 4)
+Total small 162 11
+C++ operations checked against exact rational data 4096
+low (1, 1, 1) leaves 6687 depth so far 17
+low (1, 1, -1) leaves 2058 depth so far 17
+low (1, -1, 1) leaves 3896 depth so far 17
+low (1, -1, -1) leaves 492 depth so far 17
+low (-1, 1, 1) leaves 8555 depth so far 21
+low (-1, 1, -1) leaves 2116 depth so far 21
+low (-1, -1, 1) leaves 3509 depth so far 21
+low (-1, -1, -1) leaves 458 depth so far 21
+Total low 27771 21
+middle (1, 1, 1) leaves 826174641 depth so far 70
+middle (1, 1, -1) leaves 570376 depth so far 70
+middle (1, -1, 1) leaves 3060152 depth so far 70
+middle (1, -1, -1) leaves 76899 depth so far 70
+middle (-1, 1, 1) leaves 33742814 depth so far 70
+middle (-1, 1, -1) leaves 480033 depth so far 70
+middle (-1, -1, 1) leaves 3670717 depth so far 70
+middle (-1, -1, -1) leaves 37748 depth so far 70
+Total middle 867813380 70
+continuation (1, 1, 1) leaves 2527414925 depth so far 63
+continuation (1, 1, -1) leaves 1949982 depth so far 63
+continuation (1, -1, 1) leaves 11490422 depth so far 63
+continuation (1, -1, -1) leaves 115793 depth so far 63
+continuation (-1, 1, 1) leaves 62089794 depth so far 63
+continuation (-1, 1, -1) leaves 550175 depth so far 63
+continuation (-1, -1, 1) leaves 6705634 depth so far 63
+continuation (-1, -1, -1) leaves 79560 depth so far 63
+Total continuation 2610396285 63
+departure (1, 1, 1) leaves 62387 depth so far 36
+departure (1, 1, -1) leaves 5652 depth so far 36
+departure (1, -1, 1) leaves 9241 depth so far 36
+departure (1, -1, -1) leaves 1452 depth so far 36
+departure (-1, 1, 1) leaves 49565 depth so far 36
+departure (-1, 1, -1) leaves 4016 depth so far 36
+departure (-1, -1, 1) leaves 7836 depth so far 36
+departure (-1, -1, -1) leaves 1234 depth so far 36
+Total departure 141383 36

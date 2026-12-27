@@ -1,0 +1,359 @@
+\section{The exact cost of one-step prediction}\label{sec:reflect}
+
+The first three actions of $K^{\rm f}$ from rest attain $V_3$.
+For $D>0$ the fourth state can come arbitrarily close to the
+larger peak in \eqref{eq:bad}. We construct such histories, then
+bound every later state using three consecutive centering actions.
+The same block estimate, in different row coordinates, will allow
+us to return to functional centering in an optimal controller.
+
+\subsection{A fourth-state lower bound}\label{sec:fourth}
+Under $K^{\rm f}$ the first two actions vanish for every $D>0$.
+For
+$0<\epsilon<\min(1,1/(2D),1/(2D^2))$ choose
+\[
+ x_1=(\epsilon,\epsilon)^{\mathsf T},\qquad
+ x_2=(1,1-2D\epsilon)^{\mathsf T}.
+\]
+Since $y_{1,1}=1$, the first row $a$ must satisfy
+$0\le\epsilon(a_1+a_2)\le2$. Thus only the half-square with
+nonnegative row sum remains. The second square is unchanged. At the three vertices of the first
+set the extreme predictions give the interval
+$[-2D^2\epsilon,2D-2D^2\epsilon]$. In particular its midpoint
+tends to $D$ although the two coordinate intervals are still
+$[-D,D]$. The observation
+\[
+ y_2=(-1+2D^2\epsilon,1+2D-2D^2\epsilon)^{\mathsf T}
+\]
+allows both first rows $\pm(D,-D)$ and the second row $(D,D)$.
+After centering we have
+\[
+ x_3=(-1-D+4D^2\epsilon,1+2D-2D^2\epsilon)^{\mathsf T}.
+\]
+The first pair and the final disturbance give
+\begin{equation}\label{eq:loss}
+ \mx{x_4}\ge 1+2D+3D^2-6D^3\epsilon
+\end{equation}
+for a fixed plant by \eqref{eq:pair}. Letting $\epsilon\downarrow0$
+gives the lower bound in \eqref{eq:bad}. At $\epsilon=0$ the
+first square would remain intact. Thus the posterior $F_{1,2}$
+need not vary continuously in Hausdorff distance with the feasible
+history through $x_2$.
+
+\subsection{Two reflections in prediction intervals}
+Consider compact convex row sets containing the true rows. At each
+time $j$ center their predictions as in \eqref{eq:two} and update by
+\begin{equation}\label{eq:updates}
+ A_{i,\cdot}\in F_{i,j+1}\subseteq
+ \{a\in F_{i,j}:|a x_j-y_{j,i}|\le1\}.
+\end{equation}
+Here $F_{i,j}$ may begin with a selection of the data. We can reflect
+any feasible evaluation about its midpoint and realize the result
+by another row. The first reflection will bound the combination
+$2(lX_1-kX_2)$ in \eqref{eq:tworows}, where $X_1,X_2$ are the
+components of the first successor and $k,l$ are planar determinants.
+To eliminate the two prediction midpoints, we augment each row
+by the disturbance explaining the first observation. The determinants
+then occur as the last components of the following cross products.
+For planar rows write $[p,q]=p_1q_2-p_2q_1$.
+
+\begin{lemma}\label{lem:reflection}
+Let $P=(p,\alpha)$, $B=(d,r)$, $U=(u,\beta)$, $Q=(q,g)$
+and $V=(v,h)$, with $r\ge0$ and $P\pm B,U,Q,V\in[-1,1]^3$.
+Put
+\begin{align*}
+ (K,k)&=(P-U)\times B/2,\qquad (L,l)=(Q-V)\times B/2,\\
+ T&=(L,l)\cdot U-(K,k)\cdot Q+l(\alpha-r\beta)-kg .
+\end{align*}
+Then $|T|+\on K+\on L\le6$.
+\end{lemma}
+\begin{proof}
+Set $a=|d_1|$, $b=|d_2|$. We have $|p_i|\le1-|d_i|$ and
+$|\alpha|\le1-r$. Expanding the cross products gives
+\begin{align*}
+ 2T={}&r([p,q]-[u,v])+(g+h)[u,d]-2g[p,d]\\
+      &+(2\alpha-r\beta)[q,d]-(\alpha+(1-r)\beta)[v,d],\\
+ 2\on K={}&\on{r(p-u)-(\alpha-\beta)d},\\
+ 2\on L={}&\on{r(q-v)-(g-h)d}.
+\end{align*}
+Substitute $\alpha=(1-r)\alpha_0$ with $|\alpha_0|\le1$.
+The sum of the three absolute-value bounds is convex in $r$.
+For $r=0$ use $|[p,d]|\le a+b-2ab$ and
+$|g+h|+|g-h|\le2$ and the same inequality for $\alpha,\beta$.
+We obtain
+\[
+ 2(|T|+\on K+\on L)\le6(a+b)+2(a+b-2ab)\le12 .
+\]
+
+For $r=1$, $\alpha=0$. Put $A_i=p_i+\beta d_i$, so $|A_i|\le1$.
+In $2T$ the terms for an ordered pair $i\ne j$ are, up to a common
+sign,
+\[
+ A_i q_j-u_i v_j+d_j\big((g+h)u_i-2g p_i\big).
+\]
+Including the terms for indices $i$ of $2\on K$ and $j$ of $2\on L$
+gives an upper bound of
+\begin{align*}
+ &|A_i q_j-u_i v_j|+|A_i-u_i|+|q_j-v_j|\\
+ &\qquad+|d_j|\big(|g+h|+2|p_i|+|g-h|\big)
+ \le 4+|d_j|(4-2|d_i|).
+\end{align*}
+For the first three terms separate convexity reduces the test to
+the $16$ choices $(A_i,q_j,u_i,v_j)\in\{-1,1\}^4$.
+If both differences are nonzero the two products agree.
+Otherwise the sum is at most four as well. Summing over the two
+orders gives $8+4(a+b)-4ab\le12$.
+\end{proof}
+
+We apply Lemma~\ref{lem:reflection} in coordinates obtained from
+a parallelogram enclosing each row set. A previous observation on
+a large state allows us to use a parallelogram of smaller area.
+
+\begin{proposition}\label{prop:reflect}
+In the plane let $D>0$ and use \eqref{eq:updates} for three
+centering actions starting at $t$. Suppose each coordinate
+projection of $F_{i,t}$ has length at most $2D$ and
+$F_{i,t}\subseteq c_i+[-1,1]^2 M$ for a common invertible $M$.
+Then
+\begin{equation}\label{eq:reflected}
+ \mx{x_{t+3}}\le1+3|\det M|+3D .
+\end{equation}
+One may take $|\det M|=D^2$. If both sets retain the observation
+on $x_s$, $s<t$, with $R=\mx{x_s}>0$, one may take
+$|\det M|=D/R$.
+\end{proposition}
+
+\begin{proof}
+Use row coordinates $a$ for a physical row $c_i+aM$ and put
+$z=Mx_t$, $x=x_{t+1}=(X_1,X_2)^{\mathsf T}$, $y=x_{t+2}$.
+If $m_i$ is the midpoint of $a z$ in row $i$ at $t$, every row
+at $t+1$ satisfies $a z+w_{t,i}=X_i+m_i$ for some admissible
+disturbance.
+
+\noindent\textbf{First reflection.}
+In the normalized row sets at $t+1$, take $p\pm d,u$ in row one
+and $q,v$ in row two. Order the pair so that $r=-dz\ge0$.
+Denote the disturbances at $t$ for $p\pm d,u$ by $\alpha\pm r,\beta$
+and those for $q,v$ by $g,h$. In the notation of
+Lemma~\ref{lem:reflection}, for $\widehat z=(z_1,z_2,1)^{\mathsf T}$,
+\[
+ P\widehat z=U\widehat z=X_1+m_1,\qquad
+ Q\widehat z=V\widehat z=X_2+m_2,\qquad B\widehat z=0 .
+\]
+Thus both cross products are parallel to $\widehat z$ or zero,
+so $K=k z^{\mathsf T}$ and $L=l z^{\mathsf T}$.
+The combination $p-\beta d$ has disturbance $\alpha-r\beta$.
+Reflecting its evaluation and that of $q$ at $t$ gives
+$f_1,f_2\in[-1,1]^2$ with
+\[
+ 2m_1=(p-\beta d+f_1)z,\qquad 2m_2=(q+f_2)z .
+\]
+Substitution in Lemma~\ref{lem:reflection} yields
+\begin{equation}\label{eq:tworows}
+ 2(lX_1-kX_2)=T-Lf_1^{\mathsf T}+Kf_2^{\mathsf T},
+ \qquad |lX_1-kX_2|\le3 .
+\end{equation}
+This holds for all the rows just chosen, before imposing the
+observation of $y$.
+
+\noindent\textbf{Second reflection.}
+Now take $p\pm d,q$ still feasible at $t+2$. At $t+1$ choose
+$u,v$ by reflecting the evaluations of $p,q$ in their respective
+prediction intervals. In physical coordinates put
+\[
+ d'=dM,\qquad E=\tfrac12\begin{pmatrix}p-u\\ q-v\end{pmatrix}M,
+ \qquad s=d'x .
+\]
+Then $y=Ex+w'$ where $|w'_1|\le1-|s|$ and $|w'_2|\le1$,
+because both first rows explain $y$. All entries of $E,d'$ are
+bounded in modulus by $D$. For the rows $E_i$ of $E$ we have
+\[
+ d'E-(\tr E)d'=([E_2,d'],-[E_1,d'])=(\det M)(l,-k).
+\]
+Hence by \eqref{eq:tworows},
+\[
+ |d'y|\le3|\det M|+2D|s|+|d'_1|(1-|s|)+|d'_2|
+ \le3|\det M|+3D .
+\]
+Permuting the two coordinates and the columns of $M$ gives the
+other row bound. Centering at $y$ proves \eqref{eq:reflected}.
+
+For the first choice take $M=DI$ with each $c_i$ the coordinate
+midpoint. For the second suppose $|x_{s,1}|=R$. Keep $c_{i,2}$
+at its midpoint and take $c_{i,1}$ so that $c_i x_s=y_{s,i}$.
+Then for $b\in F_{i,t}$ the coordinates of $(b-c_i)M^{-1}$
+are bounded by one for $M^{-1}=[x_s,e_2/D]$. This gives
+$|\det M|=D/R$.
+\end{proof}
+
+\subsection{The sharp linear term}
+With $M=DI$, \eqref{eq:reflected} leaves an excess $D$ over the
+limit in \eqref{eq:loss}. We recover it by comparing the center of
+the surviving pair with the opposite endpoint at $t+1$. If this
+comparison alone is insufficient, we use the first observation to
+bound the first component of the response in the chosen coordinates.
+
+\begin{proposition}\label{prop:passive}
+Under the assumptions of Proposition~\ref{prop:reflect},
+$\mx{x_{t+3}}\le 1+2D+3D^2$. Consequently \eqref{eq:bad} holds.
+\end{proposition}
+\begin{proof}
+Use $M=DI$ and the notation of Proposition~\ref{prop:reflect},
+with $z=D x_t$, $x=(X,Y)^{\mathsf T}=x_{t+1}$ and $y=x_{t+2}$.
+
+\noindent\textbf{Step 1. The opposite endpoint.}
+For a first-row pair $p\pm d$ and a second row $q$ consistent
+through $y$, sign the axes so $d=(a,b)\ge0$. We may suppose
+$dy\ge0$ by reversing $z,x,y$ and the disturbances. We may also
+take $s=dx\ge0$. Indeed negating all normalized rows and $x$
+together reverses the disturbances explaining $x$ and preserves
+every evaluation on $x$. Reordering the pair keeps $d$ unchanged.
+These transformations apply to the two centered transitions
+within the block.
+
+At $t+1$ choose $u,v$ anew to minimize their respective row
+evaluations on $x$. For this choice use $s=dx$ and $E$ in
+normalized coordinates, so the corresponding physical quantities
+in the second reflection of Proposition~\ref{prop:reflect} are
+$Ds$ and $DE$. Thus
+\[
+ E=\tfrac12\begin{pmatrix}p-u\\q-v\end{pmatrix}
+   =\begin{pmatrix}h&m\\e&f\end{pmatrix},\qquad
+ k=bh-am,\quad l=be-af,\quad g=dEx .
+\]
+In row one the upper endpoint is at least $px+s$, so $px$
+exceeds the midpoint by at most $E_1x-s/2$. In row two the
+corresponding bound is $E_2x$. The disturbance explaining $y$
+for $p$ has modulus at most $1-Ds$. It follows that
+\[
+ Ddy\le D^2(g-3as/2)+D(a+b),\qquad 0\le s\le1/D.
+\]
+Since $D^2(2-a-b)s\le D(2-a-b)$, it suffices to prove
+\begin{equation}\label{eq:passivegoal}
+ g\le3+cs,\qquad c=2-b+a/2 .
+\end{equation}
+
+\noindent\textbf{Step 2. Reduction to a positive first component.}
+We have $g=(h+f)s+lX-kY$ and $|lX-kY|\le3$ by \eqref{eq:tworows},
+which allows any $u,v$ surviving at $t+1$ and either sign of $d$.
+We also have $|lX|\le3$. In fact we can repeat the first reflection
+with the second prior equal to the unit square and second response
+zero. The second rows $E_2,-E_2$ are possible with disturbances
+$-E_2z,E_2z$ because $q,v$ both explain $x$. Their half-difference
+and hence $l$ stay unchanged.
+
+If $\tau=h+f-c\le0$, the bound $|lX-kY|\le3$ gives
+\eqref{eq:passivegoal} since $s\ge0$. Suppose $\tau>0$. From
+$|h|\le1-a/2$, $|m|\le1-b/2$, $|e|,|f|\le1$ we get
+\[
+ b>a,\quad h>1-b+a/2,\quad f>1-b+a,
+\]
+and hence
+\[
+ k-b\tau=b(c-f)-am\ge(b-a)(1-b)\ge0.
+\]
+If $X\le0$, then $Y\ge0$ and
+$g-cs=(l+a\tau)X-(k-b\tau)Y\le lX\le3$.
+For $X>0$ put
+\[
+ A_0=a/b,\qquad F=f+A_0m,\qquad B=l+A_0 k=b(e+A_0h-A_0F).
+\]
+Here $(1-b)(1-A_0)+a/2\le F\le c$ and $g=BX+Fs$.
+We need only prove $BX\le3$ when $B>0$.
+
+\noindent\textbf{Step 3. Bounding the first response.}
+Let $Z=|z_1|$, $T=|z_2|$, $\sigma=\sgn z_1$,
+$r=\sigma dz$, $\rho=|r|$, $U=\sigma E_1 z$ and $W=\sigma E_2 z$.
+The rows explaining $x$ give
+\begin{equation}\label{eq:passivereg}
+ \begin{aligned}
+ T&\le A_0 Z+\rho/b,\qquad B Z=bW+aU-Fr,\\
+ \rho&\le1,\qquad |U|\le1-\rho/2,\qquad |W|\le1 .
+ \end{aligned}
+\end{equation}
+Indeed if $p$ uses disturbance $\alpha$, then $p\pm d,u$ use
+$\alpha\mp dz,\alpha+2\sigma U$. Thus
+$\alpha\le1-\max(\rho,2\sigma U)$. The upper prediction endpoint
+at $z$ is at least $pz+\max(\rho,-2\sigma U)$ and the lower
+endpoint is at least $-Z-T$. With $J=1+A_0(1-b)$ we get
+\begin{align}
+ X=pz+\alpha-m_1
+ &\le 1+(pz+Z+T)/2-\rho-\max(\rho/2,|U|)\notag\\
+ &\le 1+JZ+(1/b-3/2)\rho-\max(\rho/2,|U|).
+ \label{eq:passiveX}
+\end{align}
+We used
+$\max(\rho,2\sigma U)+\max(\rho,-2\sigma U)/2
+\ge\rho+\max(\rho/2,|U|)$, followed by
+$pz\le(1-a)Z+(1-b)T$ and \eqref{eq:passivereg}.
+Since $p_1\ge2h-1$ and $p_2\ge2m-1$, we can subtract
+$(h-a/2)_+Z$ for $z_1<0$ and $(m-b/2)_+T$ for $z_2<0$.
+
+\noindent\textbf{Step 4. Endpoint tests.}
+Multiply \eqref{eq:passiveX} by $B$ and substitute for $BZ$
+from \eqref{eq:passivereg} with $W\le1$. For either sign of $r$
+we have an affine function of $\rho,U$ minus $B\max(\rho/2,|U|)$.
+The affine coefficient of $U$ is nonnegative. Its maximum after
+the subtraction therefore occurs at $U=\rho/2$ or $1-\rho/2$.
+Both tests are affine in $\rho$. For $r<0$ we use the
+deductions after \eqref{eq:passiveX}, subtracting $(1-b)Z$ if
+$z_1<0$ and $(m-b/2)_+T$ otherwise. In both cases the new
+coefficient $J'$ of $Z$ is nonnegative, so the coefficient of
+$U$ remains nonnegative and the same endpoint test applies.
+At $\rho=0$ the unreduced bound is
+\[
+ BX\le\max\{B+Jb,J(b+a)\}\le3,
+\]
+since $B\le b(1+A_0)$, $b(1+A_0+J)\le b(4-b)$ and
+$J(b+a)\le2b(2-b)$. At $\rho=1$ it suffices to take $U=1/2$.
+
+If $r\ge0$, we obtain
+\[
+ J(b+a/2-F)+(1/b-1)B
+ \le(2-b)3b/2+2(1-b)\le3 .
+\]
+If $r<0$ and $\sigma=-1$, subtract $(1-b)Z$ since
+$h-a/2>1-b$. With $J'=J-(1-b)$ we obtain, using
+$F\le1+A_0(1-b/2)$,
+\begin{align*}
+ J'(b+a/2+F)+(1/b-1)B
+ &\le J'(b+a/2)+(1-b)(1+A_0(1-a/2))\\
+ &\qquad+b(1+A_0(1-b/2))\\
+ &=1+b^2+A_0(1+b-b^2)\le3 .
+\end{align*}
+
+If $r<0$ and $\sigma=1$, then $z_2=-T$ and $T=A_0Z+\rho/b$.
+Set $C=1-b-(m-b/2)_+$ and $J'=1+A_0 C$. Subtracting
+$(m-b/2)_+T$ gives
+\[
+ X\le1+J'Z+(C/b-1/2)\rho-\max(\rho/2,|U|).
+\]
+Since $0\le C\le1-b$ and $m\le1-b/2-C$, the test at $\rho=1$ is
+\begin{align}
+ J'(b+a/2+F)+(C/b)B
+ &\le J'(b+a/2)+1+A_0(1-b/2-C)\notag\\
+ &\qquad+C(1+A_0(1-a/2))\notag\\
+ &=1+b+A_0+C(1+a).\label{eq:passiveend}
+\end{align}
+If this exceeds three, then $1-A_0<aC\le b(1-b)\le1/4$.
+Set $H=1-a/2-h$, $P=1-f$. We have $H+P<b(1-A_0)$ by
+$\tau>0$, and $A_0C\ge b(1-A_0)$. Consequently
+\begin{align*}
+ h-A_0m&\ge1-A_0-H+A_0 C>(1-A_0)(1-b)+P+A_0 C\\
+       &\ge1-A_0+A_0 P\ge e-A_0 f .
+\end{align*}
+Also $m\le1-b/2<f$ since $A_0>3/4$. Hence throughout this case
+\[
+ W=(e-A_0 f)Z-f\rho/b\le (h-A_0m)Z-m\rho/b=U .
+\]
+Using $W\le U$ in the endpoint tests decreases the bound at
+$\rho=1$ by $J'b/2\ge aC$ (as $A_0 C\le1$).
+Thus \eqref{eq:passiveend} reduces to $1+b+A_0+C\le3$.
+This proves \eqref{eq:passivegoal}.
+
+The second row has the same estimate. The action at $y$ now
+bounds $x_{t+3}$. Under $K^{\rm f}$ from rest we have $\mx{x_1},\mx{x_2}\le1+2D$,
+and each $x_j$ with $j\ge3$ ends a block of three actions. Together with
+\eqref{eq:loss} and the immediate case $D=0$, this proves
+\eqref{eq:bad}.
+\end{proof}

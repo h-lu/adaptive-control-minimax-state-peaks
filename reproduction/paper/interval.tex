@@ -1,0 +1,665 @@
+\section{When a coefficient update needs correction}\label{sec:interval}
+
+We prove Lemma~\ref{lem:interval}. For the preceding state $z^-$,
+the current state $z$ and the uncorrected successor $x$, recall
+the three scales in Section~\ref{sec:coef},
+\[
+ (m,n)=D(|z^-_i|,|z^-_j|),\quad (s,t)=(|z_i|,|z_j|),\quad
+ (U,V)=(|x_i|,|x_j|)/D .
+\]
+At $z$ the normalized radii in row $i$ are $f,e$ in order $i,j$,
+and in row $j$ they are $G,H$ in order $j,i$. A subscript zero
+refers to the radii at $z^-$. The new radii of row $i$ are $a,b$.
+We must either prove
+$aU+bV\le2+2q_D$ or show that all three correction tests hold
+and the excess is at most $a/5$. In the estimate from
+\eqref{eq:clip} we keep the actual support $r$ of the other row
+about its box center. Replacing it by $Gt+Hs$ too early loses
+the information in the preceding observation.
+
+For $q_D+r\ge2at$ the bound is nondecreasing in $b$, so we
+can eliminate this variable. The opposite inequality requires
+a second estimate, signed according to the previous regressor.
+Each case has a region near equality which we treat analytically.
+We give the exact rational subdivision for the rest of each case.
+
+We use $D\le D_+$ and $q_D\ge q$ with $(D_+,q)=(4/3,3/4)$,
+except where a tighter enclosure is specified. Put
+\[
+ T=2+2D_+,\qquad P_+=1+D_+T,\qquad R_+=D_+P_+,\qquad C=2+2q .
+\]
+By \eqref{eq:invariant}, $s,t\le P_+$, $m,n\le R_+$,
+$f_0m+e_0n,G_0n+H_0m\le P_+-1$, and $r\le T$.
+For use at successive times define
+\begin{equation}\label{eq:decay}
+ u(x)=\min\{q,(x-D_+)_+/D_+^2\},\qquad
+ w(x)=\min\{q,(x-1)_+/D_+\}.
+\end{equation}
+By Lemma~\ref{lem:aux} we have $1/e_0\ge f_0+u(m)$ and
+$1/e\ge f+w(s)$ when the respective radii are positive.
+Indeed if $1/e_0-f_0<q$, then $e_0>1/2$ and
+$m\le D_+(1+D_+(1/e_0-f_0))$.
+The other case follows from $u(m)\le q$. The same argument
+applies in row $j$ to $1/H_0\ge G_0+u(n)$ and $1/H\ge G+w(t)$.
+
+\subsection{Eliminating a radius when \texorpdfstring{$q_D+r\ge2at$}{the other support is large}}\label{sec:eliminate}
+In this range we will prove $aU+bV\le2+2q_D$ without correction.
+Weighting the two bounds in \eqref{eq:clip} by $a,b$ gives
+slopes $q_D+r$ and $q_D+r-2at$ in $b$ at fixed $r$.
+We can therefore replace $b$ by $e$, or by
+any smaller valid upper bound. Put $g=q+fs$ and $y=et$.
+If $y\le g$, replacing $b$ by $e$ and reducing $q_D$ to $q$
+in the excess over the target gives the sufficient inequality
+\begin{equation}\label{eq:htest}
+ a[g+y-2\max(as,y)]+e(q+r)\le C .
+\end{equation}
+The coefficient of $q_D$ in that excess is $a+e-2\le0$.
+If $s\le1$, the first term in \eqref{eq:htest} is at most
+$f(g-y)$. Using $r\le s+t$, the excess is at most
+\[
+ (f+e)s-2-q(2-f-e)+(1-f)(y-fs)\le0 .
+\]
+
+For $y\ge g$ it is enough to check
+\begin{equation}\label{eq:hbig}
+ er-(2-e)(y-fs)\le2,\qquad (e+g/t)(q+r)\le 2C .
+\end{equation}
+Indeed $t>0$. When $q_D\ge y-fs$, take $b=e$ and reduce $q_D$
+to $y-fs$ in the excess to get the first test. Otherwise $U\ge0$
+in \eqref{eq:clip} gives $b\le(q_D+fs+y)/(2t)$. Substitution
+gives the sufficient bound
+\[
+ (q_D+fs+y)(q_D+r)/(2t)\le 2+2q_D.
+\]
+The difference of the two sides is convex in $q_D$ and its
+endpoint tests at $y-fs$ and $q$ are \eqref{eq:hbig}.
+
+\noindent\textbf{Loss in the second row.}
+Let $M,N>0$ be upper bounds on $m,n$ and put $\ell=s+t-r$.
+We have
+\begin{equation}\label{eq:highloss}
+ \ell\ge\max\left\{0,\ \min(s/M,t/N)(t-1),\
+        \frac{s}{2M}\big(s+t-2-2(1-e)N\big)\right\}.
+\end{equation}
+In fact $\ell\ge(1-H)s+(1-G)t$. By \eqref{eq:previous},
+\[
+ t-1\le(1-H)m+(1-G)n,\qquad
+ s+t-2\le2(1-H)m+2(1-e)n .
+\]
+These imply \eqref{eq:highloss}.
+
+Suppose $s>1$ and $e\ge1/2$. Put $h=1/e-f$,
+$\mu=(s-1)/h$ and $Z=\phi(D_+h)$. Then $h>0$, $\mu\le m$
+and $s,m/D\le Z$ by \eqref{eq:aux} and \eqref{eq:hm}.
+We also have at least one of
+\begin{align}
+ \ell&\ge\tfrac12\min(s/M,t/N)(2f\mu+s-2-t),\label{eq:aligned}\\
+ a&\le Z/(s\mu). \label{eq:opposite}
+\end{align}
+To see this, choose signs so that $z$ has components $s,t$ in
+order $i,j$. If the preceding regressor has the same signs or
+the globally opposite signs, let $p_j^-,p_j$ be the box centers
+in row $j$ at $z^-,z$, respectively. Take a row $v$ attaining
+the support $r$ at $z$. Choose the sign of
+$(l_1,l_2)=\pm(v-p_j)/D$ so that $l_1s+l_2t=r$.
+Then $|l_1|\le H$, $|l_2|\le G$. The observation on $z^-$
+and the displacement from $p_j^-$ to $p_j$ give
+\[
+ |l_1m+l_2n|\le1+t+(H_0-H)m+(G_0-G)n
+                 \le1+t+(1-H)m+(1-G)n .
+\]
+Hence $m+n-1-t\le2[(1-l_1)m+(1-l_2)n]$.
+Since $\ell=(1-l_1)s+(1-l_2)t$ and
+$m+n\ge s-1+2fm$ by \eqref{eq:previous}, this proves
+\eqref{eq:aligned}.
+
+In the remaining sign pattern $t>0$, since a zero coordinate permits
+the preceding choice of signs. The two endpoints of the new first
+projection in row $i$ give a normalized half-difference $(a,c)$
+with $|am-cn|\le1$ and $|as+ct|\le q_D$. Thus
+$a(tm+sn)\le t+q_D n$. If $q_D\le as$, this gives $am\le1$.
+Otherwise $as<1/D$. In either case $as\mu\le Z$, proving
+\eqref{eq:opposite}.
+
+\noindent\textbf{The corner $f,e\ge.996$ in \eqref{eq:htest}.}
+We may assume $s>1$. Write $F=1-f$, $E=1-e$. Here
+\[
+ h=F+E/e\le.0081,\qquad s\le Z=1+D_+h\le1.011,\qquad
+ \mu\le4/3 .
+\]
+We may take $M=1.35$, $N=1.37$ since $m\le D_+ Z$ and
+$(2e-1)n\le1+m-s$ by \eqref{eq:previous}.
+For $t<.75$ the first term in \eqref{eq:htest} is at most
+$a(q+(f-a)s)\le q+(s-q)^2/(4s)<.768$.
+The second is at most $q+1.011+.75$, as required.
+
+Suppose $t\ge.75$. We seek bounds $r\le C_0+\tau t$.
+By \eqref{eq:highloss} and, when available, \eqref{eq:aligned},
+we can use the inequality
+\begin{equation}\label{eq:combine}
+ \ell\ge u_1(s+t-2-2EN)+u_2(t-1)+u_3(2f\mu+s-2-t)
+\end{equation}
+for $(u_1,u_2,u_3)=(.28,.17,0)$, and also for
+$(.28,.11,.025)$ when \eqref{eq:aligned} holds.
+Indeed the required fractions of the individual lower bounds on
+$\ell$ sum to at most $2u_1 M+u_2 N+2u_3 N/.75<1$, using
+$t\ge1$ when $t-1$ is positive. Thus we can take
+\begin{align*}
+ C_0&=(1-u_1-u_3)s+2u_1+u_2+2u_3+2u_1 EN-2u_3 f\mu,\\
+ \tau&=1-u_1-u_2+u_3 .
+\end{align*}
+The left side of \eqref{eq:htest} is then at most
+\begin{equation}\label{eq:affmax}
+ e(q+C_0)+\max\{\tau g,\ a(q+(f+\tau-a)s)\}.
+\end{equation}
+Indeed the piecewise linear bound in $y$ is increasing up to
+$y=as$ and affine up to $y=g$. At $y=g$ it gives the first
+alternative. Including $e(q+C_0)$, this is less than $C$ by
+$g\le1.761$, $C_0\le1.47$ and $\tau\le.635$.
+The derivative in $a$ of the quadratic is at least
+$q-.45s\ge.29$ up to $a=f$.
+
+With the first set of weights in \eqref{eq:combine}, the second
+alternative in \eqref{eq:affmax} including $e(q+C_0)$ exceeds $C$
+by at most
+\[
+ 1.27\mu h-1.30F-1.4328E-.29(f-a).
+\]
+This is nonpositive when $\mu\le1.02$ since $h=F+E/e$.
+When $\mu>1.02$ and \eqref{eq:opposite} holds,
+\[
+ a\le (1+D_+h)/[1.02(1+1.02h)]\le.984 .
+\]
+The same excess is then negative since $f-a\ge.012$,
+$F,E\le.004$ and $\mu\le4/3$.
+For $\mu>1.02$ under \eqref{eq:aligned} use the second choice
+of weights and $a=f$ in the quadratic. The excess is at most
+\[
+ 1.33\mu h-1.385F-1.331E-.05(f\mu-1).
+\]
+It decreases with $\mu$ and is negative at $1.02$ since
+$(1.33\cdot1.02/.996-1.331)\cdot.004<.05(.996\cdot1.02-1)$.
+This proves the corner estimate.
+
+\subsection{Rational checks for the first case}\label{sec:highboxes}
+The analytic estimates allow a test in just four variables. The
+following subdivision convention applies to both cases. Each box
+starts with its original rational endpoints. The tests may tighten
+bounds internally. A box closes when its domain of possible strict
+violations is empty, the required bound is proved, or we certify
+the correction in Section~\ref{sec:lowboxes}. Otherwise we bisect the original
+interval of largest weighted width, using the first index in a tie
+and testing both closed halves. The initial depth is zero. An
+unresolved box of depth greater than $125$ is a failure.
+
+For the first case we tighten bounds, estimate the loss and test
+the two ranges of $y$. The variables, starting domain and weights are
+\[
+ (f,e,s,t)\in[0,1]^2\times[0,P_+]^2,\qquad (6,7,3,2).
+\]
+In this subsection only, write $f,e,s,t$ for the lower endpoints
+and $F,E,S,\bar t$ for the corresponding upper endpoints.
+We use tildes to distinguish actual values from endpoints.
+The domain is empty if $fs+et>T$.
+
+\noindent\textbf{Step 1. Tighten the upper bounds.}
+Decrease $S$ to $\min(S,(T-et)/f)$ if $f>0$ and $\bar t$ to
+$\min(\bar t,(T-fs)/e)$ if $e>0$.
+Start with $M=N=R_+$. If $2e\ge1$, set
+\[
+ h=1/e-f,\qquad Z=\phi(D_+h),\qquad S\gets\min(S,Z),\quad M\gets D_+Z .
+\]
+If $2e<1$ and $2f\ge1$, instead decrease $S$ if possible to
+$\phi(D_+(2-f))+R_+(1-2e)$ by Lemma~\ref{lem:aux}.
+The domain is empty if $S<s$ or $\bar t<t$. By \eqref{eq:previous} we may
+decrease $M$ to $\min(M,(P_+-s)/(2f))$ if $f>0$, and $N$ to
+$\min(N,(P_+-s)/(2e))$ if $e>0$.
+
+If $2e\ge1$ and $s>1$, make two passes on $M$. On each pass
+the domain is empty if $M\le0$. Otherwise compute $z=h-(s-1)/M$ using
+the current $M$. This bounds the true $h_0$ from above by
+\eqref{eq:hm}. If $z<0$ the domain is empty. End the pass by replacing
+$M$ with $\min(M,D_++D_+^2z)$ if $z<q$, by \eqref{eq:aux},
+and leaving it unchanged otherwise.
+
+Whether or not these passes were needed, for $2e>1$ update
+$N$ once by
+\[
+ N\gets\min\{N,(1+M-s)/(2e-1)\}.
+\]
+This follows from $(2e-1)n\le1+m-s$ in \eqref{eq:previous}
+and applies also when $s\le1$. A negative $M$ or $N$ excludes the box.
+
+There is one refinement when $2f\ge1$ and $1/3\le e<1/2$.
+Put $x=D_+(1/e-f)$. If
+\[
+ x\le3,\quad s>\phi(x),\qquad
+ s>1+(1-f)M+(1/2-e)N ,
+\]
+replace $M$ by the smaller of its current bound and
+$D_+\phi(D_+(1/(2e)-f))$. In fact the last condition excludes
+$e_0\le1/2$ by \eqref{eq:previous}. If $e_0\le2\widetilde e$,
+then \eqref{eq:hm} and \eqref{eq:phi} as in Lemma~\ref{lem:aux}
+give $s\le\widetilde s\le\phi(D(1/\widetilde e-\widetilde f))
+\le\phi(x)$. Hence $e_0>2\widetilde e\ge2e$, and
+\eqref{eq:aux} at $z^-$ gives the refinement.
+Finally replace $M,N$ by their respective maxima with $10^{-6}$
+to keep divisors positive.
+
+\noindent\textbf{Step 2. Bound the loss.}
+We first compute a lower bound on $n$ from \eqref{eq:previous},
+\[
+ j=\max\{0,s-1+\min(0,(2f-1)M),t-1-M\}.
+\]
+If $2f\ge1$ also take the maximum with
+$(s-1+(2f-1)(t-1))/(2f)$, using $n\ge s-1+(2f-1)m$ and
+$m+n\ge t-1$. The domain is empty if $j>N$.
+With $u=u(j)$ and $w=w(t)$ as in \eqref{eq:decay}, put
+\begin{align*}
+ Z_0&=M-\min(uj,uM/(1+u)),\qquad \sigma=\min(s/M,t/N),\\
+ L&=\max\left\{0,\sigma(t-1),\frac{s(s+t-2-2(1-e)N)}{2M},
+                     \min(tw,sw/(1+w))\right\}.
+\end{align*}
+For the actual magnitudes $\widetilde m,\widetilde n$ these choices
+give $G_0\widetilde n+H_0\widetilde m\le\widetilde n+Z_0$
+and $\ell\ge\min(tw,sw/(1+w))$.
+Indeed, to bound a weighted sum of radii $g,h$ satisfying
+$h\le1/\max(1,g+u)$, it suffices to test $g=1-u,1$. The bound
+increases up to $1-u$ and is convex thereafter. Apply this once
+with $u$ to the earlier row and once with $w$ to the current one.
+
+To use $2G\widetilde n\le1+\widetilde n+Z_0-t$, set $b=N$
+if $t-1>Z_0$ and $b=j$ otherwise. If $b>0$, take the maximum
+of $L$ and $t(b+t-1-Z_0)/(2b)$. Indeed the minimum of
+$1+(t-1-Z_0)/\widetilde n$ on the positive part of $[j,N]$
+occurs at that endpoint. In the first case $\widetilde n=0$
+is impossible.
+Thus $L\le\ell$ using also \eqref{eq:highloss}. Set
+\[
+ v=\min(T,S+\bar t-L),\qquad g_1=q+FS,\qquad y_0=et,\qquad y_1=E\bar t .
+\]
+Then $r\le v$.
+
+\noindent\textbf{Step 3. Test \eqref{eq:hbig} and \eqref{eq:htest}.}
+If $y_1\ge q+fs$, require both
+\[
+ Ev-(2-E)\max(q,y_0-FS)\le2,\qquad
+ (E+\min(E,g_1/t))(q+v)\le2C ,
+\]
+using $E$ for the minimum when $t=0$. These suffice for
+\eqref{eq:hbig} since $g/t\le e$ there.
+An unsuccessful test requires subdivision. Otherwise $y_0>g_1$
+excludes the range $y\le g$ of \eqref{eq:htest}. For $S\le1$
+or $\min(f,e)\ge.996$, the estimates for $s\le1$ or for the
+corner $f,e\ge.996$ in Section~\ref{sec:eliminate} prove
+\eqref{eq:htest} on that range. In any of these cases the box closes.
+
+To test \eqref{eq:htest} given a lower bound $L'$ on the loss
+and an upper bound $A$ on $a$, use, for $x,y,A\ge0$,
+$Q(x,y,A)=\max_{0\le u\le A}u(x-yu)$, evaluated at
+$\min(A,x/(2y))$ for $y>0$ and at $A$ otherwise. One sufficient test is
+\begin{gather*}
+ B=\min\{A(g_1-y_0), Q(g_1,S,A), Q(g_1+y_1,2s,A)\},\\
+ B+E\big(q+\min(T,S+\bar t-L')\big)\le C .
+\end{gather*}
+Before the comparison, if $s>0$ and $g_1\le2y_0+y_1$, take
+the minimum of $B$ and $(g_1-y_0)(y_0+y_1)/(2s)$.
+The three bounds on the first term use, respectively,
+$\max(as,y)\ge y$, $2\max(as,y)\ge as+y$ and
+$\max(as,y)\ge as$ with the actual parameter values. For the
+middle bound we use $f_{\rm actual}\ge a$.
+For the additional bound take the lesser of
+$a(g_1-y_0)$ and $a(g_1+y_1-2as)$. The latter is decreasing
+from their positive crossing under the stated test.
+
+Alternatively certify the same inequality if
+\[
+ Fg_1+E(q+S)+(1-F)\min(g_1,y_1)-eL'\le C .
+\]
+Indeed at the true parameters, bound the first term of
+\eqref{eq:htest} by $f(g-y)$ and combine the $y$ terms using
+$er\le e(s-\ell)+y$.
+
+First use $(L',A)=(L,F)$. If this fails, $2e\ge1$, $s>1$
+and $h>0$, put $\mu=(s-1)/h$. Require success with both
+\[
+ \left(\max\{L,\sigma(2f\mu+s-2-\bar t)/2\},F\right),\qquad
+ \left(L,\min\{F,Z/(s\mu)\}\right)
+\]
+by \eqref{eq:aligned} and \eqref{eq:opposite}. If neither the
+single test nor this pair certifies the box, subdivide.
+With the stated weights, exact bisection terminates after
+$3\,544\,591$ nodes with $1\,772\,296$ leaves, at maximum depth
+$63$ from depth zero. This proves the first case.
+
+\subsection{The change of slope when \texorpdfstring{$q_D+r<2at$}{the other support is small}}
+Now $a,t>0$. The upper bound on $aU+bV$ obtained from
+\eqref{eq:clip} is largest at $bt=\min(as,et)$.
+We use the earlier observation involving $m,n$ to control
+this maximum. The two enclosures are
+\begin{equation}\label{eq:enclosures}
+ (D_+,q,a_-)=
+ \begin{cases}
+ (1.234,.810,.68),&D\le d,\\
+ (4/3,3/4,.64),&d<D\le4/3 .
+ \end{cases}
+\end{equation}
+Use the corresponding $T,P_+,R_+,C$ and functions \eqref{eq:decay}.
+Take $p=q$ unless we explicitly use $p=\rho=1/d$ for $D\le d$.
+Set
+\[
+ R=\frac{p+r}{t}<2a,\qquad K=et,\qquad
+ W=U-q_D+\frac{btR}{a}.
+\]
+Since $V\le q_D+r$,
+\[
+ aU+bV-2-2q_D
+ \le a(W+p)-2-2p-(2-a-b)(q_D-p).
+\]
+Hence a sufficient condition for $aU+bV\le2+2q_D$ is
+\begin{equation}\label{eq:lgoal}
+ W\le (2+2p)/a-p .
+\end{equation}
+If $W$ exceeds this bound by at most $.20$, the excess of
+$aU+bV$ over its target is at most $a/5$.
+In \eqref{eq:clip} the maximum of $-2\max(as,bt)+btR/a$
+over $0\le bt\le K$ occurs at $bt=\min(as,K)$. Thus
+\begin{equation}\label{eq:lowV}
+ W\le K+(1-2a)s+R\min(s,K/a)\le K+s\le t+s .
+\end{equation}
+Also $W\le fs+et\le T$ since $R<2a$. A violation of
+\eqref{eq:lgoal} therefore requires $a>(2+2p)/(p+T)>a_-$.
+
+\noindent\textbf{Information from earlier states.}
+Let $L,J$ be any upper bounds for $f_0m+e_0n,G_0n+H_0m$,
+respectively. Write $S_0=1+L-2am$ and $Y=1+J$.
+By \eqref{eq:previous}, \eqref{eq:decay} and the earlier slab bound
+$|fm-en|\le1$ we obtain
+\begin{align}
+ s&\le S_0,\qquad t\le Y,\notag\\
+ K&\le\min\left\{t,T-as,\frac{t(1+m)}n,
+ \frac{t(1+L-s)}{2n},\frac{t}{a+u(m)},\frac{t}{a+w(s)}\right\},
+ \notag\\
+ R&\le\min\left\{2a,\frac{p+T}t,\frac pt+
+ \frac{Y-t}{2}\left(\frac1n+\frac{s}{tm}\right)\right\}.
+ \label{eq:fivebounds}
+\end{align}
+Each entry in a minimum is a separate upper bound. In
+\eqref{eq:fivebounds} we have $a,t>0$. Omit both bounds on $K$
+with divisor $n$ or $2n$ when $n=0$. Use the last bound on
+$R$ only when $m,n>0$. Indeed $r\le Gt+Hs$ and
+$2\max(Gn,Hm)\le Y-t$ bound the two contributions separately
+only then. For the bounds on $K$ we used $e\le e_0$ and
+$a\le f\le f_0$.
+
+For a possible violation we have $a>1/2$. Hence for $n>0$
+we can use \eqref{eq:signed} with the sign giving $\sigma h=U$.
+Since $bt\le K$, it follows that
+\begin{equation}\label{eq:older}
+ W\le Rs+\frac{t}{2n}(S_0+s)+(R/a-1)_+(K-as)_+ .
+\end{equation}
+Indeed $btR/a-(bt-as)_+\le Rs+(R/a-1)_+(K-as)_+$.
+When $z_i z_j m'n'<0$ we can again subtract $(2a-1)s$.
+
+\noindent\textbf{Joint bounds for $L,J$.}
+Denote by $M',N'$ the magnitudes one state earlier than $m,n$,
+again multiplied by $D$. By \eqref{eq:previous} at that transition,
+the induction hypothesis, and $f_0\ge a$,
+\begin{align*}
+ m+n&\le2D+2D(1-a)M'+2D(1-G_0)N',\\
+ m&\le R_+-2DaM',\qquad n\le R_+-2DG_0N'.
+\end{align*}
+Thus, writing
+\[
+ \xi=\big(m+n-2D_+-(1-a)(R_+-m)/a\big)_+,
+\]
+we have $G_0\xi\le(1-G_0)(R_+-n)$. Hence $G_0\le g_0$, where
+$g_0=(R_+-n)/(R_+-n+\xi)$ if $\xi>0$ and $g_0=1$ otherwise.
+Define
+\begin{equation}\label{eq:bsupp}
+ B(X,Y',l,g,v)=\min\left\{P_+-1,
+ \max_{l\le z\le g}\left(zX+\frac{Y'}{\max(1,z+v)}\right)\right\}.
+\end{equation}
+For nonnegative data it suffices to evaluate at $g$ and
+$\max(l,\min(g,1-v))$, by monotonicity up to $1-v$ and convexity
+afterwards. Taking $z=f_0$ and $z=G_0$ in the respective maxima
+justifies the choices
+\begin{equation}\label{eq:Lj}
+ L=B(m,n,a,1,u(m)),\qquad J=B(n,m,0,g_0,u(n)).
+\end{equation}
+
+\subsection{The point of equality in the second case}
+At $D=d$ the first upper bound in \eqref{eq:lowV} and the
+bound in \eqref{eq:older} agree
+at the state in the proof of Proposition~\ref{prop:cbad}, where
+\[
+ m=n=d,\qquad a=e=1,\qquad t=1+2d,\qquad
+ s=c=\frac{(2d-1)t}{1+4d},\qquad r=0 .
+\]
+With $L=2d$ and $p=\rho$ we have $S_0=1$, $K=t$, $R=\rho/t$.
+The two bounds equal $Rs+t-s$ since $2d(t-s)=t(1+s)$.
+A fixed rational
+enlargement of $d$ would lose equality there. In this subsection
+we take $D\le d$ and keep $p=\rho$ exactly. We prove \eqref{eq:lgoal} throughout the region
+\begin{equation}\label{eq:local}
+ 1.20\le m,n\le1.25,\qquad a\ge.98,\qquad t\ge3.3.
+\end{equation}
+In this region we may use
+\begin{gather*}
+ L=m+n-.77(m-d)_+,\quad J=m+n-.77(n-d)_+,\\
+ \kappa=1-.6\big(m-d-1.6(1-a)\big)_+,\qquad K\le\kappa t .
+\end{gather*}
+Indeed in the estimate for $1/e_0$ one may use
+$v=(m-d)_+/d^2<.012$ in place of $u(m)$, and similarly for
+$1/H_0$. When $m>d$ the loss from $m+n$ in the first row is at
+least $v\min\{m,n/(1+v)\}\ge.77(m-d)$, by evaluating at $1-v$
+and $1$ in \eqref{eq:bsupp} with the full interval $[0,1]$.
+The second row has the interchanged bound. Also
+$e\le1/\max(1,a+v)\le\kappa$, since $d^2<1.6$ and
+$.6\cdot1.6(1+.012)<1$.
+We have
+\[
+ 3.4\le Y\le3.5,\qquad .93\le S_0\le1.10,\qquad .989\le\kappa\le1 .
+\]
+
+For $0\le s\le1.1$ and $3.3\le t\le Y$ write
+\[
+ A(s,t)=\frac{\rho s}t+\frac{(Y-t)s}2
+        \left(\frac1n+\frac{s}{tm}\right).
+\]
+By \eqref{eq:fivebounds}, $R\le.36<a$ and $Rs\le A(s,t)$.
+For convenience we add $(1-a)s\ge0$ to the bound in
+\eqref{eq:older}. Together with \eqref{eq:lowV} this gives
+\begin{equation}\label{eq:env}
+ W\le A(s,t)+\min\left\{\kappa t+(1-2a)s,\
+             (1-a)s+\frac{t}{2n}(S_0+s)\right\}.
+\end{equation}
+Since $.810<\rho<.812$, we have $0\le A_s\le.39$ and
+$|A_t|\le.71$. In particular
+\[
+ -A_t=\rho s/t^2+s/(2n)+Ys^2/(2mt^2).
+\]
+Thus after adding $A$, the first expression in the minimum
+decreases in $s$ and the second increases. The maximum of the right
+side on the enlarged $s$-interval occurs at their crossing
+\[
+ s_*=\frac{(2n\kappa-S_0)t}{2an+t}\in(0,1).
+\]
+Here $ds_*/dt=(2n\kappa-S_0)2an/(2an+t)^2\in[0,.13]$. The derivative of the common value
+including $A$ is at least $\kappa-.71-.13>0$. We may set $t=Y$
+in this upper bound.
+
+Put $\mathcal U=2n\kappa-S_0$ and
+$\beta=((2a-1)Y-\rho)/(2an+Y)$. The excess over the right side
+of \eqref{eq:lgoal} is therefore at most
+\[
+ F(m,n,a,\kappa)=\kappa Y-\beta\mathcal U-(2+2\rho)/a+\rho .
+\]
+To locate its maximum we first vary $\kappa$ independently.
+On \eqref{eq:local},
+\begin{align*}
+ .408&\le\beta\le.468,\qquad
+ .085\le\beta_Y=\frac{(2a-1)2an+\rho}{(2an+Y)^2}\le.101,\\
+ \beta_a&=\frac{2(Y^2+nY+n\rho)}{(2an+Y)^2}\le1.07 .
+\end{align*}
+It follows that $F_\kappa=Y-2n\beta\ge2.2$.
+At $\kappa=1$, $1.30\le\mathcal U\le1.57$, so
+\[
+ F_a\ge3.62-2.5\cdot.468-1.57\cdot1.07>.75 .
+\]
+At $\kappa=1$ the partial derivative with respect to $m$ is
+\[
+ F_m=1-\mathcal U\beta_Y-
+ \begin{cases}
+  \beta(2a-1),&m<d,\\
+  \beta(2a-.23),&m>d.
+ \end{cases}
+\]
+It is positive for $m<d$ and at most $.20$ for $m>d$. Consequently
+\begin{align*}
+ F(m,n,a,\kappa)
+ &\le F(d,n,1,1)+.20(m-d)_+-.75(1-a)-2.2(1-\kappa)\\
+ &\le F(d,n,1,1)
+\end{align*}
+by the choice of $\kappa$.
+
+Finally, at $m=d$, $a=\kappa=1$, we have $\mathcal U=n+d-1$ and
+\[
+ \frac{d}{dn}F(d,n,1,1)=
+ Y'(1-\mathcal U\beta_Y)-\beta\left(1-\frac{2\mathcal U}{2n+Y}\right).
+\]
+This is positive for $n<d$, where $Y'=1$. For $n>d$ it is negative
+since $Y'=.23$, $\beta\ge.442$, $1.466\le\mathcal U\le1.484$
+and $2n+Y\ge5.932$. Thus
+\[
+ F(m,n,a,\kappa)\le F(d,d,1,1)
+   =\frac{2(2d^3-d^2-d-1)}{d(1+4d)}=0 .
+\]
+This proves \eqref{eq:lgoal} on \eqref{eq:local}, including the
+algebraic endpoint.
+
+\subsection{Rational checks for the second case}\label{sec:lowboxes}
+For each enclosure \eqref{eq:enclosures} we bound the region
+of a possible violation, test the bounds on $W$ and, if needed,
+verify the correction. Take $p=q$ and use the closed bisection
+rule at the start of Section~\ref{sec:highboxes}, with
+\[
+ (m,n,s,t,a)\in[0,R_+]^2\times[0,P_+]^2\times[a_-,1],\qquad
+ (4,4,3,4,25).
+\]
+Write $m,n,s,t,a$ for lower endpoints, $M,N,S,\bar t,A$ for upper
+endpoints. For $D\le d$ the local argument already proves the
+bound on every box contained in \eqref{eq:local}.
+
+\noindent\textbf{Step 1. Bound the domain of a violation.}
+Evaluate $\xi,g_0$ at $m,n,a$. This gives a lower bound on $\xi$
+and an upper bound on $g_0$. Use
+\[
+ L=B(M,N,a,1,u(m)),\qquad J=B(N,M,0,g_0,u(n)).
+\]
+These are upper bounds by \eqref{eq:Lj}, since we have increased
+the arguments weighting the radii, decreased the respective losses,
+and enlarged the maximizing intervals. With $b_*=C/A-q$ set
+\[
+ I=1+L-2am,\qquad S\gets\min(S,I),\qquad \bar t\gets\min(\bar t,1+J).
+\]
+The domain of a strict violation is empty if $s>S$, $t>\bar t$
+or $S+\bar t\le b_*$. Otherwise by
+\eqref{eq:lowV} raise $s$ to $\max(s,b_*-\bar t)$ and $t$ to
+$\max(t,b_*-S)$.
+
+\noindent\textbf{Step 2. Test the bounds on $W$.}
+For the upper bounds on $K,R$ from \eqref{eq:fivebounds}, we
+include a candidate in a minimum only if all its denominators
+are positive. With that convention put
+\begin{align*}
+ k&=\min\left\{\bar t,T-as,\frac{\bar t}{a+u(m)},\frac{\bar t}{a+w(s)},
+             \frac{\bar t(1+M)}{n},\frac{\bar t(1+L-s)}{2n}\right\},\\
+ r_*&=\min\left\{2A,\frac{q+T}{t},\frac qt+
+               \frac{1+J-t}2\left(\frac1n+\frac{S}{tm}\right)\right\}.
+\end{align*}
+Thus the last two bounds in $k$ require $n>0$. The second
+bound in $r_*$ requires $t>0$, and the entire third bound
+requires $t,m,n>0$. For instance, when $m=0$ a bound on
+$Hm$ gives no control of the contribution $Hs$ to $r$.
+
+With $c_*=2a-1-r_*$, the required bound follows if any of
+\[
+ k+S,\qquad k-\min(c_*s,c_*S),\qquad
+ k+(1-2a)s+r_*k/a
+\]
+is at most $b_*$, by \eqref{eq:lowV}. If the box is still
+unresolved and $n=0$, subdivide it now. For $n>0$ put
+\[
+ h=\bar tI/(2n),\qquad l=r_*+\bar t/(2n),\qquad
+ E=(r_*/a-1)_+(k-as)_+ .
+\]
+By \eqref{eq:older} it suffices that $lS+h+E\le b_*$. If $c_*>0$,
+then $r_*<2a-1\le a$ and $E=0$. For the true coordinate
+$\sigma\in[s,S]$ we have $W\le k-c_*\sigma$ and
+$W\le l\sigma+h$. Thus the bound also follows in this case if
+\[
+ lk+c_*h\le(l+c_*)b_* .
+\]
+
+\noindent\textbf{Step 3. Check the correction.}
+This entire step applies only to the enclosure $d<D\le4/3$
+with lower endpoint $n>0$. In the other enclosure subdivide
+any unresolved box. Write $B_0=lS+h+E$. Let $B_1$ be the least of
+$B_0$, $k-\min(c_*s,c_*S)$ and, when $c_*>0$, $(lk+c_*h)/(l+c_*)$.
+Thus $W\le B_1$. This step can finish the box only when
+\begin{gather*}
+ B_1\le b_*+.20,\quad m,s>0,\quad S\le1.4,\quad
+ t\ge3,\quad \bar t\le4,\quad mt\ge SN,\\
+ 1+J-t\le.32\min(m,n),\qquad r_*\le a,\qquad B_0-(2a-1)s\le b_* .
+\end{gather*}
+Indeed the excess is then at most $a_{\rm actual}/5$, the radii
+$G,H$ of row $j$ are at most $.16$ by \eqref{eq:previous}, and
+the improvement in \eqref{eq:older} excludes negative sign product
+for a violation. The other tests give the remaining conditions of
+\eqref{eq:orientation}. Finally, with $Q(x,y,A)=
+\max_{0\le u\le A}u(x-yu)$ as in Step~3 of
+Section~\ref{sec:highboxes}, require
+\[
+ J'=.20+\frac{(1+L-s)\bar t}{2n}\le4.466,\qquad
+ Q(.812+J'+.53S,mt/N,1)\le3.5 .
+\]
+These imply \eqref{eq:rangej} and \eqref{eq:trigger}. If all tests
+of Step~3 pass, the correction suffices and we close the box.
+
+Subdivide every remaining box. The respective counts for
+\eqref{eq:enclosures} are
+\[
+ \begin{array}{c|rrr}
+ &\text{nodes}&\text{leaves}&\text{maximum depth}\\ \hline
+ D\le d &1\,148\,575&574\,288&80\\
+ d<D\le4/3&680\,445&340\,223&50
+ \end{array}
+\]
+Each column counts rational leaves by the first test that closes
+the box. The rows correspond to Section~\ref{sec:highboxes} and
+the two enclosures in \eqref{eq:enclosures}.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Case & Empty & Proved & Local & Correction\\
+\midrule
+$q_D+r\ge2at$ & 28\,234 & 1\,743\,761 & 301 & 0\\
+$q_D+r<2at,\ D\le d$ & 74\,740 & 496\,190 & 3\,358 & 0\\
+$q_D+r<2at,\ d<D\le4/3$ & 38\,048 & 264\,146 & 0 & 38\,029\\
+\bottomrule
+\end{tabular}
+\end{center}
+\emph{Empty} means that the domain cuts exclude a strict violation.
+For example, $S+\bar t\le b_*$ may still allow feasible states.
+\emph{Local} counts the corner estimate for $f,e\ge.996$ in
+Section~\ref{sec:highboxes} and the estimate on \eqref{eq:local}
+for $D\le d$. \emph{Proved} counts the remaining tests for the
+uncorrected bound, including $S\le1$ in Section~\ref{sec:highboxes}.
+These counts depend on the subdivision and give no probabilities
+for trajectories.
+
+Only the last enclosure uses \emph{Correction}. On each such leaf,
+Step~3 bounds the excess and certifies the correction whenever it
+is needed. A particular trajectory in the box may already satisfy
+the uncorrected bound. This proves Lemma~\ref{lem:interval}.

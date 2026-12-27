@@ -1,0 +1,7 @@
+Exact insertion before the first Cont reciprocal. All other source bytes match.
+Both Z upper endpoints zero, all 8 sign triples, both q endpoints and full interval.
+24 old divisor exceptions, 24 new empty cells, 72 one-leaf batches at depths 0, 37, 144.
+Both sources still reject zero and negative divisors in up and down.
+32 root calls and 864 positive-maximum Cont calls agree on return and 21 fields.
+Closed 336, undecided 560. Trace SHA-256 933a634dbb72bb7f951845d3234820a4057094d105d5aa80eaf2f256813f04f5
+Only direct predicate calls and single empty-cell batches. No root traversal.

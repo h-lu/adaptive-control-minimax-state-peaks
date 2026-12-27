@@ -1,0 +1,7 @@
+Planar pair family 6384 plant histories including 72 parameter choices with saturated noise allowance.
+Corner signed sums and the odd-dimensional quadratic 36 dimension-radius choices.
+Functional midpoint, near-sharp fixed-plant fourth states 24
+Window expansion, leading factorization and column replacement 288 rational windows in dimensions 1..6, 75 zero leading terms.
+First actions, equalities / additional runs / strict violations: 24 480 288
+Appendix B: cubic isolation, analytic margins and endpoint identity passed.
+All bounded identity and example checks passed.

@@ -1,0 +1,385 @@
+\section{Coefficient centering and a single correction}\label{sec:coef}
+
+The half-square in Section~\ref{sec:fourth} suggests a way to
+avoid the loss in \eqref{eq:loss}. Both coefficient intervals
+remain full, so $K^{\rm c}$ takes zero action at $x_2$. We
+determine when this rule attains $P(D)$ and extend that range
+by allowing one correction per trajectory. For larger radii
+we select observations in Section~\ref{sec:continue}.
+
+For reference, the following table specifies one optimal policy
+from rest for each $D$. Each starts with $u_0=0$. The rules on
+either side of $4/3$ or $2$ are both valid at the shared endpoint.
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Entry bound & Feedback after the first action\\
+\midrule
+$0\le D\le D_\star$ & Coefficient midpoint in \eqref{eq:two}\\
+$D_\star<D\le4/3$ & At most one correction per path (Construction~\ref{con:correction})\\
+$4/3<D<2$ & Wait with zero input (Construction~\ref{con:intermediate})\\
+$D\ge2$ & Test at exit from the unit square (Construction~\ref{con:large})\\
+\bottomrule
+\end{tabular}
+\end{center}
+Proposition~\ref{prop:start} treats every other optimal first
+action. Proposition~\ref{prop:storage} gives the storage bound.
+
+\subsection{A fourth-state test for the coefficient midpoint}
+The polynomial $2x^3-x^2-x-1$ has one sign change in its
+coefficients and opposite signs at $1.233$ and $1.234$. Write
+$d=D_\star$ for its unique positive root. In the next example
+one observation determines an entire row, and the resulting
+lower bound for $\Peak_2(K^{\rm c},d)$ equals $P(d)$.
+
+\begin{proposition}\label{prop:cbad}
+For $D>1$ put $q=\min(D,(1+\sqrt3)/2)$. Then
+\[
+ \Peak_2(K^{\rm c},D)\ge P(D)+
+ D\frac{(4q^2-2q)D-2q-2}{1+4q}.
+\]
+The right side exceeds $P(D)$ for $D>d$. For
+$D\ge(1+\sqrt3)/2$ it is $1+(3-\sqrt3)D+(1+\sqrt3)D^2$.
+\end{proposition}
+
+\begin{proof}
+Put $h=q/D$, $L=1+2q$ and $c=(2q-1)L/(1+4q)\in(0,1]$.
+The upper bound on $q$ ensures $c\le1$. Since $u_0=u_1=0$, choose $x_1=(h,h)^{\mathsf T}$ and $x_2=(c,L)^{\mathsf T}$.
+The second row is now $(D,D)$. In row one the alternatives
+$\pm(D,-D)$ remain, so both coefficient intervals are full and
+$u_{2,1}=0$. Consider the other pair
+\[
+ (-D,D),\qquad (D,D-2Dc/L).
+\]
+Both explain $c$ since $2q(1-c/L)=1+c$, and both give $D(L-c)$
+on $x_2$. With $w_2=(1,-1)^{\mathsf T}$ we get
+$x_3=(1+D(L-c),-1)^{\mathsf T}$. The half-difference
+$(D,-Dc/L)$ therefore gives a fourth peak of at least
+$1+D+D^2(L-c)+Dc/L$. Substituting $c$ and $L$ gives the stated
+expression. For $q=D$ the numerator of the fraction is
+$2(2D^3-D^2-D-1)$.
+\end{proof}
+
+\subsection{Width lost at an observation}
+We first estimate the successor under coefficient centering,
+even for radii where this rule can fail. We will use the estimate
+to detect a possible violation before choosing the input and to
+bound the excess a correction must remove.
+For $0<D\le4/3$ put
+$q_D=1/D$, $\rho=1/d$ and $T_D=2+2D$, so $P(D)=1+DT_D$.
+Let $z^-,z,x$ be the preceding state, the current state and its
+uncorrected successor under $K^{\rm c}$, respectively. Use zero
+for a missing state. For either order $i,j$ of the coordinates
+write
+\[
+ (m',n')=D(z^-_i,z^-_j),\quad (s,t)=(|z_i|,|z_j|),\quad
+ (U,V)=(|x_i|,|x_j|)/D.
+\]
+Put $m=|m'|$, $n=|n'|$. Here $n$ denotes a magnitude.
+Divide all coefficient radii by $D$. In row $i$ denote the two
+radii in the order $i,j$ by $f,e$ before the transition and
+$a,b$ afterwards. Thus $a\le f\le1$ and $b\le e\le1$.
+In row $j$ use the order $j,i$, with radii $G,H$ before the
+transition. For its row set $F_j$ with box center $p_j$ put
+\[
+ r=\max_{v\in F_j}|(v-p_j)z|/D\le Gt+Hs .
+\]
+The desired invariant at $z$ is
+\begin{equation}\label{eq:invariant}
+ fs+et\le T_D,\qquad Gt+Hs\le T_D .
+\end{equation}
+It implies $\mx{x}\le P(D)$, since the two left sides bound the
+respective prediction errors divided by $D$ before the disturbance.
+
+For row $i$, the prediction interval of the new row set extends
+at least $D|as-bt|$ on either side of the prediction of its new
+box center. Indeed if $as\ge bt$, take rows attaining the two
+endpoints of the first coordinate interval. In each case the
+second coordinate can offset at most $Dbt$. For $bt\ge as$ use
+the other interval. Each of these predictions must be within one
+of the same observation. The displacement of each coefficient
+midpoint is at most the decrease of its radius. It follows that
+$|as-bt|\le q_D$ and
+\begin{align}
+ U&\le q_D+(f-a)s+(e-b)t-|as-bt|\notag\\
+  &=q_D+fs+et-2\max(as,bt),\qquad V\le q_D+r .\label{eq:clip}
+\end{align}
+In particular the next test for row $i$ is $aU+bV\le2+2q_D$.
+
+A subscript zero denotes the radii before the transition from
+$z^-$ to $z$. Applying \eqref{eq:clip} to that transition gives
+\begin{align}
+ s&\le1+f_0m+e_0n-2\max(fm,en),\notag\\
+ t&\le1+G_0n+H_0m-2\max(Gn,Hm).\label{eq:previous}
+\end{align}
+When the transverse radius $e$ is large, \eqref{eq:previous}
+also controls how large $s$ can be. Put
+$\phi(u)=1+u+(u-1)_+^2/4$ for $u\ge0$.
+
+\begin{lemma}
+For\label{lem:aux} coefficient centering from rest, if the preceding states have
+maximum norm at most $P(D)$, then
+\begin{align}
+ s&\le\phi(D(1/e-f)) &&(e\ge1/2),\label{eq:aux}\\
+ s&\le\phi(D(2-f))+DP(D)(1-2e)
+                    &&(e<1/2,\ f\ge1/2).\label{eq:aux2}
+\end{align}
+\end{lemma}
+\begin{proof}
+We induct on time. At rest both bounds are immediate. For $e\ge1/2$
+the maximum in $n$ of the first bound in \eqref{eq:previous}
+occurs at $en=fm$, since $e_0\le2e$. Put $h=1/e-f$,
+$h_0=1/e_0-f_0$. Using $fe_0\le1$ gives
+\begin{equation}\label{eq:hm}
+ s\le1+[f_0-f+(e_0-e)f/e]m\le1+(h-h_0)m .
+\end{equation}
+For $0\le u\le x\le3$,
+\begin{equation}\label{eq:phi}
+ 1+(x-u)\phi(u)\le\phi(x).
+\end{equation}
+For $u\le1$ the left side is $1+x+(x-1)u-u^2$.
+For $u\ge1$ its derivative in $u$ is nonpositive by
+$(3-u)\phi'(u)\le\phi(u)$. Now $m\le D\phi(Dh_0)$ by
+induction and $Dh\le8/3$, giving \eqref{eq:aux}.
+
+If $e<1/2\le e_0$, replacing $e$ by $1/2$ costs at most
+$(1-2e)n$ in \eqref{eq:previous}. The preceding argument then
+gives \eqref{eq:aux2}. For $e\le e_0<1/2$ and $f\ge1/2$
+use $s\le1+(f_0-f)m+(e_0-e)n$ and \eqref{eq:aux2} at the
+previous state. Apply \eqref{eq:phi} with $x=D(2-f)$ and
+$u=D(2-f_0)$. The remaining contribution divided by $DP(D)$
+is at most $D(f_0-f)(1-2e_0)+e_0-e\le1-2e$, since
+$D(f_0-f)\le2/3$.
+\end{proof}
+
+\subsection{Continuation from each admissible first action}
+When $0<D<1/2$ a first action in \eqref{eq:initial} may move
+$x_1$ outside the unit square. In this range the two inequalities
+on that action suffice for a direct proof of \eqref{eq:invariant}.
+
+\begin{proposition}\label{prop:start}
+For $0<D<1/2$, every first action in \eqref{eq:initial} followed
+by coefficient centering attains $V_3=\gamma_2(D)=P(D)$.
+\end{proposition}
+\begin{proof}
+Let $H_*=1+\mx{u_0}$, $T=T_D$, $P=P(D)$. We have
+\[
+ H_*\le1+2D,\qquad 3DH_*\le1+D,\qquad P\le T .
+\]
+At $z=x_k$, $k\ge1$, write $u=|x_i|$, $v=|x_j|$ for the
+successor magnitudes. Assuming \eqref{eq:invariant} through $z$,
+we have $\mx{x}\le P$ and
+\begin{equation}\label{eq:startclip}
+ u\le1+D(fs+et)-2D\max(as,bt),\qquad
+ v\le\min\{P,1+D(s+t)\}.
+\end{equation}
+We must prove $au+bv\le T$ in either order.
+
+\noindent\textbf{The observation on $x_1$.}
+At this state $\mx{z}\le H_*\le P$, $s+t\le H_*+1\le T$ and
+$\min(s,t)\le1$. Thus \eqref{eq:invariant} holds initially.
+For $t\le1$ we get
+\[
+ au+bv\le(1+a)(1+D(s+1))-2Da^2s
+       \le(1+a)(1+D(H_*+1))-2Da^2H_*
+\]
+by $1+a-2a^2\ge0$. The derivative of the last expression in $a$
+is at least $1+D-3DH_*\ge0$. Its value at $a=1$ is $T$.
+For $s\le1$ we have
+\[
+ au+bv\le(a+b)(1+D(s+t))-2Dabt .
+\]
+This increases in $a,b$ since $Dt\le DH_*\le1$, and at
+$a=b=1$ it is $2+2Ds\le T$.
+
+\noindent\textbf{Later observations.}
+At $k\ge2$ and $e\ge1/2$ we first claim
+\begin{equation}\label{eq:initialaux}
+ s\le1+DH_*h,\qquad h=1/e-f .
+\end{equation}
+With $h_0$ as in \eqref{eq:hm}, $0\le Dh_0\le Dh\le1$.
+The preceding magnitude is at most $H_*(1+Dh_0)$ by the
+bound at $x_1$ or by induction. Equation \eqref{eq:hm} thus gives
+$s\le1+D(h-h_0)H_*(1+Dh_0)\le1+DH_*h$.
+
+If $v\le2Dat$, \eqref{eq:startclip} gives $au+bv\le aP\le T$.
+Otherwise its bound increases in $b$ up to $e$. When $e<1/2$,
+$2\max(as,et)\ge as+et$ gives
+\[
+ au+bv\le a+aD(f-a)s+ev\le1+DP/4+P/2\le T .
+\]
+When $e\ge1/2$ we use $au+bv\le a(1+Dfs-Det)+ev$.
+This is affine in $a$. At $a=0$ it is at most $P$.
+At $a=f$, after substituting
+the bound on $v$ from \eqref{eq:startclip}, the slopes in $t$
+are $De(1-f)$ and $-Dfe$. The maximum at $t=T-s\ge0$ is
+$J=f+eP-DfeT+Df(f+e)s$. With $p=1-f$, $r'=1-e$,
+\begin{align*}
+ J-T={}&-(1-2D^2)(p+r')-2D(1+2D)pr'\\
+       &+Df\big[(f+e)(s-1)-p-(1+2D)r'\big].
+\end{align*}
+By \eqref{eq:initialaux}, $s-1\le DH_*(p+r'/e)$. Since
+$DH_*(f+e)\le 2DH_*\le1$ and $DH_*(f+e)/e\le3DH_*\le1+D$,
+we get $J\le T$. This proves the induction. Apply \eqref{eq:p3}
+to conclude.
+\end{proof}
+
+\subsection{Deciding when to correct one component}
+For the rest of this section the first action is zero. A possible
+failure of \eqref{eq:invariant} can be detected before choosing
+the action at $z$. The test uses the preceding signed components
+$m',n'$ and the radii available before and after observing $z$.
+All terminating decimals in the tests stand for exact rationals.
+
+\begin{construction}\label{con:correction}
+For $0\le D\le4/3$ start with $K^{\rm c}$. When $D>d$, test
+both orders $i,j$ at every state $z$ until the first correction.
+For a correction require
+\begin{align}
+ &z_i z_j m'n'>0,\quad s\le1.4,\quad 3\le t\le4,\quad
+ mt\ge ns,\quad \max(G,H)\le.16,\label{eq:orientation}\\
+ &J_*\coloneqq .20+\frac{(1+f_0m+e_0n-s)t}{2n}\le4.466,
+       \label{eq:rangej}\\
+ &\max_{0\le c\le1}c\left(.812+J_*+.53s-c\,mt/n\right)\le3.5 .
+       \label{eq:trigger}
+\end{align}
+Evaluate \eqref{eq:rangej} and \eqref{eq:trigger} only after
+\eqref{eq:orientation} holds. When all tests pass, subtract
+$D\theta/5$ from the usual control in coordinate $i$, where
+$\theta=\sgn(z_i z_j n')$. Use $K^{\rm c}$ at every subsequent
+step, updating with the actual action in \eqref{eq:row}.
+\end{construction}
+
+The ranges $s\le1.4$ and $3\le t\le4$ allow at most one order
+in \eqref{eq:orientation}. As the next lemma shows, a violation
+by the uncorrected successor $x$ requires all three tests to pass.
+We must decide before seeing the disturbance, so we correct
+whenever they pass.
+
+\begin{lemma}\label{lem:interval}
+Suppose $0<D\le4/3$. Under $K^{\rm c}$ from rest assume that
+\eqref{eq:invariant} holds at every state through $z$. If
+$aU+bV>2+2q_D$, then $D>d$, all three tests
+\eqref{eq:orientation}--\eqref{eq:trigger} hold in this order and
+\[
+ aU+bV\le 2+2q_D+a/5 .
+\]
+\end{lemma}
+
+Appendix~\apref{sec:interval} proves the lemma. By \eqref{eq:clip},
+\[
+ aU+bV\le a\big(q_D+fs+et-2\max(as,bt)\big)+b(q_D+r).
+\]
+With the other parameters fixed, the slopes in $b$ on the branches
+$bt\le as$ and $bt\ge as$ are $q_D+r$ and $q_D+r-2at$.
+If $q_D+r\ge2at$, both are nonnegative and one can use an
+upper bound on $b$. Otherwise the sign of the first
+response matters. We derive the signed estimate used both in
+Appendix~\apref{sec:interval} and for the correction itself.
+
+Write $h=x_i/D$, $L_0=f_0m+e_0n$ and
+$\theta=\sgn(z_i z_j n')$. For $n,t>0$ and $\sigma=\pm1$,
+if $a\ge1/2$ or \eqref{eq:orientation} holds, then
+\begin{equation}\label{eq:signed}
+ \sigma h\le q_D+\frac{(1+L_0-2am+\sigma\theta s)t}{2n}
+                  -(bt-as)_+ .
+\end{equation}
+When $a\ge1/2$ and $z_i z_j m'n'<0$ we can further subtract
+$(2a-1)s$.
+
+Indeed let $(\alpha,\beta)$ denote a new row relative to the box
+center at $z$, divided by $D$, and $(\delta_1,\delta_2)$ the
+change of that center from the preceding one, divided by $D$.
+The last two observations require
+\[
+ |z_i-(\alpha+\delta_1)m'-(\beta+\delta_2)n'|\le1,
+ \qquad |h-\alpha z_i-\beta z_j|\le q_D .
+\]
+The possible $\alpha$ form an interval of radius $a$ in $[-f,f]$.
+After eliminating $\beta$, the coefficient of $\alpha$ in the
+bound on $\sigma h$ is $\sigma(z_i-m'z_j/n')$. Take the endpoint
+minimizing its contribution. Since $|\delta_1|\le f_0-f$ and
+$|\delta_2|\le e_0-e$, this gives
+\[
+ \sigma h\le q_D+(1+\sigma\theta s+L_0-fm-en)t/n
+                    +(f-2a)|z_i-m'z_j/n'|.
+\]
+If $2a\ge f$, then $|z_i-m'z_j/n'|\ge mt/n-s$ gives an upper
+bound $(f-2a)(mt/n-s)$ on the last term. Under
+\eqref{eq:orientation} we have $|z_i-m'z_j/n'|=mt/n-s$.
+For $a\ge1/2$ and $z_i z_j m'n'<0$
+the gain over this bound is $2(2a-f)s$. Averaging with
+\eqref{eq:clip} proves \eqref{eq:signed} and its refinement.
+
+\subsection{Why one correction suffices}
+The observation $y$ after subtracting the action is unchanged by
+the correction for a given plant and disturbance. The two candidate
+successors therefore give the same new row sets and the same radii
+$a,b$. This lets us use Lemma~\ref{lem:interval} for the actual
+decision.
+
+\begin{proof}[Proof of \eqref{eq:small} for $0\le D\le4/3$]
+The zero policy suffices at $D=0$. Otherwise \eqref{eq:invariant}
+holds at rest, and at each unmodified step before the correction
+it propagates by Lemma~\ref{lem:interval}. This covers all time
+for $D\le d$. At a correction the lemma bounds the excess in the
+weighted sum, but we must check the two signs separately.
+
+\noindent\textbf{The corrected state.}
+Let $\widehat x_j=x_j$ and $\widehat x_i/D=h-\theta/5$.
+By \eqref{eq:invariant} we have $\mx x\le P(D)$. Together
+with Lemma~\ref{lem:interval} this gives
+\[
+ \theta\widehat x_i\le P(D),\qquad
+ a\theta\widehat x_i/D+bV\le2+2q_D .
+\]
+For the opposite sign use \eqref{eq:signed} to get
+$-\theta\widehat x_i/D\le q_D+J_*\le q_D+T_D$, since
+$D>d>1.233$. Also
+\[
+ V\le.812+.16(t+s)\le1.676,\qquad V/t\le.53.
+\]
+If $a\ge.6$, then $bV-a(bt-as)_+\le a(V/t)s$ by $V/t\le a$.
+Equations \eqref{eq:signed} and \eqref{eq:trigger} give
+\[
+ -a\theta\widehat x_i/D+bV
+ \le a(.812+J_*+.53s-a\,mt/n)\le3.5\le2+2q_D.
+\]
+If $a<.6$ and $V\le2at$, \eqref{eq:clip} gives the upper bound
+$a(q_D+T_D+.20)<3.5$. Otherwise for $a<.6$ we have $a<.265$,
+and $.265(.812+14/3+.20)+1.676<3.5$ suffices. We conclude that
+\begin{equation}\label{eq:after}
+ \mx{\widehat x}\le P(D),\qquad |\widehat x_j|\le3.25,\qquad
+ a|\widehat x_i|+b|\widehat x_j|\le T_D .
+\end{equation}
+
+\noindent\textbf{Later states.}
+At the correction the inequality $|as-bt|\le q_D$ proved
+before \eqref{eq:clip} gives $b\le(as+q_D)/t\le(1.4+.812)/3$. In the same
+order $i,j$ we now have $e\le(1.4+.812)/3$ and $G,H\le.16$
+by nesting. Suppose \eqref{eq:after} holds at $z$ with its current
+radii $f,e$. Then $|x_i|\le P(D)$ and
+\[
+ |x_j|\le1+.16D(P(D)+3.25)\le3.25,\qquad
+ et\le2.4,\qquad eV\le2.4q_D.
+\]
+For $a\ge1/2$, replace $f$ by one in \eqref{eq:clip} and
+maximize in $s$ at $as=bt$. The resulting bound is affine in $b$.
+At the endpoints $0,e$ this yields
+\begin{align*}
+ aU+bV&\le\max\{a(q_D+et),\,a q_D+(1-a)et+eV\}\\
+      &\le\max\{q_D+2.4,\,(q_D+2.4)/2+2.4q_D\}\le2+2q_D .
+\end{align*}
+For $a\le1/2$ use $(f-2a)s\le(1-2a)(T_D-et)$ to obtain
+\[
+ aU+bV\le a(q_D+T_D)-2a^2(T_D-2.4)+2.4q_D .
+\]
+The right side increases up to $a=1/2$, where it equals
+$(q_D+2.4)/2+2.4q_D$. This proves \eqref{eq:after} at the
+next state and completes the induction.
+\end{proof}
+
+Together with Proposition~\ref{prop:cbad}, the argument proves
+optimality of $K^{\rm c}$ up to $d$ and a strict excess over
+$P(D)$ for every $D>d$. To conclude suboptimality for $D>4/3$
+we still need a continuation attaining $P(D)$ there.

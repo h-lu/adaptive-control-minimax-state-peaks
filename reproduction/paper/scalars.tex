@@ -1,0 +1,392 @@
+\section{Controlling the radius after a scalar action}\label{sec:scalars}
+
+We prove Lemma~\ref{lem:scalar} for the gain in
+Construction~\ref{con:large}. We first bound the effect of using
+the ratio on the largest component of the preceding state, clipped
+to $[-1,1]$. The gain in \eqref{eq:gain} lies on the closed
+segment between zero and this signed ratio. We reduce any
+violation on that segment to a violation at zero, then treat
+the two signs of the projection $s=dx$ separately.
+
+\subsection{The clipped ratio}\label{sec:clipped}
+We use \eqref{eq:scale}--\eqref{eq:L} but order the coordinates so
+$|z_1|=\mx z\ge1$. Either row $i$ can be the one with two possible
+values. For $d=(a,b)\ge0$, write $\beta=b$ if $i=1$ and $\beta=a$
+if $i=2$. In row $i$ the entries have bounds $1-a,1-b$ and
+$|w_i|\le1-|r|$, where $r=dz$. The other row has unit bounds.
+We retain $s=dx$, $g=dHx$ and $L$ from \eqref{eq:L}. The same
+determinant estimates with the rows interchanged give
+\begin{equation}\label{eq:lossdet}
+ |L|\le 2-2ab|r|-2(1-a)(1-b)(1-|r|).
+\end{equation}
+We may sign the axes and reverse the order of the pair so that
+$z_1=Z\ge1$ and $d\ge0$. Set $p=1/Z$, $k=z_2/Z$,
+$\theta=X/Z=h+mk+pw_1$ and $c=2-\beta$.
+
+\begin{lemma}\label{lem:pivot}
+Under these bounds, if $|s|\le1/2$ then
+\[
+ |g-\operatorname{clip}(\theta)s|\le2+c|s|.
+\]
+\end{lemma}
+\begin{proof}
+Write $\lambda=\operatorname{clip}(\theta)$. A violation would
+require $s\ne0$ and $|h+f-\lambda|>c$ by \eqref{eq:L}.
+Negating $H,x,w$ together negates $\lambda,s$ and preserves $g$.
+We may thus assume $\tau=h+f-\lambda-c>0$. Then $\theta<1$ and
+for $\epsilon=\sgn s$ a violation requires
+\begin{equation}\label{eq:pivbad}
+ 2<-\epsilon L+\tau|s|\le-\epsilon L+\tau/2 .
+\end{equation}
+
+Suppose first that $a\le b$ and $|\theta|\le1$. We may assume
+$b>0$. For $F=f+am/b$ we have
+\[
+ g-\theta s=F s-\theta(F r+d w).
+\]
+For $i=1$, $|F|\le1+a(1-b)/b\le c$ and
+$|F r+d w|\le a+b+(1+a(1-b)/b-a)|r|\le2$.
+For $i=2$, $|F|\le1-b+a/b\le c$ and
+$|F r+d w|\le a+b+(1-2b+a/b)|r|\le2$.
+This proves the bound in both rows.
+
+\noindent\textbf{Case 1. Row one with $a\le b$ and $\theta\le-1$.}
+For $s>0$, consider $g+(1-c)s$ as a function of $h$ at fixed
+$z,m,e,f,w,d$. It is convex, with quadratic coefficient $aZ$.
+We maximize it on the interval given by $|h|\le1-a$, $s\ge0$
+and $\theta\le-1$, dropping the upper bound on $s$.
+At $s=0$ use \eqref{eq:lossdet}. At $\theta=-1$ we have
+$|g+s|=|Fs+Fr+d w|\le c|s|+2$ for arbitrary $s$.
+At $h=1-a$ we have
+$\theta\ge1-a-(1-b)-1\ge-1$. Thus only $h=-(1-a)$ remains.
+For a violation at this endpoint we need
+$\tau=f+a+b-2>0$. Hence $b\ge1/2$, $f>0$ and $\tau\le a$.
+The derivative in $e$ is
+\[
+ bX+Z\big(am+b(f+1-c)\big)\le Z(a-b)(1-b)\le0.
+\]
+At the least admissible $e$ either $s=0$ or $e=-1$. In the latter
+case $s>0$ implies $Y=-Z+fz_2+w_2>0$, so $0<Y\le z_2$.
+Thus $s\le r-2aZ\le r$ and $\tau s\le 2ab r$, which is
+incompatible with a violation by \eqref{eq:lossdet}.
+
+For $s<0$ we have $-b<h\le1-b-|r|$, since $\tau>0$ and
+$\theta\le-1$. Consequently $w_1<0$ and $f>1-b-h\ge0$.
+With $u=|r|$,
+\[
+ L\le u(|h|+1-b)+b(1-u)+b|h|+a(1-b).
+\]
+If $h\ge0$ this is at most $b(3-2b)+(2-4b)u-u^2\le9/8$
+by maximizing in $u\in[0,1]$. Also $\tau\le h+b\le1$.
+If $h\le0$, we add $(b-|h|)/2\ge\tau/2$ to the bound on $L$
+and check the two endpoints in $u$ at fixed $h$.
+At $u=1$ the sum is
+$1-b/2+(1/2+b)|h|+a(1-b)$. For $a+b\le1$ use
+$|h|\le b$ and $a\le1-b$ to obtain $2-2b+2b^2\le2$.
+For $a+b\ge1$ use $|h|\le1-a$. The result decreases with $a$
+since $b\ge1/2$, so the bound at $a=1-b$ suffices.
+At $u=0$ the sum is
+$3b/2+(b-1/2)|h|+a(1-b)$. It is at most $5b/2-b^2$
+for $b\le1/2$ and $5b/2-1/2+a(3/2-2b)$ for $b\ge1/2$.
+Both are at most two, contradicting \eqref{eq:pivbad}.
+
+\noindent\textbf{Case 2. The remaining rows and signs.}
+We give a finite polynomial verification. Put
+\[
+ \tau_0=f-c-mk-pw_1,\qquad y=ps=a\theta+b(e+kf+pw_2),
+ \qquad u=|r|.
+\]
+For $\theta\le1$, $\tau_0\ge\tau$. The table gives an increment
+$J$ for which we verify
+\begin{equation}\label{eq:pivtest}
+ 2+\epsilon L-(\tau_0+J)/2\ge0 .
+\end{equation}
+The last three columns count initial tetrahedra, terminal
+tetrahedra over all endpoint choices, and maximum bisection depth.
+\[
+\begin{array}{ccc|l|rrr}
+ i&\epsilon&\text{order}&J&\text{initial}&\text{terminal}&\text{depth}\\ \hline
+ 1&+&a\ge b& y/2&5&320&0\\
+ 1&-&a\ge b& 0&5&320&0\\
+ 2&+&a\le b& y&13&837&2\\
+ 2&+&a\ge b& y&5&320&0\\
+ 2&-&a\ge b& b(1-u)(1+\theta)/2&5&320&0\\
+ 2&-&a\le b&-\one_{\{k\ge0\}}(1-b)y&17&1088&0
+\end{array}
+\]
+Each increment is nonnegative for the indicated sign except
+possibly for $i=2$, $\epsilon=-1$, $a\ge b$, where $\tau_0+J$ is a convex
+combination of $\tau_0$ and $h+f+1-c$, both at least $\tau$.
+For $i=2$, $\epsilon=-1$, $a\le b$ only $\theta\le-1$ remains.
+In this case
+$h>b-a\ge0$ by $\tau>0$, so $mk<0$ and $w_1<0$.
+
+It suffices to treat generic $a,b,u\in(0,1)$, $a\ne b$,
+$0<p<1$ and $|k|<1$. Indeed one may first shrink $H,w,d$
+by a common factor approaching one from below, then perturb
+$a,b,p,k$ by arbitrarily little. The inequalities on the entries,
+noises and projections then hold strictly and the clipped action
+is continuous. The discarded zero vector $d$ gives $g=s=0$.
+
+For fixed $a,b,u$ and $r=\pm u$, the test \eqref{eq:pivtest}
+is separately affine in the four entries of $H$ and the two
+noises. We check their $2^6$ endpoint choices, using
+$h\in[b-a,1]$, $mk\le0$ and $w_1\in[-1,0]$ when
+$i=2$, $\epsilon=-1$, $a\le b$.
+For each choice the test is affine in $(p,k)$ along
+$a+bk=rp$. The endpoints on $[0,1]\times[-1,1]$ are among
+\[
+ (0,-a/b),\quad (1,(r-a)/b),\quad ((a+bk)/r,k)\quad(k=\pm1).
+\]
+For $i=2$, $\epsilon=-1$, $a\le b$ we also split at $k=0$, using $(a/r,0)$ with
+both one-sided formulas. Each endpoint is retained on its
+polytope in the unit $(a,b,u)$ cube, given by the indicated
+order and membership in the rectangle, with the corresponding
+sign of $k$ when split.
+
+We triangulate each full-dimensional polytope by coning from its
+first vertex to all facets not containing that vertex, recursively
+on the facets. Vertices are represented by primitive integer
+homogeneous coordinates with positive last entry, sorted
+lexicographically. Multiplication by $4b$ at $p=0,1$ and by $4u$
+at the other endpoints gives polynomials of degree at most four.
+Homogenize to degree four in the coordinates $(a,b,u,1)$
+and substitute a nonnegative linear combination of the four
+homogeneous vertices. Nonnegative coefficients prove the test
+on the closed tetrahedron. Otherwise bisect the longest edge
+in ordinary Euclidean coordinates, taking the first pair of
+vertex indices in a tie. Replace each endpoint in turn by the
+midpoint, leaving the other indices in place. All coefficients
+are nonnegative on the terminal tetrahedra reported in the table.
+This proves \eqref{eq:pivtest}, contradicting \eqref{eq:pivbad}.
+\end{proof}
+
+\subsection{Reduction to zero gain}
+We now put the ambiguous row first, as in \eqref{eq:aim}.
+Lemma~\ref{lem:zero} covers $\mx z\le1$ and
+Lemma~\ref{lem:pivot} covers $\delta\ge1$ for $\mx z>1$.
+In the remaining cases $M=\mx z>1$, $\delta<1$, and the
+chosen gain lies between zero and the clipped ratio on the
+largest coordinate. By Lemma~\ref{lem:pivot}, a strict violation
+of \eqref{eq:aim} implies a violation in the same direction at
+zero. We work under this assumption.
+
+As before we can choose $d=(a,b)\ge0$ and $z_1=z_0\ge0$.
+Since $q\le1/2$, we have $|s|\le1/2$.
+By \eqref{eq:defect} applied at zero and by negating $H,x,w$
+together, we may assume
+\begin{equation}\label{eq:tau}
+ c=2-b,\quad E=1-b,\quad 0<\tau=h+f-c\le b-a,
+ \quad h>E,\quad f>E+a .
+\end{equation}
+Here $\lambda$ changes sign under the same negation, so the signed
+violation is preserved. By \eqref{eq:L} the sign of the violation
+is that of $s\ne0$. Also $z_0>1$ by Lemma~\ref{lem:zero}.
+Put $A_0=a/b$ and $U=a+b$. Eliminating $Y$ gives
+\begin{equation}\label{eq:bx}
+ g=B X+(f+A_0m)s,\qquad B=be+a(h-f)-aA_0m.
+\end{equation}
+Since $|h-f|\le b$, $|B|\le U$ and $|f+A_0m|\le c$.
+Consequently $U|X|>2$. In fact $X=v>0$ since
+$X\ge E(z_0-|z_2|)-1\ge-1-E$ and $U(1+E)<2$.
+Thus $B$ has the sign of $s$.
+
+If $z_2=t\ge0$, then $az_0+bt\le1$ and
+$v\le1+(1-2a)z_0+(1-2b)t$.
+For $U\le1$ we have $\min(z_0,t)\le1/U$ and
+$v\le2+2(1-U)\min(z_0,t)\le2/U$.
+For $U\ge1$ we have $v\le1+\max(0,3-2U)$, using $a\ge U-1$
+and $|z_0-t|<1$. Again $U v\le2$. Hence $z_2=-t<0$, and
+\begin{equation}\label{eq:jt}
+ r=az_0-bt,\qquad \rho=|r|,\quad J=\max(az_0,bt),
+ \qquad v\le1+z_0+t-2J .
+\end{equation}
+
+We record the two ranges needed in the rest of the proof.
+When $M\le2$,
+\begin{equation}\label{eq:short}
+ 2/U<v\le2(2-U)+w_1,\qquad U>1/2,\quad w_1>0 .
+\end{equation}
+Indeed $U(5-2U)>2$ and $U(2-U)\le1$.
+When $M>2$, the failure of \eqref{eq:capx} gives
+$\mx x>z_0+t-1$. We claim that
+\begin{equation}\label{eq:long}
+ J\le1 \qquad (M>2).
+\end{equation}
+Otherwise \eqref{eq:jt} gives $|Y|>z_0+t-1$. Put $p=1/M$ and
+$k=\min(z_0,t)/M\ge1-p$. Since $b|Y|\le av+q$ and $q\le p$,
+\[
+ (b-a)(1+k-p)+2a(pJ-p)<p^2.
+\]
+Thus $b-a<p^2$, $b>p$ and $a>p-p^2\ge p/2$. Also $pJ\ge a$,
+so
+\[
+ b\le a+p^2-2a(a-p)_+\le3/4.
+\]
+For $a\ge p$ use $2a+1/4-2a^2\le3/4$.
+Now $2ab\ge p^2$ and $2(1-a)(1-b)\ge1/8$ both exceed
+$(b-a)p$, contrary to \eqref{eq:defect} and \eqref{eq:lossdet}
+at zero. This proves \eqref{eq:long}.
+
+\subsection{Positive projection}\label{sec:positive}
+For $s>0$ we exclude the violation at zero in both ranges.
+Use \eqref{eq:tau} to parametrize
+\[
+ h=E+(b-a)H_0,\qquad f=1-(b-a)F_0,\qquad
+ 0\le F_0\le H_0\le1 .
+\]
+Put $P_0=e-A_0(c-h)$ and $Q_0=c-f-A_0m\ge0$.
+Then $B=b(P_0+A_0Q_0)>0$. Substituting $z_2=(r-az_0)/b$ gives
+\begin{equation}\label{eq:expansion}
+ g-cs=\tau B z_0+(P_0m-Q_0 f)r+bP_0 w_1-bQ_0 w_2 .
+\end{equation}
+Since $z_0-t\le1$, we have $-1\le r\le a$ and
+$(b-a)z_0\le b-r$. The following upper bounds $W$ on
+$(b-a)z_0$ use $z_0\le2$ or $bt\le1$, respectively,
+\[
+ W=\begin{cases}
+ \min\{b-r,2(b-a)\},&M\le2,\\
+ \min\{b-r,(1-A_0)(1+r)/A_0\},&M>2,\ A_0>0,\\
+ b-r,&M>2,\ A_0=0.
+ \end{cases}
+\]
+It suffices by \eqref{eq:expansion} to verify
+\begin{equation}\label{eq:positive}
+ 2-(H_0-F_0)BW-(P_0m-Q_0f)r-b|P_0|(1-|r|)-bQ_0\ge0.
+\end{equation}
+At each endpoint in $r$ we may first increase $W$ since $B>0$.
+We verify each resulting test on the full rectangle in $e,m$,
+allowing either sign of $B$. The left side is separately concave
+in $e,m$, so it suffices to use $e=\pm1$, $m=\pm E$. At these
+extremes $|P_0|=eP_0$ since $0\le A_0(c-h)\le1$.
+
+The expression is piecewise affine in $r$. For $M\le2$ take
+$r=-1,0,a,2a-b$ and substitute $A_0=(j+\xi)/2$ for
+$j=0,1$. These two intervals resolve the sign of $2a-b$.
+For $M>2$ the four pairs $(r,W)$ to check are
+\[
+ (-1,0),\quad (0,b),\quad (a,b-a),\quad (r_*,b-r_*),
+ \qquad r_*=A_0(1+b)-1 .
+\]
+The second pair can overestimate $W$, which is sufficient before
+dropping $B>0$. When $A_0=0$ the fourth pair covers the required
+endpoint $r=-1$. In the first three tests set $A_0=\xi$.
+At $r_*$ use $A_0=\xi/(1+b)$ and $A_0=(1+b\xi)/(1+b)$ to
+resolve the sign, multiplying \eqref{eq:positive} by $(1+b)^3$.
+
+The finite coefficient test uses $F_0=H_0 R$
+and the four variables $\xi,b,H_0,R$ in the unit cube. For each
+variable of degree $n$, replace it by $X/(X+Y)$ for a fresh pair
+of nonnegative variables and multiply by $(X+Y)^n$. Thus each
+power $j$ contributes $X^j(X+Y)^{n-j}$. All coefficients are
+nonnegative in the $32$ and $20$ respective polynomials.
+This proves \eqref{eq:positive} and excludes $s>0$.
+
+
+\subsection{Negative projection}
+Suppose $s=-l<0$. We have $x=(v,-w_*)^{\mathsf T}$, where
+$w_*=(av+l)/b>0$. In particular $\lambda\ge0$.
+By \eqref{eq:L}, a violation gives
+\begin{equation}\label{eq:kbad}
+ 0\le K=2-L<(\tau-\lambda)l\le(b-a)l .
+\end{equation}
+Since $B<0$, \eqref{eq:bx} gives $af-be>a(h-A_0m)\ge0$
+and $bh-am>0$.
+
+We first show $z_0>t$ in both ranges. If $r<0$, use
+$w_1\le1-\rho$, $w_2\le1$ and $\det H\ge hf-E$ to obtain
+\begin{align}
+ L&\le U(1-\rho)+b(1-a)+aE+(E-hf)\rho,\notag\\
+ K&\ge 2(1-a)E(1-\rho)+C_0\rho,\qquad
+ C_0=2ab+1-a+hf .\label{eq:c0}
+\end{align}
+Here $C_0\ge1+ab+E^2\ge1$ by \eqref{eq:tau}, and
+$C_0\ge2-U$ since $hf\ge h+f-1>E$.
+If $t\ge z_0$ then $r<0$ and $\rho\ge(b-a)z_0$, contradicting
+\eqref{eq:kbad}. Thus $z_0>t$ and the scalar ratio uses the
+first coordinate.
+
+\noindent\textbf{Case 1. $M\le2$.}
+Let $\omega=1-\rho-w_1\ge0$. Since $w_1>0$ by \eqref{eq:short},
+we can replace $U(1-\rho)$ by $U w_1$ in the upper bound on
+$L$ in \eqref{eq:c0}. For $r\ge0$ we instead use
+$\det H\le 1-a+E$. Consequently
+\begin{equation}\label{eq:omega}
+ K\ge U\omega+2(1-a)E(1-\rho)+
+ \begin{cases}2ab\rho,&r\ge0,\\ C_0\rho,&r<0.\end{cases}
+\end{equation}
+We have $\lambda<\tau\le1$. By \eqref{eq:gain},
+$v=h z_0-mt+w_1$ and $\tau\le h-E$,
+\begin{equation}\label{eq:gainlower}
+ z_0(\tau-\lambda)
+ \le -E(z_0-t)-w_1+(1-z_0+t)\frac{v}{\min(v,w_*)}.
+\end{equation}
+Also $b(1-z_0+t)\le a-r$ since $z_0>1$.
+For $w_*\ge v$ the right side of \eqref{eq:gainlower} is
+at most $\omega+\rho-(z_0-t)$, and for $w_*<v$ it is at most
+\[
+ \omega+\rho-\frac{rv+l}{av+l}.
+\]
+If $r\ge0$, both bounds are at most $\omega$, using
+$r\le z_0-t$ and $\rho\le1$. Then
+$z_0K<\omega l\le U\omega$, contrary to \eqref{eq:omega}.
+
+If $r<0$, then $l>K\ge\rho$ and
+\[
+ z_0(\tau-\lambda)
+ \le\omega+\rho+\max\left(0,\frac{\rho v-l}{av+l}\right).
+\]
+A vanishing positive part would give
+$z_0K<(\omega+\rho)l\le U\omega+C_0\rho$.
+Otherwise, since $v\le(2-U)z_0+1-\rho$,
+\begin{align*}
+ z_0 K &<\omega l+\rho l+\rho v-l
+ \le\omega l+\rho(v-1+\rho)\\
+ &\le z_0(U\omega+C_0\rho).
+\end{align*}
+Both alternatives contradict \eqref{eq:omega}.
+
+\noindent\textbf{Case 2. $M>2$.}
+Now $\lambda=0$. Write $p=1/z_0\le1/2$, $k=t/z_0$
+and $W=1-\rho$. By \eqref{eq:long}, $a\le p$.
+Since $z_0-t\le1$,
+\[
+ r\le b-(b-a)z_0\le2a-b.
+\]
+Thus $\rho\le1/2$ for $r\ge0$, and for $r<0$ this follows from
+\eqref{eq:c0} and \eqref{eq:kbad}. We have $s\ge-q\ge-p$.
+Adding $W(ps+p^2)\ge0$ to $L+\tau p$ cancels the term in
+$be$ when $w_1$ is increased to $W$. Indeed the coefficients of
+$w_1,w_2$ are positive. Using $a-bk=rp$ and increasing $w_2$
+to one gives
+\begin{align*}
+ 2&<L+\tau p+W(ps+p^2)\\
+ &\le(hf-me)r+Wfrp+(b+Wa)h-am(1+Wk)\\
+ &\qquad+Wp(aW+b+p)+(b-a)p .
+\end{align*}
+Using $p\le1/2$, $k\le1$ and $0<h\le1-a$, $0<f\le1$,
+the right side is at most
+\begin{align*}
+ T_0={}&(b+Wa)(1-a)+a(1-b)(1+W)\\
+ &+\tfrac12\big(W(aW+b+1/2)+b-a\big)+(1-b)\rho
+\end{align*}
+for $r<0$, and at most $T_1=T_0+(1-a+W/2)\rho$ for $r\ge0$.
+Both expressions are nondecreasing in $b$ since
+$4-6a+(2a-3)\rho\ge0$ for $a,\rho\in[0,1/2]$.
+
+When $r\ge0$, substitute $b=2a-\rho$ and $d_0=1-2a$.
+The resulting gap is
+\[
+ 2-T_1=\tfrac14(7-3\rho)d_0^2+
+ \rho\big(1-3\rho/4-(1/2+\rho/4)d_0\big)\ge0.
+\]
+When $r<0$ and $2a+\rho\le1$, substitute $b=2a+\rho$
+and $d_0=1-2a-\rho$. This gives
+\[
+ 2-T_0=\tfrac14(7-3\rho)d_0^2+
+ \rho\big(1-\rho/2+(1/2-3\rho/4)d_0\big)\ge0 .
+\]
+Finally, if $r<0$ and $2a+\rho\ge1$, at $b=1$ we obtain
+$T_0=(3-2a-\rho)(3+2a-2a\rho)/4\le2$.
+This excludes the last violation and proves Lemma~\ref{lem:scalar}.
+

@@ -1,0 +1,423 @@
+{
+  "nodes_per_job": 524288,
+  "roots": [
+    {
+      "cumulative_depth": 17,
+      "depth": 17,
+      "domain": "low",
+      "jobs": 1,
+      "leaves": 6687,
+      "signs": [
+        1,
+        1,
+        1
+      ],
+      "splits": 6686
+    },
+    {
+      "cumulative_depth": 17,
+      "depth": 16,
+      "domain": "low",
+      "jobs": 1,
+      "leaves": 2058,
+      "signs": [
+        1,
+        1,
+        -1
+      ],
+      "splits": 2057
+    },
+    {
+      "cumulative_depth": 17,
+      "depth": 14,
+      "domain": "low",
+      "jobs": 1,
+      "leaves": 3896,
+      "signs": [
+        1,
+        -1,
+        1
+      ],
+      "splits": 3895
+    },
+    {
+      "cumulative_depth": 17,
+      "depth": 13,
+      "domain": "low",
+      "jobs": 1,
+      "leaves": 492,
+      "signs": [
+        1,
+        -1,
+        -1
+      ],
+      "splits": 491
+    },
+    {
+      "cumulative_depth": 21,
+      "depth": 21,
+      "domain": "low",
+      "jobs": 1,
+      "leaves": 8555,
+      "signs": [
+        -1,
+        1,
+        1
+      ],
+      "splits": 8554
+    },
+    {
+      "cumulative_depth": 21,
+      "depth": 15,
+      "domain": "low",
+      "jobs": 1,
+      "leaves": 2116,
+      "signs": [
+        -1,
+        1,
+        -1
+      ],
+      "splits": 2115
+    },
+    {
+      "cumulative_depth": 21,
+      "depth": 14,
+      "domain": "low",
+      "jobs": 1,
+      "leaves": 3509,
+      "signs": [
+        -1,
+        -1,
+        1
+      ],
+      "splits": 3508
+    },
+    {
+      "cumulative_depth": 21,
+      "depth": 13,
+      "domain": "low",
+      "jobs": 1,
+      "leaves": 458,
+      "signs": [
+        -1,
+        -1,
+        -1
+      ],
+      "splits": 457
+    },
+    {
+      "cumulative_depth": 70,
+      "depth": 70,
+      "domain": "middle",
+      "jobs": 22162,
+      "leaves": 826174641,
+      "signs": [
+        1,
+        1,
+        1
+      ],
+      "splits": 826174640
+    },
+    {
+      "cumulative_depth": 70,
+      "depth": 44,
+      "domain": "middle",
+      "jobs": 20,
+      "leaves": 570376,
+      "signs": [
+        1,
+        1,
+        -1
+      ],
+      "splits": 570375
+    },
+    {
+      "cumulative_depth": 70,
+      "depth": 43,
+      "domain": "middle",
+      "jobs": 89,
+      "leaves": 3060152,
+      "signs": [
+        1,
+        -1,
+        1
+      ],
+      "splits": 3060151
+    },
+    {
+      "cumulative_depth": 70,
+      "depth": 35,
+      "domain": "middle",
+      "jobs": 1,
+      "leaves": 76899,
+      "signs": [
+        1,
+        -1,
+        -1
+      ],
+      "splits": 76898
+    },
+    {
+      "cumulative_depth": 70,
+      "depth": 52,
+      "domain": "middle",
+      "jobs": 1035,
+      "leaves": 33742814,
+      "signs": [
+        -1,
+        1,
+        1
+      ],
+      "splits": 33742813
+    },
+    {
+      "cumulative_depth": 70,
+      "depth": 43,
+      "domain": "middle",
+      "jobs": 22,
+      "leaves": 480033,
+      "signs": [
+        -1,
+        1,
+        -1
+      ],
+      "splits": 480032
+    },
+    {
+      "cumulative_depth": 70,
+      "depth": 43,
+      "domain": "middle",
+      "jobs": 146,
+      "leaves": 3670717,
+      "signs": [
+        -1,
+        -1,
+        1
+      ],
+      "splits": 3670716
+    },
+    {
+      "cumulative_depth": 70,
+      "depth": 32,
+      "domain": "middle",
+      "jobs": 1,
+      "leaves": 37748,
+      "signs": [
+        -1,
+        -1,
+        -1
+      ],
+      "splits": 37747
+    },
+    {
+      "cumulative_depth": 63,
+      "depth": 63,
+      "domain": "continuation",
+      "jobs": 65365,
+      "leaves": 2527414925,
+      "signs": [
+        1,
+        1,
+        1
+      ],
+      "splits": 2527414924
+    },
+    {
+      "cumulative_depth": 63,
+      "depth": 49,
+      "domain": "continuation",
+      "jobs": 48,
+      "leaves": 1949982,
+      "signs": [
+        1,
+        1,
+        -1
+      ],
+      "splits": 1949981
+    },
+    {
+      "cumulative_depth": 63,
+      "depth": 58,
+      "domain": "continuation",
+      "jobs": 337,
+      "leaves": 11490422,
+      "signs": [
+        1,
+        -1,
+        1
+      ],
+      "splits": 11490421
+    },
+    {
+      "cumulative_depth": 63,
+      "depth": 42,
+      "domain": "continuation",
+      "jobs": 1,
+      "leaves": 115793,
+      "signs": [
+        1,
+        -1,
+        -1
+      ],
+      "splits": 115792
+    },
+    {
+      "cumulative_depth": 63,
+      "depth": 57,
+      "domain": "continuation",
+      "jobs": 1715,
+      "leaves": 62089794,
+      "signs": [
+        -1,
+        1,
+        1
+      ],
+      "splits": 62089793
+    },
+    {
+      "cumulative_depth": 63,
+      "depth": 46,
+      "domain": "continuation",
+      "jobs": 20,
+      "leaves": 550175,
+      "signs": [
+        -1,
+        1,
+        -1
+      ],
+      "splits": 550174
+    },
+    {
+      "cumulative_depth": 63,
+      "depth": 47,
+      "domain": "continuation",
+      "jobs": 197,
+      "leaves": 6705634,
+      "signs": [
+        -1,
+        -1,
+        1
+      ],
+      "splits": 6705633
+    },
+    {
+      "cumulative_depth": 63,
+      "depth": 37,
+      "domain": "continuation",
+      "jobs": 1,
+      "leaves": 79560,
+      "signs": [
+        -1,
+        -1,
+        -1
+      ],
+      "splits": 79559
+    },
+    {
+      "cumulative_depth": 36,
+      "depth": 36,
+      "domain": "departure",
+      "jobs": 1,
+      "leaves": 62387,
+      "signs": [
+        1,
+        1,
+        1
+      ],
+      "splits": 62386
+    },
+    {
+      "cumulative_depth": 36,
+      "depth": 24,
+      "domain": "departure",
+      "jobs": 1,
+      "leaves": 5652,
+      "signs": [
+        1,
+        1,
+        -1
+      ],
+      "splits": 5651
+    },
+    {
+      "cumulative_depth": 36,
+      "depth": 20,
+      "domain": "departure",
+      "jobs": 1,
+      "leaves": 9241,
+      "signs": [
+        1,
+        -1,
+        1
+      ],
+      "splits": 9240
+    },
+    {
+      "cumulative_depth": 36,
+      "depth": 16,
+      "domain": "departure",
+      "jobs": 1,
+      "leaves": 1452,
+      "signs": [
+        1,
+        -1,
+        -1
+      ],
+      "splits": 1451
+    },
+    {
+      "cumulative_depth": 36,
+      "depth": 26,
+      "domain": "departure",
+      "jobs": 1,
+      "leaves": 49565,
+      "signs": [
+        -1,
+        1,
+        1
+      ],
+      "splits": 49564
+    },
+    {
+      "cumulative_depth": 36,
+      "depth": 19,
+      "domain": "departure",
+      "jobs": 1,
+      "leaves": 4016,
+      "signs": [
+        -1,
+        1,
+        -1
+      ],
+      "splits": 4015
+    },
+    {
+      "cumulative_depth": 36,
+      "depth": 20,
+      "domain": "departure",
+      "jobs": 1,
+      "leaves": 7836,
+      "signs": [
+        -1,
+        -1,
+        1
+      ],
+      "splits": 7835
+    },
+    {
+      "cumulative_depth": 36,
+      "depth": 16,
+      "domain": "departure",
+      "jobs": 1,
+      "leaves": 1234,
+      "signs": [
+        -1,
+        -1,
+        -1
+      ],
+      "splits": 1233
+    }
+  ],
+  "serial_segment_sha256": "7b60fed3e95c6d7d7710c38b499e51662f854b6970912042762d09adb1709abb",
+  "stage": "terminal"
+}

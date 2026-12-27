@@ -1,0 +1,223 @@
+old_id	old_number	old_page	old_source	new_id	new_number	volume	volume_page	joined_page	new_source
+eq:model	1.1	1	introduction.tex:13	eq:model	1.1	article	1	1	introduction.tex:16
+eq:value	1.2	1	introduction.tex:20	eq:value	1.2	article	1	1	introduction.tex:24
+eq:row	1.3	1	introduction.tex:31	eq:row	1.3	article	2	2	introduction.tex:35
+eq:two	1.4	2	introduction.tex:38	eq:two	1.4	article	2	2	introduction.tex:46
+thm:plane	1.1	2	introduction.tex:52	thm:plane	1.2	article	2	2	introduction.tex:57
+eq:small	1.5	2	introduction.tex:54	eq:small	1.5	article	2	2	introduction.tex:60
+eq:bad	1.6	2	introduction.tex:64	eq:bad	1.6	article	2	2	introduction.tex:61
+eq:initial	1.7	2	introduction.tex:69	eq:initial	1.7	article	2	2	introduction.tex:76
+thm:fixed	1.2	3	introduction.tex:127	thm:fixed	1.3	article	3	3	introduction.tex:122
+eq:polynomial	1.8	3	introduction.tex:129	eq:polynomial	1.8	article	3	3	introduction.tex:124
+eq:fixed	1.9	3	introduction.tex:136	eq:sharpupper	8.1	article	31	31	leading.tex:10
+thm:joint	1.3	4	introduction.tex:184	thm:joint	6.2	article	25	25	minors.tex:144
+eq:joint	1.10	4	introduction.tex:187	eq:joint	6.5	article	25	25	minors.tex:147
+eq:largejoint	1.11	4	introduction.tex:196	eq:largejoint	6.6	article	25	25	minors.tex:156
+eq:modulus	1.12	4	introduction.tex:214	eq:modulus	7.3	article	28	28	horizon.tex:110
+sec:plane	2	5	planar.tex:2	sec:plane	2	article	4	4	three-steps.tex:1
+eq:pair	2.1	5	planar.tex:20	eq:pair	2.1	article	4	4	three-steps.tex:19
+eq:p3	2.2	5	planar.tex:26	eq:p3	2.2	article	4	4	three-steps.tex:33
+eq:third	2.3	6	planar.tex:65	eq:third	2.6	article	5	5	three-steps.tex:107
+prop:necessary	2.1	6	planar.tex:82	prop:necessary	2.1	article	4	4	three-steps.tex:31
+eq:strictfirst	2.4	6	planar.tex:121	eq:strictfirst	2.5	article	5	5	three-steps.tex:76
+eq:clip	2.5	7	unit.tex:40	eq:clip	4.2	article	12	12	coefficient.tex:104
+eq:previous	2.6	7	unit.tex:55	eq:previous	4.3	article	12	12	coefficient.tex:112
+lem:aux	2.2	7	unit.tex:58	lem:aux	4.2	article	13	13	coefficient.tex:119
+eq:aux	2.7	7	unit.tex:62	eq:aux	4.4	article	13	13	coefficient.tex:122
+eq:aux2	2.8	7	unit.tex:64	eq:aux2	4.5	article	13	13	coefficient.tex:124
+eq:hm	2.9	8	unit.tex:71	eq:hm	4.6	article	13	13	coefficient.tex:132
+eq:phi	2.10	8	unit.tex:75	eq:phi	4.7	article	13	13	coefficient.tex:136
+con:correction	2.3	8	unit.tex:97	con:correction	4.4	article	14	14	coefficient.tex:234
+eq:orientation	2.11	8	unit.tex:103	eq:orientation	4.10	article	14	14	coefficient.tex:240
+eq:rangej	2.12	8	unit.tex:104	eq:rangej	4.11	article	14	14	coefficient.tex:242
+eq:trigger	2.13	8	unit.tex:106	eq:trigger	4.12	article	14	14	coefficient.tex:244
+lem:interval	2.4	8	unit.tex:121	lem:interval	4.5	article	14	14	coefficient.tex:260
+eq:invariant	2.14	8	unit.tex:124	eq:invariant	4.1	article	12	12	coefficient.tex:87
+eq:signed	2.15	8	unit.tex:140	eq:signed	4.13	article	15	15	coefficient.tex:280
+eq:after	2.16	9	unit.tex:205	eq:after	4.14	article	16	16	coefficient.tex:346
+eq:startclip	2.17	10	initial.tex:18	eq:startclip	4.8	article	13	13	coefficient.tex:172
+eq:initialaux	2.18	10	initial.tex:44	eq:initialaux	4.9	article	13	13	coefficient.tex:197
+prop:cbad	2.5	11	planar.tex:170	prop:cbad	4.1	article	11	11	coefficient.tex:34
+sec:reflect	2.5	12	reflection.tex:2	sec:reflect	3	article	6	6	prediction.tex:1
+lem:reflection	2.6	12	reflection.tex:14	lem:reflection	3.1	article	7	7	prediction.tex:60
+prop:reflect	2.7	13	reflection.tex:71	prop:reflect	3.2	article	8	8	prediction.tex:111
+eq:reflected	2.19	13	reflection.tex:87	eq:reflected	3.3	article	8	8	prediction.tex:117
+eq:tworows	2.20	13	reflection.tex:127	eq:tworows	3.4	article	8	8	prediction.tex:151
+prop:passive	2.8	14	functional.tex:9	prop:passive	3.3	article	9	9	prediction.tex:195
+eq:passivegoal	2.21	15	functional.tex:49	eq:passivegoal	3.5	article	9	9	prediction.tex:232
+eq:passivereg	2.22	15	functional.tex:90	eq:passivereg	3.6	article	10	10	prediction.tex:268
+eq:passiveX	2.23	15	functional.tex:106	eq:passiveX	3.7	article	10	10	prediction.tex:283
+eq:passiveend	2.24	16	functional.tex:157	eq:passiveend	3.8	article	10	10	prediction.tex:332
+sec:continue	3	16	continuation.tex:2	sec:continue	5	article	16	16	switch.tex:1
+eq:late	3.1	17	continuation.tex:18	eq:late	5.15	article	20	20	switch.tex:300
+eq:scale	3.2	17	continuation.tex:38	eq:scale	5.8	article	18	18	switch.tex:120
+eq:scalar	3.3	17	continuation.tex:39	eq:scalar	5.9	article	18	18	switch.tex:121
+eq:survive	3.4	17	continuation.tex:55	eq:survive	5.10	article	18	18	switch.tex:134
+eq:aim	3.5	17	continuation.tex:61	eq:aim	5.11	article	18	18	switch.tex:139
+eq:L	3.6	17	continuation.tex:73	eq:L	5.12	article	18	18	switch.tex:149
+eq:defect	3.7	18	continuation.tex:81	eq:defect	5.13	article	18	18	switch.tex:157
+lem:zero	3.1	18	continuation.tex:88	lem:zero	5.3	article	18	18	switch.tex:163
+sec:intermediate	3.2	18	intermediate.tex:2	con:intermediate	5.1	article	17	17	switch.tex:44
+con:intermediate	3.2	18	intermediate.tex:10	con:intermediate	5.1	article	17	17	switch.tex:44
+eq:wait	3.8	18	intermediate.tex:14	eq:wait	5.3	article	17	17	switch.tex:47
+lem:wait	3.3	19	intermediate.tex:36	lem:wait	5.4	article	19	19	switch.tex:208
+eq:waitbad	3.9	19	intermediate.tex:58	eq:waitbad	5.14	article	19	19	switch.tex:223
+lem:terminal	3.4	20	intermediate.tex:109	lem:terminal	5.6	article	20	20	switch.tex:314
+eq:oneobs	3.10	20	large.tex:10	eq:oneobs	5.1	article	16	16	switch.tex:20
+con:large	3.5	20	large.tex:18	con:large	5.2	article	17	17	switch.tex:61
+eq:sum	3.11	20	large.tex:28	eq:sum	5.4	article	17	17	switch.tex:70
+eq:capx	3.12	20	large.tex:29	eq:capx	5.5	article	17	17	switch.tex:71
+eq:gain	3.13	20	large.tex:44	eq:gain	5.6	article	17	17	switch.tex:83
+eq:shifted	3.14	21	large.tex:73	eq:shifted	5.7	article	17	17	switch.tex:108
+lem:scalar	3.6	21	large.tex:83	lem:scalar	5.5	article	20	20	switch.tex:279
+lem:sections	3.7	21	large.tex:101	lem:sections	5.7	article	20	20	switch.tex:326
+lem:departure	3.8	22	large.tex:123	lem:departure	5.8	article	21	21	switch.tex:344
+prop:storage	3.9	22	storage.tex:9	prop:storage	5.9	article	21	21	switch.tex:387
+eq:stored	3.15	23	storage.tex:64	eq:stored	5.16	article	22	22	switch.tex:435
+sec:minors	4	24	minors.tex:2	sec:minors	6	article	23	23	minors.tex:1
+thm:third	4.1	24	minors.tex:15	thm:third	2.2	article	6	6	three-steps.tex:125
+eq:odd	4.1	24	minors.tex:42	eq:odd	A.1	supplement	2	37	parity.tex:36
+eq:oddcost	4.2	24	minors.tex:48	eq:oddcost	A.2	supplement	2	37	parity.tex:45
+eq:wits	4.3	25	minors.tex:107	eq:wits	6.3	article	24	24	minors.tex:106
+eq:grow	4.4	26	minors.tex:172	eq:grow	6.1	article	23	23	minors.tex:46
+prop:three	4.2	26	minors.tex:195	prop:three	8.5	article	34	34	leading.tex:288
+sec:leading	5	28	leading.tex:2	sec:leading	8	article	30	30	leading.tex:1
+con:pred	5.1	28	leading.tex:22	con:pred	8.2	article	31	31	leading.tex:36
+eq:cap	5.1	28	leading.tex:33	eq:cap	8.2	article	31	31	leading.tex:49
+eq:growth	5.2	28	leading.tex:44	eq:growth	8.3	article	31	31	leading.tex:60
+lem:capped	5.2	28	leading.tex:50	lem:capped	8.3	article	31	31	leading.tex:67
+eq:capwit	5.3	28	leading.tex:52	eq:capwit	8.4	article	31	31	leading.tex:70
+lem:where	5.3	29	leading.tex:83	lem:where	8.4	article	32	32	leading.tex:101
+eq:back	5.4	29	leading.tex:94	eq:back	8.5	article	32	32	leading.tex:114
+eq:ratios	5.5	29	leading.tex:123	eq:ratios	8.6	article	32	32	leading.tex:144
+eq:big	5.6	29	leading.tex:131	eq:big	8.7	article	33	33	leading.tex:153
+eq:low	5.7	30	leading.tex:193	eq:low	8.8	article	33	33	leading.tex:220
+eq:augment	5.8	31	leading.tex:218	eq:augment	8.9	article	34	34	leading.tex:246
+sec:dimension	6	31	dimension.tex:2	thm:joint	6.2	article	25	25	minors.tex:144
+prop:energy	6.1	32	dimension.tex:21	prop:energy	6.3	article	25	25	minors.tex:173
+eq:energy	6.1	32	dimension.tex:24	eq:energy	6.7	article	25	25	minors.tex:176
+eq:budget	6.2	32	dimension.tex:36	eq:budget	6.8	article	25	25	minors.tex:185
+lem:mass	6.2	33	dimension.tex:91	lem:mass	G.1	supplement	37	72	dimension.tex:17
+lem:slice	6.3	33	dimension.tex:130	lem:slice	G.2	supplement	37	72	dimension.tex:56
+eq:slice	6.3	33	dimension.tex:137	eq:slice	G.1	supplement	38	73	dimension.tex:63
+prop:gauss	6.4	34	dimension.tex:171	prop:gauss	6.4	article	26	26	minors.tex:227
+eq:gauss	6.4	34	dimension.tex:173	eq:gauss	6.9	article	26	26	minors.tex:229
+eq:cost	6.5	34	dimension.tex:232	eq:cost	G.2	supplement	39	74	dimension.tex:163
+lem:group	6.5	35	dimension.tex:267	lem:group	6.5	article	26	26	minors.tex:238
+eq:envelope	6.6	35	dimension.tex:293	eq:envelope	6.10	article	26	26	minors.tex:262
+eq:infinite	6.7	35	dimension.tex:304	eq:infinite	6.11	article	26	26	minors.tex:273
+sec:value	7	36	value.tex:2	sec:value	7.1	article	27	27	horizon.tex:11
+eq:bellman	7.1	36	value.tex:28	eq:bellman	7.1	article	27	27	horizon.tex:29
+thm:selector	7.1	36	value.tex:32	thm:selector	7.1	article	27	27	horizon.tex:36
+eq:choices	7.2	36	value.tex:38	eq:choices	7.2	article	27	27	horizon.tex:43
+prop:stack	7.2	37	value.tex:108	prop:stack	H.1	supplement	40	75	accuracy.tex:15
+thm:grid	7.3	38	value.tex:143	thm:grid	H.2	supplement	40	75	accuracy.tex:51
+eq:grid	7.3	38	value.tex:149	eq:grid	H.1	supplement	40	75	accuracy.tex:57
+sec:horizon	8	39	horizon.tex:2	sec:horizon	7	article	27	27	horizon.tex:1
+thm:horizon	8.1	39	horizon.tex:12	thm:horizon	7.2	article	28	28	horizon.tex:128
+eq:horizon	8.1	39	horizon.tex:15	eq:horizon	7.4	article	28	28	horizon.tex:131
+eq:algebraic	8.2	39	horizon.tex:21	eq:algebraic	7.5	article	29	29	horizon.tex:137
+lem:stop	8.2	39	horizon.tex:34	lem:stop	7.3	article	29	29	horizon.tex:149
+eq:rstar	8.3	39	horizon.tex:38	eq:rstar	7.6	article	29	29	horizon.tex:154
+sec:four	A	41	four.tex:2	sec:four	F	supplement	30	65	four.tex:2
+prop:four	A.1	41	four.tex:10	prop:four	8.6	article	36	36	leading.tex:391
+eq:fourgoal	A.1	41	four.tex:30	eq:fourgoal	F.1	supplement	30	65	four.tex:25
+eq:fourwidth	A.2	41	four.tex:45	eq:fourwidth	F.2	supplement	30	65	four.tex:42
+lem:offcenter	A.2	41	four.tex:52	lem:offcenter	F.1	supplement	31	66	four.tex:49
+eq:fourhigh	A.3	42	four.tex:73	eq:fourhigh	F.3	supplement	31	66	four.tex:72
+eq:fourgrow	A.4	42	four.tex:84	eq:fourgrow	F.4	supplement	31	66	four.tex:83
+eq:fourpair	A.5	42	four.tex:103	eq:fourpair	F.5	supplement	31	66	four.tex:102
+eq:subtract	A.6	42	four.tex:121	eq:subtract	F.6	supplement	32	67	four.tex:121
+eq:square	A.7	42	four.tex:129	eq:square	F.7	supplement	32	67	four.tex:129
+eq:balanced	A.8	43	four.tex:184	eq:balanced	F.8	supplement	32	67	four.tex:185
+eq:balancegap	A.9	44	four.tex:230	eq:balancegap	F.9	supplement	33	68	four.tex:231
+eq:balancetest	A.10	44	four.tex:243	eq:balancetest	F.10	supplement	33	68	four.tex:244
+sec:interval	B	48	interval.tex:2	sec:interval	B	supplement	3	38	interval.tex:1
+eq:decay	B.1	48	interval.tex:21	eq:decay	B.1	supplement	3	38	interval.tex:34
+eq:htest	B.2	48	interval.tex:39	eq:htest	B.2	supplement	3	38	interval.tex:52
+eq:hbig	B.3	48	interval.tex:50	eq:hbig	B.3	supplement	3	39	interval.tex:63
+eq:highloss	B.4	48	interval.tex:66	eq:highloss	B.4	supplement	4	39	interval.tex:79
+eq:aligned	B.5	49	interval.tex:82	eq:aligned	B.5	supplement	4	39	interval.tex:95
+eq:opposite	B.6	49	interval.tex:83	eq:opposite	B.6	supplement	4	39	interval.tex:96
+eq:combine	B.7	49	interval.tex:123	eq:combine	B.7	supplement	4	39	interval.tex:136
+eq:affmax	B.8	49	interval.tex:136	eq:affmax	B.8	supplement	5	40	interval.tex:149
+eq:enclosures	B.9	52	interval.tex:301	eq:enclosures	B.9	supplement	7	42	interval.tex:331
+eq:lgoal	B.10	52	interval.tex:321	eq:lgoal	B.10	supplement	7	42	interval.tex:351
+eq:lowV	B.11	52	interval.tex:328	eq:lowV	B.11	supplement	7	42	interval.tex:358
+eq:fivebounds	B.12	52	interval.tex:346	eq:fivebounds	B.12	supplement	8	43	interval.tex:376
+eq:older	B.13	52	interval.tex:355	eq:older	B.13	supplement	8	43	interval.tex:389
+eq:bsupp	B.14	53	interval.tex:376	eq:bsupp	B.14	supplement	8	43	interval.tex:410
+eq:Lj	B.15	53	interval.tex:384	eq:Lj	B.15	supplement	8	43	interval.tex:418
+eq:local	B.16	53	interval.tex:392	eq:local	B.16	supplement	8	43	interval.tex:427
+eq:env	B.17	53	interval.tex:421	eq:env	B.17	supplement	9	44	interval.tex:456
+sec:scalars	C	56	scalars.tex:2	sec:scalars	C	supplement	11	46	scalars.tex:1
+eq:lossdet	C.1	56	scalars.tex:18	eq:lossdet	C.1	supplement	11	46	scalars.tex:19
+lem:pivot	C.1	56	scalars.tex:25	lem:pivot	C.1	supplement	12	47	scalars.tex:26
+eq:pivbad	C.2	56	scalars.tex:37	eq:pivbad	C.2	supplement	12	47	scalars.tex:38
+eq:pivtest	C.3	57	scalars.tex:100	eq:pivtest	C.3	supplement	12	48	scalars.tex:101
+eq:tau	C.4	58	scalars.tex:176	eq:tau	C.4	supplement	14	49	scalars.tex:177
+eq:bx	C.5	58	scalars.tex:184	eq:bx	C.5	supplement	14	49	scalars.tex:185
+eq:jt	C.6	58	scalars.tex:198	eq:jt	C.6	supplement	14	49	scalars.tex:199
+eq:short	C.7	58	scalars.tex:205	eq:short	C.7	supplement	14	49	scalars.tex:206
+eq:long	C.8	58	scalars.tex:211	eq:long	C.8	supplement	14	49	scalars.tex:212
+eq:expansion	C.9	59	scalars.tex:238	eq:expansion	C.9	supplement	14	49	scalars.tex:239
+eq:positive	C.10	59	scalars.tex:252	eq:positive	C.10	supplement	15	50	scalars.tex:253
+eq:kbad	C.11	59	scalars.tex:288	eq:kbad	C.11	supplement	15	50	scalars.tex:289
+eq:c0	C.12	59	scalars.tex:299	eq:c0	C.12	supplement	15	50	scalars.tex:300
+eq:omega	C.13	60	scalars.tex:312	eq:omega	C.13	supplement	15	50	scalars.tex:313
+eq:gainlower	C.14	60	scalars.tex:318	eq:gainlower	C.14	supplement	16	51	scalars.tex:319
+sec:sections	D	61	sections.tex:2	sec:sections	D	supplement	17	52	sections.tex:1
+eq:firstloss	D.1	61	sections.tex:23	eq:firstloss	D.1	supplement	17	52	sections.tex:27
+eq:target	D.2	61	sections.tex:36	eq:target	D.2	supplement	17	52	sections.tex:40
+eq:ordered	D.3	62	sections.tex:73	eq:ordered	D.3	supplement	18	53	sections.tex:77
+eq:rowsigns	D.4	62	sections.tex:78	eq:rowsigns	D.4	supplement	18	53	sections.tex:82
+eq:coordinate	D.5	62	sections.tex:90	eq:coordinate	D.5	supplement	18	53	sections.tex:94
+eq:radius	D.6	62	sections.tex:100	eq:radius	D.6	supplement	18	53	sections.tex:104
+eq:shrink	D.7	62	sections.tex:118	eq:shrink	D.7	supplement	18	53	sections.tex:122
+eq:shrinkalt	D.8	62	sections.tex:122	eq:shrinkalt	D.8	supplement	18	53	sections.tex:126
+eq:base	D.9	63	sections.tex:141	eq:base	D.9	supplement	18	53	sections.tex:145
+eq:transfer	D.10	63	sections.tex:189	eq:transfer	D.10	supplement	19	54	sections.tex:193
+eq:replace	D.11	63	sections.tex:198	eq:replace	D.11	supplement	19	54	sections.tex:202
+eq:polycert	D.12	64	sections.tex:205	eq:polycert	D.12	supplement	19	54	sections.tex:208
+eq:wide	D.13	64	sections.tex:217	eq:wide	D.13	supplement	19	54	sections.tex:220
+sec:terminal	E	66	terminal.tex:2	sec:terminal	E	supplement	22	57	terminal.tex:2
+eq:measured	E.1	66	terminal.tex:22	eq:measured	E.1	supplement	22	57	terminal.tex:26
+eq:firstV	E.2	66	terminal.tex:44	eq:firstV	E.2	supplement	22	57	terminal.tex:48
+eq:measuredpair	E.3	67	terminal.tex:65	eq:measuredpair	E.3	supplement	23	58	terminal.tex:69
+eq:mixedgoal	E.4	67	terminal.tex:85	eq:mixedgoal	E.4	supplement	23	58	terminal.tex:89
+eq:mixedbounds	E.5	67	terminal.tex:98	eq:mixedbounds	E.5	supplement	23	58	terminal.tex:102
+eq:axialmixed	E.6	67	terminal.tex:121	eq:axialmixed	E.6	supplement	23	58	terminal.tex:125
+eq:terminalgoal	E.7	68	terminal.tex:195	eq:terminalgoal	E.7	supplement	24	59	terminal.tex:199
+eq:terminalwidth	E.8	68	terminal.tex:204	eq:terminalwidth	E.8	supplement	24	59	terminal.tex:208
+eq:terminaldirection	E.9	69	terminal.tex:213	eq:terminaldirection	E.9	supplement	25	60	terminal.tex:217
+eq:terminalV	E.10	69	terminal.tex:222	eq:terminalV	E.10	supplement	25	60	terminal.tex:226
+eq:terminalX	E.11	69	terminal.tex:249	eq:terminalX	E.11	supplement	25	60	terminal.tex:253
+eq:terminalbias	E.12	69	terminal.tex:253	eq:terminalbias	E.12	supplement	25	60	terminal.tex:257
+eq:terminalpair	E.13	69	terminal.tex:265	eq:terminalpair	E.13	supplement	25	60	terminal.tex:269
+eq:terminaldual	E.14	70	terminal.tex:294	eq:terminaldual	E.14	supplement	26	61	terminal.tex:298
+				def:laws	1.1	article	2	2	introduction.tex:43
+				eq:fixed	1.9	article	3	3	introduction.tex:131
+				eq:firstbudget	2.3	article	5	5	three-steps.tex:54
+				eq:family	2.4	article	5	5	three-steps.tex:68
+				sec:fourth	3.1	article	6	6	prediction.tex:10
+				eq:loss	3.1	article	6	6	prediction.tex:34
+				eq:updates	3.2	article	7	7	prediction.tex:46
+				sec:coef	4	article	11	11	coefficient.tex:1
+				prop:start	4.3	article	13	13	coefficient.tex:160
+				eq:selection	5.2	article	16	16	switch.tex:30
+				sec:cofactors	6.1	article	23	23	minors.tex:13
+				lem:window	6.1	article	24	24	minors.tex:70
+				eq:window	6.2	article	24	24	minors.tex:79
+				eq:reduced	6.4	article	25	25	minors.tex:132
+				eq:quantifiers	7.7	article	30	30	horizon.tex:252
+				prop:augment	8.1	article	31	31	leading.tex:8
+				eq:fourbound	8.10	article	36	36	leading.tex:393
+				sec:parity	A	supplement	1	36	parity.tex:1
+				sec:highboxes	B.2	supplement	5	40	interval.tex:181
+				sec:lowboxes	B.5	supplement	10	45	interval.tex:524
+				sec:clipped	C.1	supplement	11	46	scalars.tex:11
+				sec:positive	C.3	supplement	14	49	scalars.tex:230
+				sec:interpolate	D.4	supplement	20	55	sections.tex:227
+				sec:integer	E.4	supplement	26	61	terminal.tex:324
+				sec:dimension	G	supplement	37	72	dimension.tex:2
+				sec:accuracy	H	supplement	39	74	accuracy.tex:2

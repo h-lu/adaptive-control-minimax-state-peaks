@@ -1,0 +1,66 @@
+\documentclass[a4paper,11pt,reqno]{amsart}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage{xr,booktabs}
+\usepackage[hidelinks,pdfdisplaydoctitle]{hyperref}
+\hypersetup{pdftitle={Minimax state peaks in adaptive control},
+ pdfauthor={Haibo Lu},pdfsubject={Adversarial adaptive control}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{construction}[theorem]{Construction}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\D}{\Delta}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\B}{\mathcal B}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Peak}{\Gamma}
+\newcommand{\mx}[1]{\lVert #1\rVert_\infty}
+\newcommand{\eu}[1]{\lVert #1\rVert_2}
+\newcommand{\on}[1]{\lVert #1\rVert_1}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\spanof}{\operatorname{span}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\vseq}{\mathcal V}
+\newcommand{\poly}{\mathcal P}
+\newcommand{\pR}[1]{(#1)_+}
+\DeclareMathOperator{\midpt}{mid}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\argmin}{arg\,min}
+
+\ifdefined\articleonly
+  \externaldocument[sup-][nocite]{complete}[supplement.pdf]
+  \newcommand{\apref}[1]{\ref{sup-#1}}
+  \newcommand{\apeqref}[1]{\eqref{sup-#1}}
+\else
+  \newcommand{\apref}[1]{\ref{#1}}
+  \newcommand{\apeqref}[1]{\eqref{#1}}
+\fi
+\ifdefined\proofsonly
+  % The amsart auxiliary file also carries dimensions as pseudo-labels.
+  % Let the class compute its own dimensions in the supplement.
+  \makeatletter
+  \externaldocument[][nocite]{article}
+  \@for\level:=-1,0,1,2,3\do{%
+    \expandafter\let\csname r@tocindent\level\endcsname\@undefined}
+  \makeatother
+  \hypersetup{pdftitle={Supporting proofs for Minimax state peaks in adaptive control}}
+  \title[Supporting proofs]{Supporting proofs for minimax state peaks in adaptive control}
+\else
+  \title{Minimax state peaks in adaptive control}
+  \subjclass[2020]{93C40, 93D25, 49N30}
+  \keywords{Adaptive control, minimax control, peak performance, set membership}
+\fi
+\author{Haibo Lu}
+\address{Shanghai Institute of Technology}
+\date{December 27, 2026}

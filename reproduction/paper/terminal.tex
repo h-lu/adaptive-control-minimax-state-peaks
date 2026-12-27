@@ -1,0 +1,741 @@
+\section{Two successive predictions with a small preceding state}
+\label{sec:terminal}
+
+We prove Lemmas~\ref{lem:terminal} and \ref{lem:departure}.
+The estimate for $x_{t+2}$ in Lemma~\ref{lem:terminal} compares
+the center of a surviving pair with the midpoint used at the
+switch. For $x_{j+3}$ we also need the location of the following
+observation in its interval. Near an endpoint, any two rows
+explaining the observation have nearly equal evaluations at the
+preceding state. This restricts their evaluations in other
+directions through a two-dimensional determinant. We derive the two
+inequalities first, then give the integer enclosures that verify
+them on their full domains.
+
+\subsection{Support of a box cut by one observation}
+We divide rows by $D$. Here $q=1/D\in[1/2,3/4]$ for
+Lemma~\ref{lem:terminal} and $q\in[1/4,1/2]$ for
+Lemma~\ref{lem:departure}. As in Appendix~\ref{sec:sections},
+$T=2+2D=2+2/q$. Write $[L,Z]=L_1Z_2-L_2Z_1$ for columns $L,Z$ and put
+\[
+ U_L(C;A,B,e)=
+  \max\{fL: |f_1|\le A,\ |f_2|\le B,\ |fZ-C|\le e\}.
+\]
+The dependence on $Z$ is implicit. For nonnegative caps and a
+nonempty feasible set put $c_1=A$, $c_2=B$. The support is
+\begin{equation}\label{eq:measured}
+ \min\left\{ A|L_1|+B|L_2|,\ 
+ \min_{i:Z_i\ne0}
+ \frac{C L_i\sgn Z_i+e|L_i|+c_{3-i}|[L,Z]|}{|Z_i|}
+ \right\},
+\end{equation}
+where an empty inner minimum is $+\infty$. Indeed, by linear programming duality the
+maximum is the minimum over $\lambda\in\R$ of
+\[
+ A|L_1-\lambda Z_1|+B|L_2-\lambda Z_2|+C\lambda+e|\lambda|.
+\]
+This follows by using the difference $\lambda$ of the two slab
+multipliers and minimizing their sum for fixed difference. The
+piecewise affine function is bounded below. Its minimum occurs
+at $0$ or at one of the ratios $L_i/Z_i$.
+
+By interchanging coordinates and signing the axes we can treat
+the ambiguity in the first row with normalized pair $p\pm d$,
+$d=(a,-b)$, $0\le a,b\le1$. Suppose first that the preceding
+action at $Z/D$ was zero with observation $V$, and let $g=|dZ|$.
+Then $p$ has caps $1-a,1-b$ and $|pZ-V_1|\le1-g$.
+Write $z=|Z_1|$, $h=|Z_2|$, $v=|V_1|$, $w=|V_2|$. In particular
+\begin{equation}\label{eq:firstV}
+ v\le1+(1-a)z+(1-b)h-g,\qquad w\le1+z+h .
+\end{equation}
+For $\epsilon=\pm1$ define
+\begin{align*}
+ H_\epsilon(L)&=U_L(\epsilon v;1,1,1),&
+ J_\epsilon(L)&=U_L(\epsilon w;1,1,1),\\
+ U_\epsilon(L)&=U_L(\epsilon v;1-a,1-b,1-g),&
+ R(L)&=(H_+(L)+H_-(L))/2,\\
+ S(L)&=(J_+(L)+J_-(L))/2.
+\end{align*}
+We also put
+\begin{align*}
+ B_0(L)&=\max_{\epsilon=\pm1}
+ \left(U_\epsilon(L)+\frac{H_{-\epsilon}(L)-H_\epsilon(L)}2\right).
+\end{align*}
+Here $R(L),S(L)$ are the radii of $B_i(Z,V)L$ for the two
+rows in \eqref{eq:oneobs}. The deviation of $pL$ from
+the midpoint of $B_1L$ is at most $B_0(L)$. This uses both
+endpoints of $B_1L$, with the signs interchanged for $V_1<0$.
+For any $u\in B_1$ and any $l,k\in B_2$ we also have
+\begin{equation}\label{eq:measuredpair}
+ |(p-u)L|/2\le B_1'(L):=
+ \tfrac12\max_{\epsilon=\pm1}\{U_\epsilon(L)+H_{-\epsilon}(L)\},
+ \qquad |(l-k)L|/2\le S(L).
+\end{equation}
+These bounds are invariant under reversing $L$ or $Z$, because
+they use both signs of the center.
+
+\subsection{The second successor}\label{sec:second}
+For Lemma~\ref{lem:terminal} let $Z=D x_{t-1}$, $V=x_t$
+at the switch. Take the pair
+$p\pm d$ and a second row $l$ still possible at $x_{t+1}$.
+Write $m_i$ for the two prediction midpoints at $V$ in normalized
+units. Set
+\[
+ r=|dV|\le q,\qquad F=|pV-m_1|,\qquad G=|lV-m_2|.
+\]
+We have $x_{t+1}=D(pV-m_1,lV-m_2)^{\mathsf T}+\xi$ with
+$|\xi_1|\le1-Dr$ and $|\xi_2|\le1$. To bound the prediction
+radius at $x_{t+1}$ by $P(D)-1$ it suffices to prove
+\begin{equation}\label{eq:mixedgoal}
+ a(F-r)+bG\le2+(2-a-b)q .
+\end{equation}
+In fact the upper bound on $|D d x_{t+1}|/D^2$ also includes
+$q(a+b)$. The action there is functional centering if the next
+restart has not already occurred.
+
+The selected sets lie in the respective $B_i$. Reflection of
+$pV,lV$ about $m_1,m_2$ gives rows $u,k$ in the selected sets
+with $F=|(p-u)V|/2$ and $G=|(l-k)V|/2$. Thus
+\begin{align}
+ F&\le\min\{R(V)-r,B_1'(V),U_V(0;1-a/2,1-b/2,1-g/2)\},
+ \notag\\
+ G&\le S(V)\le U_V(0;1,1,1).\label{eq:mixedbounds}
+\end{align}
+For the first term use the two surviving evaluations $pV\pm r$.
+For the last term in the first line, $(p-u)/2$ satisfies the
+indicated caps since $p\pm d,u\in B_1$.
+If the first row uses $B_1$ itself, also $F\le B_0(V)$.
+
+We use an additional estimate near $a=0$, $b=1$.
+Put $\epsilon=1-b$ and suppose $b>0$. Then $bh\le az+g$ and
+$bw\le av+r$. From $b|[V,Z]|\le rz+gv$,
+\eqref{eq:measured} and \eqref{eq:firstV} we get
+\[
+ bG-r\le\min\{a+b,(b+g)/z\}\,v,\qquad
+ v\le(1-a+\epsilon a/b)z+1-g+\epsilon g/b .
+\]
+At $z=0$ we use $a+b$ for the minimum.
+The product of the minimum and the last affine bound is
+nondecreasing up to $z=(b+g)/(a+b)$ and nonincreasing thereafter.
+At this point it equals
+\[
+ 2-2\epsilon(1-g)+a(-2g+2\epsilon+2\epsilon g/b).
+\]
+Using $(1-a)r\le(1-a)q$ it suffices for \eqref{eq:mixedgoal} that
+\begin{equation}\label{eq:axialmixed}
+ a(F-2g+2\epsilon+2\epsilon g/b)
+ \le\epsilon(q+2(1-g)).
+\end{equation}
+
+For the subdivision put $M=\mx Z$. We have $M\le6$, since
+every state where \eqref{eq:wait} holds has norm at most three.
+Indeed the last alternative in \eqref{eq:wait} gives that bound
+from the preceding zero action and $\mx Z\le1$ at that test.
+The three regions for \eqref{eq:mixedgoal} are as follows.
+\[
+\begin{array}{cl}
+ \text{Region}&\text{Conditions}\\ \hline
+ 1&1\le M\le6,\quad\mx V\ge5/4,\quad\on V\ge2,\quad F\le B_0(V)\\
+ 2&1\le M\le6,\quad\mx V\ge5/4,\quad\on V\ge2,\quad R(V)\ge T\\
+ 3&M\le1,\quad\on V\ge T
+\end{array}
+\]
+All three regions use \eqref{eq:mixedbounds}. They cover the switch
+by \eqref{eq:wait}, \eqref{eq:selection} and $1+q/2\ge5/4$.
+Only in region 1 do we use $F\le B_0(V)$, since there we treat
+the first row with $B_1$ itself. In regions 2 and 3 that row
+may retain more observations than the second.
+
+\subsection{The third and later successors}
+Take $j\ge t$ and write
+\[
+ Z=D x_{j-1},\qquad V=x_j,\qquad X=x_{j+1}/D,\qquad y=x_{j+2}.
+\]
+We assume that the restart, if any, occurs no earlier than $x_{j+3}$.
+If $\mx Z\ge3/(2-q)$, then Proposition~\ref{prop:reflect}
+at $j$ gives $\mx{x_{j+3}}\le P(D)$. Indeed all selected sets
+retain the observation on $Z/D$, and
+$3D^2/\mx Z+3D\le P(D)-1$. Hence we may assume $\mx Z\le3/(2-q)\le12/5$.
+We check three domains for Lemma~\ref{lem:terminal} and a fourth for
+Lemma~\ref{lem:departure}.
+\begin{enumerate}
+\item At $j=t$ and $\mx Z\le1$ use $\on V\ge T$, $\mx V\ge1+q/2$.
+\item At $j=t$ and $1\le\mx Z\le D$ use $\on V\ge2$, $\mx V\ge1+q/2$.
+\item In the remaining cases of Lemma~\ref{lem:terminal} use $D\le\mx Z\le3/(2-q)$, $\mx V\ge1$.
+Indeed if $j>t$ then $x_{j-1}$ lies outside the unit square.
+\item At an immediate switch with $D\ge2$ and $M\le2$ under
+\eqref{eq:sum}, take $j=t$ and use $\on V\ge T$, $\mx V\ge1+q/2$.
+Here $1/4\le q\le1/2$.
+\end{enumerate}
+In all four domains $\mx X\ge q$. In domains 1, 2 and 4,
+$\mx{Z/D}\le1$ implies $R(V),S(V)\le T$ by the three-transition
+upper bound \eqref{eq:third}, applied with $x_1=Z/D$, $x_2=V$.
+Thus both rows use exactly the most recent observation at the switch.
+
+Let $\mathcal A_i$ be the normalized row sets used to center
+at $V$, and let $\mathcal A_i'$ denote those used at $DX$.
+By \eqref{eq:updates} each $\mathcal A_i'$ is contained in the
+intersection of $\mathcal A_i$ with the observation strip on $V$.
+Take $p\pm d\in\mathcal A_1'$ and $l\in\mathcal A_2'$ still
+possible after observing $y$. Write $m_i=\midpt(\mathcal A_i' X)$.
+Choose $u\in\mathcal A_1'$ minimizing $uX$ if $pX\ge m_1$ and
+maximizing it otherwise. Choose $k\in\mathcal A_2'$ in the same
+way for $l$. Put
+\begin{gather*}
+ E_1=(p-u)/2,\quad E_2=(l-k)/2,\quad F=|E_1X|,\quad G=|E_2X|,\\
+ g=|dZ|\le1,\quad r=|dV|\le q,\quad s=|dX|\le q^2.
+\end{gather*}
+If $pX\ge m_1$, the upper endpoint is at least $pX+s$ and
+the lower one is $uX$. Thus $pX-m_1\le F-s/2$. Interchanging
+the endpoints gives the other sign. With $e=(pX-m_1,lX-m_2)^{\mathsf T}$
+we obtain
+\[
+ |e_1|\le F-s/2,\qquad |e_2|\le G,\qquad
+ y=D^2 e+\xi,\quad |\xi_1|\le1-D^2s,\quad|\xi_2|\le1.
+\]
+Here the factor $D^2$ comes from both $x_{j+1}=DX$ and the
+normalization of the rows. Consequently
+\[
+ \frac{|D d y|}{D^2}\le
+ \frac{a(F-s/2)+bG}{q}+q(a+b)-\frac{as}{q}.
+\]
+To bound $\mx{x_{j+3}}$ by $P(D)$ after centering at $y$,
+it therefore suffices to prove
+\begin{equation}\label{eq:terminalgoal}
+ a(F-3s/2)+bG\le q\big(2+(2-a-b)q\big).
+\end{equation}
+
+For either of the two preceding observations consider a centered
+interval of evaluations of radius at most $U$, with observation
+$c$ and noise radius $\eta$. The surviving centered evaluations
+belong to $[-U,U]\cap[c-\eta,c+\eta]$. Their half-differences
+have modulus at most
+\begin{equation}\label{eq:terminalwidth}
+ \min\{\eta,(U+\eta-|c|)/2\}.
+\end{equation}
+Suppose the centered evaluations $p_0\pm r_0$, $r_0\ge0$, survive.
+Let $\sigma=\sgn c$ with $\sgn0=1$, and let $f_0$ minimize the
+signed evaluation before the observation. Then
+$\sigma p_0\ge |c|-\eta+r_0$, and $-\sigma f_0\ge \sigma p_0+r_0$
+by symmetry of the centered interval. Every surviving $u_0$
+satisfies $\sigma u_0\ge |c|-\eta$. Hence
+\begin{equation}\label{eq:terminaldirection}
+ \sigma(p_0-f_0)/2\ge |c|-\eta+3r_0/2,\qquad
+ \sigma(u_0-f_0)/2\ge |c|-\eta+r_0 .
+\end{equation}
+
+Write $A=1-a/2$ and $B=1-b/2$. For $j>t$ we apply
+\eqref{eq:terminaldirection} to the pair in the first row at $Z$.
+The half-difference between $p$ and the minimizing row has
+component bounds $A,B$, so
+\begin{equation}\label{eq:terminalV}
+ v\le1+Az+Bh-3g/2,\qquad w\le1+z+h.
+\end{equation}
+For $j=t$ this holds as well by \eqref{eq:firstV} and $az+bh\ge g$.
+The rows at $V$ give three families of half-differences.
+\[
+ \mathcal D_i=(\mathcal A_i-\mathcal A_i)/2\quad(i=1,2),\qquad
+ \mathcal D_*=\{\pm(p-f)/2:f\in\mathcal A_1\}.
+\]
+The pair $p\pm d$ is fixed throughout these estimates. In
+particular $p\in\mathcal A'_1$ by convexity. By
+\eqref{eq:terminalwidth},
+\[
+ \mathcal D_i\subseteq C_i=\{f:\mx f\le1,\ |fZ|\le M_i\},
+ \qquad M_i=\min\{1,(1+z+h-|V_i|)/2\}.
+\]
+For zero input we may center on the full box before the
+observation on $Z$. In particular $d\in\mathcal D_1$ gives
+$g\le M_1$. Since $(p\pm d-f)/2\in C_1$ for $f\in\mathcal A_1$,
+we also have
+\[
+ \mathcal D_*\subseteq C_*=
+ \{f: |f_1|\le A,\ |f_2|\le B,\ |fZ|\le M_1-g/2\}.
+\]
+Write $h_i(L)=\max_{f\in C_i}|fL|$ for $i=1,2,*$.
+The normalized prediction radius at $V$ is
+$R_i=\max_{f\in\mathcal D_i}|fV|\le h_i(V)$ for $i=1,2$.
+In domains 1, 2 and 4 we have
+$R_1=R(V)$, $R_2=S(V)$. The centered observation on $V$ is $X$
+with noise radius $q$. By \eqref{eq:terminalwidth} we have
+\begin{align}
+ |X_1|&\le q+R_1-2r,\qquad |X_2|\le q+R_2,\notag\\
+ H_i&=\min\{q,(q+R_i-|X_i|)/2\},\quad r\le H_1,\notag\\
+ |E_1V|&\le H_1-r/2,\qquad |E_2V|\le H_2 .
+ \label{eq:terminalX}
+\end{align}
+For the last line use $E_1\pm d/2$ and $E_2$ as half-differences.
+In domains 1, 2 and 4,
+\begin{equation}\label{eq:terminalbias}
+ |X_1|\le q-r+B_0(V),\qquad F\le B_1'(X),\qquad G\le S(X)
+\end{equation}
+by the single observation at $Z$ and \eqref{eq:measuredpair}.
+More generally, for $L=V,X$, \eqref{eq:measuredpair} and the
+two interval radii give
+\[
+ |fL|\le W_i(L)\quad(f\in\mathcal D_i),\qquad
+ (W_1,W_2,W_*)=(R,S,B_1')
+\]
+in these three domains.
+
+In all domains apply \eqref{eq:terminaldirection} at $V$.
+With $\sigma=\sgn X_1$ let $f$ minimize $\sigma fV$ over
+$\mathcal A_1$. Both the pair and $u$ survive the observation on
+$V$, so
+\begin{equation}\label{eq:terminalpair}
+ \begin{aligned}
+ \omega&=\sigma(p-f)/2\in\mathcal D_*, & \omega V&\ge |X_1|-q+3r/2,\\
+ \omega'&=\sigma(u-f)/2\in\mathcal D_1, & \omega'V&\ge |X_1|-q+r .
+ \end{aligned}
+\end{equation}
+Hence $F=|(\omega-\omega')X|$. For $G$ use the same construction
+with $l,k$ and a minimizing second row, taking $\sgn X_2$ and
+$r=0$. Both vectors then belong to $\mathcal D_2$ and their
+evaluations at $V$ are at least $|X_2|-q$.
+
+For \eqref{eq:terminalpair} we need an upper bound on
+$\epsilon fX$, $\epsilon=\pm1$, given $fV\ge\lambda$,
+$|f_i|\le c_i$ and $|fZ|\le m$. One such bound is $U_X(0;c_1,c_2,m)$.
+For each of the triples
+\[
+ (N,J,c)=(X_1,V_1,c_2),\quad (X_2,V_2,c_1),\quad
+ ([X,Z],[V,Z],m)
+\]
+with $J\ne0$ and $\epsilon N/J\le0$, take the minimum with
+\begin{equation}\label{eq:terminaldual}
+ \frac{c|[X,V]|-\lambda|N|}{|J|}.
+\end{equation}
+Indeed the multiplier of $fV$ after elimination is
+$\epsilon N/J$ and the remaining functional has the indicated
+absolute bound. Add the signed estimates for $\omega$ and $\omega'$
+with signs $\epsilon,-\epsilon$ and maximize over $\epsilon$.
+This gives an additional upper bound for $F$, and likewise for $G$.
+
+To obtain $W_i(L)$ in domain 3 we apply
+\eqref{eq:terminaldirection} one observation earlier, on $Z$.
+At $j=t$ the preceding input is zero, so we may start from the
+full normalized box. At $j>t$ we start from the sets used to
+center at $Z/D$. In either case every row in $\mathcal A_i$
+survived that observation. Let $f_0$ minimize the first-row
+evaluation on $Z$ signed by $\tau=\sgn V_1$ in the starting set.
+For $u_0\in\mathcal A_1$ put $\delta(u_0)=\tau(u_0-f_0)/2$.
+By \eqref{eq:terminaldirection} the following bounds hold.
+\begin{equation}\label{eq:olderpair}
+\begin{array}{c|cc}
+ &\text{coordinate caps}&\text{lower bound on evaluation at }Z\\ \hline
+ \delta(u_0)&1,1&v-1+g\\
+ \delta(p)&A,B&v-1+3g/2
+\end{array}
+\end{equation}
+For $L=V,X$ bound each signed evaluation of these two types
+by its box support and the two coordinate choices in
+\eqref{eq:terminaldual} with $(L,Z)$ in place of $(X,V)$.
+For $u_0,u_1\in\mathcal A_1$ we have
+$\delta(u_0)-\delta(u_1)=\tau(u_0-u_1)/2$. Thus the sum of the two
+oppositely signed bounds from the first line of
+\eqref{eq:olderpair} bounds $|fL|$ for every $f\in\mathcal D_1$.
+Use this sum for $W_1(L)$. For $W_*(L)$ use the second line
+for $\delta(p)$ and the first for $\delta(u_1)$, taking the larger sum
+over the two sign choices. For $W_2(L)$ use two first-line
+bounds in row two, with $w$ in place of $v$ and $g=0$.
+
+Thus in every domain, for $i=1,2,*$ and $L=V,X$,
+\begin{equation}\label{eq:actual}
+ f\in\mathcal D_i\quad\Longrightarrow\quad
+ |fL|\le\beta_i(L):=\min\{h_i(L),W_i(L)\}.
+\end{equation}
+The distinction is which rows we may vary. For each fixed history
+and pair $p\pm d$, the quantifiers in \eqref{eq:actual} are as follows.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Object & Range or bound\\
+\midrule
+$\mathcal D_1,\mathcal D_2$ & $(u-f)/2$ for $u,f\in\mathcal A_i$ in the same row $i$\\
+$\mathcal D_*$ & $\pm(p-f)/2$ for $f\in\mathcal A_1$, with $p$ fixed\\
+$C_i$ & All vectors satisfying the caps and the strip on $Z$\\
+$h_i(L)$ & Maximum of $|fL|$ over all $f\in C_i$\\
+$W_i(L)$ & Bound on $|fL|$ from the rows giving $f\in\mathcal D_i$\\
+$\beta_i(L)$ & Smaller of the two bounds, valid for every $f\in\mathcal D_i$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Indeed $\mathcal D_i\subseteq C_i$, but a maximizer in $C_i$ need
+not come from the selected rows. Thus $R_i\le\beta_i(V)$ for
+$i=1,2$. Applying \eqref{eq:actual} to the particular
+$\omega\in\mathcal D_*$ in \eqref{eq:terminalpair} gives
+\begin{equation}\label{eq:actualX}
+ |X_1|\le q-3r/2+\omega V
+ \le q-3r/2+|\omega V|
+ \le q-3r/2+\beta_*(V).
+\end{equation}
+Here both bounds apply to $|\omega V|$ even when
+$h_*(V)>W_*(V)$. On $X$ we have $F\le\beta_*(X)$ and
+$G\le\beta_2(X)$ since $E_1\in\mathcal D_*$ and
+$E_2\in\mathcal D_2$. For the two signed terms of $F$ we may
+also start \eqref{eq:terminaldual} at $\beta_*(X),\beta_1(X)$,
+respectively, by the memberships in \eqref{eq:terminalpair}.
+For $G$ both starting bounds are $\beta_2(X)$.
+
+Finally \eqref{eq:terminalX} gives separate bounds on $E_1V,E_2V$.
+We use \eqref{eq:measured} with center zero and $V$ in place of
+$Z$, with caps $A,B$ for $E_1$ and $1,1$ for $E_2$. When
+$[V,Z]\ne0$, expansion of $X$ in the basis $V,Z$ also gives
+\begin{equation}\label{eq:bothslabs}
+ |fX|\le\frac{|[X,Z]|\,h_0+|[X,V]|\,m}{|[V,Z]|}
+ \qquad (|fV|\le h_0,\ |fZ|\le m).
+\end{equation}
+
+\noindent\textbf{Nine projection examples.}
+The two bounds in \eqref{eq:actual} can occur in either order.
+For each history we give the domain of \eqref{eq:terminalgoal},
+the state $V$ and the evaluation from \eqref{eq:terminalpair}.
+The names identify the exact data in \texttt{histories.txt},
+including the two fixed plants with first rows $D(p\pm d)$,
+the disturbances and the actions.
+\begin{center}
+\small
+\begin{tabular}{@{}lccrrrr@{}}
+\toprule
+History & Domain & $D$ & $V^{\mathsf T}$ & $\omega V$ & $h_*(V)$ & $W_*(V)$\\
+\midrule
+interior & 2 & $7/4$ & $(5/2,-3/2)$ & $9/8$ & $31/8$ & $15/8$\\
+endpoint & 2 & $2$ & $(3,-2)$ & $11/8$ & $155/32$ & $75/32$\\
+collinear & 2 & $7/4$ & $(5/2,5/2)$ & $5/8$ & $75/64$ & $75/64$\\
+low & 1 & $3/2$ & $(21/8,5/2)$ & $41/128$ & $151/256$ & $125/256$\\
+switch & 3 & $3/2$ & $(5/2,2)$ & $13/16$ & $95/64$ & $199/64$\\
+active & 3 & $3/2$ & $(3,-3)$ & $3/2$ & $63/16$ & $183/64$\\
+later & 3 & $3/2$ & $(17/16,-43/16)$ & $449/384$ & $2689/1152$ & $12607/2304$\\
+departure & 4 & $5/2$ & $(4,7/2)$ & $15/32$ & $379/320$ & $251/320$\\
+unequal & 3 & $3/2$ & $(1,-5)$ & $121/72$ & $377/64$ & $749/64$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In \emph{interior}, $W_*(V)=15/8<31/8=h_*(V)$.
+In \emph{switch} and \emph{unequal}, $h_*(V)<W_*(V)$.
+In \emph{unequal}, $x_1=(-1,1/2)^{\mathsf T}$ and
+$x_2=(4/3,4/3)^{\mathsf T}$ precede $V=x_3$.
+The radii from the last observation alone are $6,0$ and $T=5$.
+Thus \eqref{eq:selection} keeps the longer history only in row one,
+giving radii $23/9,0$. The second row is a singleton and
+\[
+ W_2(V)=0<6=h_2(V),\qquad W_2(X)=0<5/36=h_2(X).
+\]
+The bounds in \eqref{eq:actual} apply separately to these two
+choices of observations.
+
+At $D=2$ both constructions apply. For \emph{endpoint} we use
+Construction~\ref{con:intermediate}. Starting with
+$x_1=(1,1)^{\mathsf T}$, it switches at $V=x_2$ and takes
+$u_2=(-1,1/2)^{\mathsf T}$. The online controller defaults to
+Construction~\ref{con:large} at $D=2$. On the same prefix it
+delays the switch and takes $u_2=0$ since $M=2$ and the two
+ratios have opposite signs.
+
+\subsection{Integer subdivisions}\label{sec:integer}
+We give the finite verifications of \eqref{eq:mixedgoal} and
+\eqref{eq:terminalgoal}. The support bounds are invariant under reversing
+any one of $Z,V,X$. In \eqref{eq:terminalpair} a reversal of
+$V$ can be accompanied by reversing $\omega,\omega'$. We may thus take
+the first entries nonnegative and enumerate both signs of each
+second entry. This symmetry of the estimates requires no change of
+plant between observations.
+
+Use closed intervals for magnitudes in the order
+\[
+ (z,h,v,w,a,b)\qquad\text{or}\qquad
+ (z,h,v,w,|X_1|,|X_2|,a,b,q)
+\]
+for \eqref{eq:mixedgoal} or \eqref{eq:terminalgoal}, respectively.
+Start $a,b$ in $[0,1]$. For $q$ use $[1/2,3/4]$, except for
+domain 4 where we use $[1/4,1/2]$. In \eqref{eq:mixedgoal}
+the $q$ interval is never bisected.
+The initial magnitude intervals for $Z,V,X$ start at zero.
+For regions 1--3 of Section~\ref{sec:second} use $K=6,6,1$,
+respectively. For the four domains of
+\eqref{eq:terminalgoal} use $K=1,2,12/5,2$.
+
+Use mesh $1/N$ with $N=10^6$ for \eqref{eq:mixedgoal} and
+$N=2^{20}$ for \eqref{eq:terminalgoal}. Subscripts $-,+$ denote
+lower and upper endpoints. The initial upper numerators for
+each component of $Z,V,X$, in order, are
+\[
+ Z_*=\lceil NK\rceil,\qquad V_*=N+2Z_*,
+ \qquad X_*=2V_*+Nq_+
+\]
+with $X_*$ needed only for \eqref{eq:terminalgoal}.
+We keep integer numerators and round outwards to the mesh after
+division. For determinants in
+\eqref{eq:mixedgoal} we keep the products on the finer mesh
+$1/N^2$. For \eqref{eq:terminalgoal} we round each product
+outwards to mesh $1/N$ before subtracting. All computations
+for \eqref{eq:mixedgoal} use arbitrary precision integers. For
+\eqref{eq:terminalgoal} we use signed 64-bit integers with a
+check for overflow. A failed arithmetic check terminates the
+verification. We discard empty cells and retain contracted
+intervals for the subdivisions.
+
+The following operations are in order, using the most recent
+endpoints in each update. At a node we make one forward pass.
+An earlier bound remains in use even if a later update would
+permit us to sharpen it. A child starts a fresh pass on its
+inherited intervals.
+\begin{enumerate}
+\item For $\max(v,w)\ge c$ use
+$v_+<c\Rightarrow w_-\gets\max(w_-,c)$.
+For $v+w\ge c$ use $w_-\gets\max(w_-,c-v_+)$.
+Apply both rules also with $v,w$ interchanged and use the
+same operations on the other pairs of magnitudes.
+For \eqref{eq:mixedgoal} impose the conditions on $M,\mx V,\on V$
+in Section~\ref{sec:second}, using $\on V\ge14/3$ in region 3.
+In domains 1 and 4 of \eqref{eq:terminalgoal}
+use $\on V\ge2+2/q_+$. In region 3 of \eqref{eq:mixedgoal}
+and domains 1 and 4 of \eqref{eq:terminalgoal} also use
+$q\ge2/(v_++w_+-2)$ whenever the sum condition is possible.
+In domain 2 impose $1\le M\le1/q_-$, then
+$q\le1/\max(z_-,h_-)$ when defined, and $\on V\ge2$.
+In domains 1, 2 and 4 impose $\mx V\ge1+q_-/2$ and then
+$q\le2(\max(v_+,w_+)-1)$. In the third domain we use
+\[
+ q\ge\max\left\{\frac1{\max(z_+,h_+)},
+                  2-\frac3{\max(z_-,h_-)}\right\},
+ \qquad \frac1{q_+}\le M\le\frac3{2-q_+},
+\]
+omitting the second fraction if $\max(z_-,h_-)=0$.
+If $\max(z_+,h_+)=0$, the domain is empty since $M\ge1/q>0$.
+We test this before division. Also require
+$\mx V\ge1$ there. In all four domains impose $\mx X\ge q_-$.
+\item In order $Z,V,X$ use the constraints
+$|a u-\tau b l|\le C$ for component magnitudes $u,l$,
+second sign $\tau$ and $C=1,q_+,\lceil N q_+^2\rceil/N$,
+respectively, omitting $X$ for \eqref{eq:mixedgoal}.
+When $\tau=1$ intersect the interval of $u$ with
+\[
+ [(b_-l_--C)/a_+,\ (b_+l_++C)/a_-].
+\]
+When $\tau=-1$ use only the upper bound $(C-b_-l_-)/a_-$.
+Omit each one-sided bound whose divisor is zero. Update $l,a,b$
+successively by the same rule with the two products or their
+factors exchanged.
+\item Compute $g_-$ as the minimum of $|au-\tau b l|$ over the
+current component and coefficient intervals for $Z$, rounded
+down once. Thus $\tau=-1$ gives a sum of nonnegative products. In \eqref{eq:mixedgoal} also compute $g_+$,
+$r_-,r_+$ now and intersect the intervals with $[0,1],[0,q_+]$
+respectively. Decrease $v_+,w_+$ using \eqref{eq:firstV},
+or \eqref{eq:terminalV} in domain 3 of \eqref{eq:terminalgoal}.
+For that domain round the caps $A,B$ up, their weighted sum
+up and the subtracted $3g_-/2$ down, separately.
+For columns $Y,L$ with $|dY|\le r_Y$ and $|dL|\le r_L$,
+elimination of one coordinate gives
+\begin{equation}\label{eq:detcuts}
+\begin{aligned}
+ a|[Y,L]|&\le r_Y|L_2|+r_L|Y_2|,\\
+ b|[Y,L]|&\le r_Y|L_1|+r_L|Y_1|.
+\end{aligned}
+\end{equation}
+To tighten a determinant interval use each positive lower
+endpoint of $a,b$ as divisor and the upper endpoints on the
+right. Intersect the signed interval with the symmetric interval
+so obtained, or apply the cap directly to the absolute value.
+
+For \eqref{eq:mixedgoal} retain the bounds on $g,r$ from before
+the decrease of $v_+,w_+$. Raise $q_-$ to at least $r_-$ and
+tighten $|[V,Z]|$ by \eqref{eq:detcuts} with
+$(Y,L,r_Y,r_L)=(V,Z,r_+,g_+)$. In all three regions use
+\[
+ \overline R=\min\left\{\overline{U_V(0;1,1,1)},
+                       (\overline{H_+(V)}+\overline{H_-(V)})/2\right\}
+\]
+as an upper bound on $R(V)$, evaluating the upper bounds by
+\eqref{eq:measured}. Only in region 2 discard the cell if
+$3\overline R<14$ and otherwise impose $q\ge2/(\overline R-2)$,
+since there $R(V)\ge T$.
+\item For \eqref{eq:terminalgoal} compute upper bounds
+$\overline M_i$ on $M_i$ and then $r_-$ using the decreased
+$v_+,w_+$. Tighten $[V,Z]$ by \eqref{eq:detcuts} with
+$(V,Z,q_+,\overline M_1)$. Compute upper bounds on $\beta_i(V)$
+by \eqref{eq:actual}. Use \eqref{eq:measured} for $h_i(V)$.
+For $W_i(V)$ use $R(V),S(V),B_1'(V)$ for $i=1,2,*$ in
+domains 1, 2 and 4, and the signed estimates from
+\eqref{eq:olderpair} in domain 3.
+Use $\overline\beta_1(V),\overline\beta_2(V)$ for $R_1,R_2$
+in \eqref{eq:terminalX}. Since $|\omega V|\le\beta_*(V)$,
+we impose by \eqref{eq:actualX}
+\[
+ |X_1|\le q_+-3r_-/2+\overline\beta_*(V).
+\]
+Intersect the magnitude intervals with all these bounds and
+include \eqref{eq:terminalbias} where applicable.
+Compute upper bounds $\overline H_i$ on $H_i$, then $s_-$ as for
+$g_-$. Check $g\le M_1$, $r\le H_1$, $s\le q_+^2$ with outward
+rounding. Tighten $[X,Z]$ and $[X,V]$ by \eqref{eq:detcuts} with
+\[
+ (X,Z,\lceil Nq_+^2\rceil/N,\overline M_1),\qquad
+ (X,V,\lceil Nq_+^2\rceil/N,\overline H_1),
+\]
+respectively. Use the saved interval for $[V,Z]$ throughout.
+\end{enumerate}
+
+For the bounds $\overline F,\overline G$ below, take minima
+successively, testing for acceptance after each stage.
+Use upper endpoints for all caps in \eqref{eq:measured}. Only
+the full unit caps require lower support bounds. Choose denominator
+endpoints according to the numerator sign and keep the numerator
+exact until division. For \eqref{eq:mixedgoal} let $L_0$ be
+the negative of the upper box support, and for
+\eqref{eq:terminalgoal} put $L_0=-50$.
+
+For a denominator interval $[0,\delta]$ in \eqref{eq:measured}, omit
+the entire fraction when bounding the minimum from above.
+For a lower bound in \eqref{eq:terminalgoal} omit the fraction
+as well if $\delta=0$. In all other cases with lower endpoint zero,
+replace the fraction in the lower estimate by zero for a
+nonnegative numerator interval and by $L_0$ otherwise.
+Take the maximum of the resulting lower support bound and $L_0$.
+In \eqref{eq:terminalgoal} apply the same floor to upper bounds
+from \eqref{eq:measured} and \eqref{eq:terminaldual}.
+This is valid since the box supports there are less than $25$
+in modulus on nonempty sets.
+When computing both $U_\pm(V)$, discard the cell if the two
+upper bounds have negative sum, since the pair is then impossible.
+For \eqref{eq:terminaldual} require the sign condition throughout
+the cell. Round the lower bound on $\lambda$ down, using
+\eqref{eq:terminalpair} at $V$ or \eqref{eq:olderpair} at $Z$.
+
+For \eqref{eq:mixedgoal} start with the centered slab bounds
+in \eqref{eq:mixedbounds} and include $\overline R-r_-$ for
+$\overline F$ in all three regions of Section~\ref{sec:second}.
+Next include $S(V)$ for $\overline G$, then $B_1'(V)$ for
+$\overline F$. Only in region 1 also include $B_0(V)$.
+
+For \eqref{eq:terminalgoal} use the following stages.
+\begin{enumerate}
+\item On $X$ use the absolute supports of $C_*,C_2$, respectively,
+together with the caps on $E_1V,E_2V$ in \eqref{eq:terminalX}
+applied separately by \eqref{eq:measured}.
+\item Compute $\overline\beta_i(X)$ as in step~4 of the forward
+pass, keeping the same observation on $Z$. By \eqref{eq:actual}
+we may include $\overline\beta_*(X)$ for $\overline F$ and
+$\overline\beta_2(X)$ for $\overline G$. If $|[V,Z]|$ has
+positive lower bound, include \eqref{eq:bothslabs} with
+$(h_0,m)=(\overline H_1-r_-/2,\overline M_1-g_-/2)$ for $E_1$
+and $(\overline H_2,\overline M_2)$ for $E_2$.
+\item Apply \eqref{eq:terminaldual} to each of the two signed
+terms for $G$, starting both at $\overline\beta_2(X)$. Test for
+acceptance. For $F$, start the estimates of $\epsilon\omega X$
+and $-\epsilon\omega'X$ at $\overline\beta_*(X)$ and
+$\overline\beta_1(X)$, respectively. Take the larger of the
+sums over the two signs and test again.
+\end{enumerate}
+In these steps round a subtracted half or three-halves multiple
+down before subtracting. Round a half-sum of upper bounds up.
+For \eqref{eq:mixedgoal} and \eqref{eq:terminalgoal} the
+respective acceptance tests are
+\begin{align*}
+ a_+(\overline F-r_-)+b_+\overline G
+     &\le2+q_-(2-a_+-b_+),\\
+ a_+(\overline F-3s_-/2)+b_+\overline G
+     &\le q_-\big(2+q_-(2-a_+-b_+)\big).
+\end{align*}
+We may substitute $a_+$ at the true $q$, since $F+q-r\ge0$
+in the first test and $F+q^2-3s/2\ge0$ in the second by
+$F\ge s/2$ and $q^2\ge s$. We then decrease $q$ on the right.
+For \eqref{eq:terminalgoal} alone we round the right side down
+to mesh $1/N^2$ and discard cells with $2\overline F<s_-$ or
+$\overline G<0$, since $F\ge s/2$ and $G\ge0$.
+For \eqref{eq:mixedgoal} we also accept when
+$b_->0$ and \eqref{eq:axialmixed} holds by interval bounds.
+Use $2(1-b_-)(b_-+g_+)/b_-$ rounded up for the last two terms
+in parentheses there, and choose the endpoint of $a$ according
+to the sign of the resulting upper bound.
+
+For \eqref{eq:terminalgoal} we further restrict an undecided
+cell to points where a strict violation is possible. With
+$\rho=\lfloor Nq_-^2\rfloor/N$ and $C=2q_-+2\rho$, a violation
+requires
+\[
+ a(F-3s/2+\rho)+b(G+\rho)>C,
+\]
+since $a+b\le2$. Let $f_0$ be $\overline F-3s_-/2+\rho$
+rounded up and $g_0=\overline G+\rho>0$ since $\overline G\ge0$
+and $q_-\ge1/4$. Thus we may impose
+\[
+ a\ge (C-b_+g_0)/f_0\quad(f_0>0),\qquad
+ b\ge (C-a_+\max(f_0,0))/g_0 .
+\]
+If $a_->0$, we also have
+\[
+ s\le 2\big(a_+(\overline F+\rho)+b_+g_0-C\big)/(3a_-).
+\]
+Use the newly raised $a_-$ here. Repeat the projection cuts
+once in the order $X,V,Z$, using the smaller of this last
+upper bound (when available) and $\lceil Nq_+^2\rceil/N$ for
+$s$, then the saved upper bounds on $H_1,M_1$ for $r,g$.
+The resulting intervals go directly to bisection. Neither
+supports nor acceptance tests are recomputed at this node.
+
+Finally we bisect the first interval of largest weighted length
+in the contracted cell. The weights are $(4,4,3,3,8,8)$ and
+$(3,3,5,5,5,5,6,6,12)$, respectively. We round the midpoint down to
+the mesh and include it in both children. A cut at an endpoint
+or a cell still needing a cut at depth $120$ or $144$, respectively,
+is a failure.
+
+\noindent\textbf{A signed example.}
+In domain 3 of \eqref{eq:terminalgoal} take second signs
+$(+,-,-)$ for $(Z,V,X)$. With $N=2^{20}$, rounding $12/5$
+first gives
+\[
+ (Z_*,V_*,X_*)=(2\,516\,583,6\,081\,742,12\,949\,916).
+\]
+At the root $g_-=r_-=s_-=0$. The upper bounds on $M_i,R_i,H_i$
+are $1,2V_*/N,3/4$, respectively. Both $\overline F$ and
+$\overline G$ are $2X_*/N$, since the component denominators
+and $|[V,Z]|$ can vanish. The second
+acceptance test would require $4X_*/N\le1$. No cut changes
+the root, and $|X_1|,|X_2|$ tie for the largest weighted length.
+
+Split $|X_1|$ at $6\,474\,958/N$. In the upper child
+$s=a|X_1|+b|X_2|$ and the first pass gives
+\[
+ Na_+\le\left\lceil589\,824\,N/6\,474\,958\right\rceil=95\,519
+\]
+since $Nq_+^2=589\,824$. The same upper bounds on $F,G$ still
+fail the test. We split $|X_2|$ next. Always following the upper
+child, the successive coordinates split from depth zero are
+$|X_1|,|X_2|,|X_1|,|X_2|,v,w,|X_2|$. At depth seven the first
+stage suffices. Multiplication of the two sides of the rounded
+test by $2N^2$ gives
+\[
+ 2\,670\,504\,804\,988\le3\,260\,714\,844\,160 .
+\]
+
+\noindent\textbf{Counting the full subdivisions.}
+One can check the two children in any order, keeping their
+absolute depths from the signed root at depth zero. The depth
+of a root's tree is its largest leaf depth. The cumulative depth
+is the maximum of these depths through the current root, starting
+afresh in each region or domain. For example, in domain 3 the tree
+for $(+,+,-)$ has depth $49$ after one of depth $63$, so the
+cumulative depth is $63$. Starting at one signed root, a partial traversal
+with $l$ finished leaves and $s$ splits has $1+s-l$ untested
+nodes on its frontier. Assigning each such node once partitions
+the remaining tree into independent subtrees.
+At completion the number of leaves must exceed the number of splits
+by one per root. Summing leaves over signs and taking the maximum
+depths gives
+\[
+\begin{array}{crr|crr}
+ \multicolumn{3}{c|}{\eqref{eq:mixedgoal}}&
+ \multicolumn{3}{c}{\eqref{eq:terminalgoal}}\\
+ \text{Region}&\text{Leaves}&\text{Depth}&
+ \text{Domain}&\text{Leaves}&\text{Depth}\\ \hline
+ 1&31\,359\,767&88&1&27\,771&21\\
+ 2&3\,170\,240&45&2&867\,813\,380&70\\
+ 3&162&11&3&2\,610\,396\,285&63\\
+  &&&4&141\,383&36
+\end{array}
+\]
+Every leaf is empty or accepted. Thus both inequalities hold on
+their complete domains. The first three domains give
+Lemma~\ref{lem:terminal}, and domain 4 gives Lemma~\ref{lem:departure}.

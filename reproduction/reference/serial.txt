@@ -1,0 +1,105 @@
+Sign determinant maxima for orders 0..5: 1 1 2 4 16 48
+Gaussian section constants and group sizes 16..1024: pass
+Appendix B: cubic isolation, analytic margins and endpoint identity passed.
+Large trace, rational parameter choices 1335 and polygon vertex checks 18007
+Two reflections, 32768 vertex tests, doubled maxima: 0 8 8 12 8 12 12 12
+Two reflections, 512 rational sign and expansion tests, 599 old-state bounds on 100 fixed plants
+high 3544591 nodes, 1772296 leaves, maximum depth 63 {'direct': 1229874, 'empty': 50, 'large': 4817, 'local': 301, 'old': 2937, 'signed': 509051, 'small': 19, 'state': 25247}
+low_small 1148575 nodes, 574288 leaves, maximum depth 80 {'crossing': 65912, 'domain': 74740, 'kink': 7988, 'local': 3358, 'slab': 215738, 'slope': 200047, 'sum': 6505}
+low_extended 680445 nodes, 340223 leaves, maximum depth 50 {'correction': 38029, 'crossing': 11958, 'domain': 38048, 'kink': 38723, 'slab': 81226, 'slope': 115986, 'sum': 16253}
+Integer covering high 1514765 leaves, maximum depth 62
+Integer covering low_small 449708 leaves, maximum depth 79
+Integer covering low_extended 297296 leaves, maximum depth 49
+Pivot 1+L (5, 320, 0)
+Pivot 1-L (5, 320, 0)
+Pivot 2+S (13, 837, 2)
+Pivot 2+L (5, 320, 0)
+Pivot 2-L (5, 320, 0)
+Pivot 2-S (17, 1088, 0)
+Positive projection short (32, 3744)
+Positive projection long (20, 2844)
+Section bounds capped (894, 910, 3, 0)
+Section bounds large (462, 547, 7, 35)
+Section bounds full (1710, 1854, 7, 0)
+Section bounds wide (2394, 2533, 6, 63)
+Independent checks of section expansions 352
+Section support comparisons by vertex enumeration 1152
+Scalar formula comparisons 3616
+Exact checks of signed supports, interval cuts and rounding: 2048
+short (1, 1) (29314137, 88)
+short (1, -1) (1118349, 41)
+short (-1, 1) (914602, 43)
+short (-1, -1) (12679, 33)
+Total short 31359767 88
+wide (1, 1) (2592836, 45)
+wide (1, -1) (306740, 37)
+wide (-1, 1) (267113, 39)
+wide (-1, -1) (3551, 25)
+Total wide 3170240 45
+small (1, 1) (47, 9)
+small (1, -1) (20, 6)
+small (-1, 1) (85, 11)
+small (-1, -1) (10, 4)
+Total small 162 11
+C++ operations checked against exact rational data 4096
+low (1, 1, 1) leaves 6687 depth so far 17
+low (1, 1, -1) leaves 2058 depth so far 17
+low (1, -1, 1) leaves 3896 depth so far 17
+low (1, -1, -1) leaves 492 depth so far 17
+low (-1, 1, 1) leaves 8555 depth so far 21
+low (-1, 1, -1) leaves 2116 depth so far 21
+low (-1, -1, 1) leaves 3509 depth so far 21
+low (-1, -1, -1) leaves 458 depth so far 21
+Total low 27771 21
+middle (1, 1, 1) leaves 826174641 depth so far 70
+middle (1, 1, -1) leaves 570376 depth so far 70
+middle (1, -1, 1) leaves 3060152 depth so far 70
+middle (1, -1, -1) leaves 76899 depth so far 70
+middle (-1, 1, 1) leaves 33742814 depth so far 70
+middle (-1, 1, -1) leaves 480033 depth so far 70
+middle (-1, -1, 1) leaves 3670717 depth so far 70
+middle (-1, -1, -1) leaves 37748 depth so far 70
+Total middle 867813380 70
+continuation (1, 1, 1) leaves 2527414925 depth so far 63
+continuation (1, 1, -1) leaves 1949982 depth so far 63
+continuation (1, -1, 1) leaves 11490422 depth so far 63
+continuation (1, -1, -1) leaves 115793 depth so far 63
+continuation (-1, 1, 1) leaves 62089794 depth so far 63
+continuation (-1, 1, -1) leaves 550175 depth so far 63
+continuation (-1, -1, 1) leaves 6705634 depth so far 63
+continuation (-1, -1, -1) leaves 79560 depth so far 63
+Total continuation 2610396285 63
+departure (1, 1, 1) leaves 62387 depth so far 36
+departure (1, 1, -1) leaves 5652 depth so far 36
+departure (1, -1, 1) leaves 9241 depth so far 36
+departure (1, -1, -1) leaves 1452 depth so far 36
+departure (-1, 1, 1) leaves 49565 depth so far 36
+departure (-1, 1, -1) leaves 4016 depth so far 36
+departure (-1, -1, 1) leaves 7836 depth so far 36
+departure (-1, -1, -1) leaves 1234 depth so far 36
+Total departure 141383 36
+Coefficient midpoint, corner arrays through x_3: 8192
+Fourth-state obstructions: 6 functional, 6 coefficient
+Coefficient midpoint below the cubic root: 48 continuations through x_6
+Coefficient example D=2, q=4/3, x_4[1] = -43/3
+Cross-checked polygon updates: 15
+One correction, signed witness continuations through x_6: 512
+D=5/4, fourth norm without / with correction: 853/128 813/128
+Optimal controller, fixed-matrix tests 3232 including 16 equalities
+Modes for D >= 2 on the additional runs {'capped': 616, 'functional': 6697, 'large sum': 315, 'long zero': 113, 'pivot': 2549, 'restart': 2472, 'short zero': 249, 'split': 186, 'split zero': 378, 'switch': 1735, 'switch with history': 837, 'zero': 6893}
+First actions, equalities / additional runs / strict violations: 24 480 288
+Bounded storage, fixed plants 832 four-action checks 3468
+Lower witnesses through dimension six: {'V3 even': 43, 'V3 odd': 28, 'V3 outward': 69, 'minors': 140, 'planar': 28}
+Three-dimensional branches: {'large sum': 8, 'one large input': 8, 'simplex': 8, 'two equal large coordinates': 8}
+Block-average embeddings with reconstructed full histories: 4
+Four-dimensional branches: {'balanced signs, changed response': 1, 'balanced signs, middle dominant': 18, 'balanced signs, opposite slopes': 1, 'balanced signs, outer dominant': 20, 'balanced signs, spread': 13, 'cube, high member of pair': 3, 'cube, large spread': 1, 'cube, small coordinate': 52, 'equalized pair': 32, 'equalized triple': 29, 'large action gap': 40, 'large first sum': 41, 'three square sections': 20, 'triple, large spread': 1, 'unequal triple': 2}
+Extra boundary checks of first actions, equality / strict: 64 96
+Extra four-dimensional replays, total / ties after reversal: 650 240
+N-dimensional controllers: 32 runs and an active-cap primal/dual test
+Intermediate controller: 1032 runs, {'functional': 3434, 'restart': 1881, 'switch': 2200, 'switch with history': 14, 'zero': 3771}
+Grid n=1 D=1 h=1 W=4, [8/5,9/2], certificate sizes [1, 1, 2, 3, 113]
+Grid n=1 D=2 h=1 W=6, [2,13/2], certificate sizes [1, 1, 2, 3, 6, 12, 1907]
+Grid n=2 D=1/8 h=1 W=1, [8/17,3/2], certificate sizes [1, 9]
+Grid n=2 D=1/4 h=1 W=2, [8/9,5/2], certificate sizes [1, 2, 618177]
+Real-closed-field predicates: quantifier checks for n=2..5 (no elimination)
+All requested finite checks passed.

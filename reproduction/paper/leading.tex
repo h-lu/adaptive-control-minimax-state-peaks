@@ -1,0 +1,441 @@
+\section{The leading term from a single determinant}\label{sec:leading}
+
+For functional centering we bounded the $j=0$ term of
+\eqref{eq:window} by $H_{n+1}H_n D^n$. The rows and states
+used there belong to
+the same trajectory. We now exploit this dependence. The resulting
+upper bound matches a lower construction in dimension three.
+
+\begin{proposition}\label{prop:augment}
+For each fixed $n\ge2$,
+\begin{equation}\label{eq:sharpupper}
+ \gamma_n(D)\le\tfrac12 H_{n+1}D^n+O_n(D^{n-1})
+ \qquad(D\to\infty).
+\end{equation}
+\end{proposition}
+
+The controller has two phases. It first predicts using linear
+combinations of observations with individual coefficient bounds.
+Once $n$ successive normalized regressors have determinant bounded
+away from zero it switches permanently to functional centering.
+For sufficiently large $D$ we need only consider windows of
+$n+1$ transitions with $R_{n+1}\ge D^n$ in local indices.
+Lemma~\ref{lem:where} locates the switch at time $n$ or $n-1$
+in each such window. The two times give different ways of
+bounding the determinant in \eqref{eq:augment}.
+
+\subsection{Prediction with bounded coefficients}
+Write $p_t=-u_t$, so $y_t=x_{t+1}+p_t$. The following constants
+depend only on $n$. We use them for sufficiently large $D$ and
+all implied constants below depend only on $n$.
+\begin{align*}
+ L&=n+1,\quad U=L^n,\quad B=n!\,U^n,\quad J=4(n+1)(n!)^2,\quad K_0=2J,\\
+ \alpha&=\max\{8nB,2JL^{n+2}\},\qquad
+ \delta=\min\left\{\frac1{2(1+nK_0)n!},\frac1{4(n+1)n!}\right\}.
+\end{align*}
+
+\begin{construction}\label{con:pred}
+Pad the past by zero states, controls and disturbances. At the first time $t$
+at which
+\[
+ \big|\det[x_{t-n+1}/R_{t-n+1},\ldots,x_t/R_t]\big|\ge\delta
+\]
+switch to $K^{\rm f}$ at $t$ using all past data, and continue
+with this rule forever.
+
+Before the switch, call a time with $\mx{x_t}\le K_0/D$ a reset
+and take $p_t=0$ there. Otherwise let $I_t$ consist of the indices
+$t-n-1\le j<t$ strictly after the latest reset. Take a minimizer
+of
+\begin{equation}\label{eq:cap}
+ \min_{|\lambda_j|\le\alpha D^{t-j}}
+ \left\{D\left\|x_t-\sum_{j\in I_t}\lambda_jx_j\right\|_1
+              +\sum_{j\in I_t}|\lambda_j|\right\},
+\end{equation}
+and set $p_t=\sum_{j\in I_t}\lambda_j y_j$.
+\end{construction}
+
+The minimum exists on a compact box and bounds $\mx{Ax_t-p_t}$
+by \eqref{eq:model}. Compare with zero coefficients before the
+switch. From the switch onwards, \eqref{eq:two} and \eqref{eq:pair}
+bound the prediction error by the radius, at most $nD\mx{x_t}$.
+Thus at all times
+\begin{equation}\label{eq:growth}
+ R_{t+1}\le1+nD\mx{x_t}\le LD R_t .
+\end{equation}
+The dual of \eqref{eq:cap} gives a replacement for
+\eqref{eq:wits} before the switch. We use $I_i=\varnothing$
+at resets.
+
+\begin{lemma}\label{lem:capped}
+There are rows $d_i$ with $\mx{d_i}\le D$, $d_i x_i=R_{i+1}-1$
+and, before the switch,
+\begin{equation}\label{eq:capwit}
+ |d_i x_j|\le1+\frac{R_{i+1}}{\alpha D^{i-j}}
+ \qquad (j\in I_i).
+\end{equation}
+From the switch onwards $d_i$ can be taken as a scaled
+half-difference of feasible rows with $|d_i x_j|\le1$ for
+every $j<i$.
+\end{lemma}
+\begin{proof}
+After switching apply \eqref{eq:wits} with full history.
+At a reset use $R_{i+1}-1\le D\on{x_i}$ and scale a maximizing
+row. At other times linear programming duality gives the value
+of \eqref{eq:cap} as
+\[
+ \max_{\mx d\le D}\left\{
+ d x_i-\sum_{j\in I_i}\alpha D^{i-j}(|d x_j|-1)_+\right\}.
+\]
+Indeed $D\|\cdot\|_1$ is the support of the row box, and minimizing
+$|\lambda_j|-\lambda_j d x_j$ over the allowed interval gives the
+negative penalty. The primal is feasible and bounded below.
+At a maximizer $d x_i$ dominates both $R_{i+1}-1$ and the sum
+of penalties. Scale down to equality in the first bound, using
+zero if $R_{i+1}=1$. By convexity each penalty decreases at
+least proportionally, proving \eqref{eq:capwit}.
+\end{proof}
+
+\subsection{Locating the switch}
+Relabel any $n+1$ consecutive transitions as $0,\ldots,n$.
+Here $x_0$ is local to the window. We will need to control the
+dependence of the early predictions on states outside it.
+
+\begin{lemma}\label{lem:where}
+For all sufficiently large $D$ depending only on $n$, if
+$R_{n+1}\ge D^n$, then the switch in Construction~\ref{con:pred}
+occurs at local time $n-1$ or $n$. Every prediction from time
+zero strictly before this switch uses only indices $j\ge0$,
+and $p_0=0$.
+\end{lemma}
+\begin{proof}
+We will first locate a large minor, then a small preceding
+regressor. Together they determine the possible switch times.
+
+\noindent\textbf{Step 1. The normalized minors.}
+By \eqref{eq:growth},
+\begin{equation}\label{eq:back}
+ R_{i+1}\ge D^i/L^{n-i}\qquad(0\le i\le n).
+\end{equation}
+Thus $\mx{x_j}>K_0/D$ for $1\le j\le n$ when $D$ is large.
+For $j=1$ use $R_2\le1+nD\mx{x_1}$. Write $W$ for the matrix
+with rows $d_0,\ldots,d_n$ from Lemma~\ref{lem:capped}, and put
+\[
+ V=[x_1/R_1,\ldots,x_n/R_n],\qquad
+ T_{ij}=D^{i-j}\frac{d_i x_j}{R_{i+1}}
+ \quad(0\le i\le n,\ 1\le j\le n).
+\]
+For $i<j$, \eqref{eq:growth} gives
+$|T_{ij}|\le nL^{j-i-1}\le U$. The diagonal entries differ from
+one by at most $U/D$. For $1\le j<i\le n$ before the switch,
+$j\in I_i$ since the window contains no reset from $1$ to $i$.
+Thus \eqref{eq:capwit} applies. At and after the switch the full
+history gives $|d_i x_j|\le1$ instead. In either case
+\eqref{eq:back} gives $|T_{ij}|\le U D^{-j}+1/\alpha$.
+
+Use $T^i,W^i$ for the matrices obtained by deleting row $i$.
+Compare $T^0$ with the unit upper triangular matrix having the
+same entries above the diagonal. Telescoping the products in
+the determinant gives
+\[
+ |\det T^0-1|\le n\,n!\,U^{n-1}(U/D+1/\alpha)<1/2.
+\]
+All maximal minors of $T$ have modulus at most $B$. Factoring
+the row and column scalings gives
+\[
+ |\det T^i|=D^{-i}|\det W^i|\,|\det V|\,R_{i+1}/R_{n+1}.
+\]
+In particular
+\begin{equation}\label{eq:ratios}
+ |\det W^0|\,|\det V| R_1\ge R_{n+1}/2,\qquad
+ |\det W^i|\le 2B D^i\frac{R_1}{R_{i+1}}|\det W^0|.
+\end{equation}
+
+\noindent\textbf{Step 2. A small preceding state.}
+If $\mx{x_0}\le K_0/D$, then $R_1\le1+nK_0$. Since
+$|\det V|\le n!$ and $|\det W^i|\le n!D^n$, \eqref{eq:ratios}
+implies
+\begin{equation}\label{eq:big}
+ |\det V|\ge\delta,\qquad\max_i|\det W^i|\ge\delta D^n .
+\end{equation}
+Otherwise consider $1\le i\le n$. Before the switch we have
+$0\in I_i$ since there is no reset from $0$ through $i$.
+At and after the switch, $|d_i x_0|\le1$ by the full history.
+Expand the zero determinant of $[Wx_0,W]$ on its first column.
+Its first entry is $R_1-1$. Using \eqref{eq:capwit} for the
+pre-switch indices and applying \eqref{eq:ratios} gives
+\[
+ R_1|\det W^0|\le\sum_i|\det W^i|+
+      (2nB/\alpha)R_1|\det W^0|.
+\]
+It follows that $\max_i|\det W^i|\,|\det V|\ge D^n/[4(n+1)]$,
+again giving \eqref{eq:big}.
+
+In this latter case we claim $\mx{x_{-1}}\le K_0/D$. If this fails,
+then $-1\in I_i$ at every pre-switch time $0\le i\le n$,
+since $i+1\le n+1$ and there is no intervening reset.
+For the other indices $|d_i x_{-1}|\le1$ by the full history.
+With $R_0\le LD\mx{x_{-1}}$, \eqref{eq:growth} and
+\eqref{eq:capwit} we obtain
+\[
+ \mx{Wx_{-1}}\le1+(L^{n+2}/\alpha)D\mx{x_{-1}} .
+\]
+Choose $i$ maximizing $|\det W^i|$. By cofactors and
+$|\det(W^i/D)|\ge1/[4(n+1)n!]$, the maximum absolute row sum
+of $(W^i/D)^{-1}$ is at most $J$. Consequently
+$D\mx{x_{-1}}\le J+\tfrac12D\mx{x_{-1}}$, contrary to $K_0=2J$.
+
+\noindent\textbf{Step 3. Timing.}
+By \eqref{eq:big} the switch occurs by time $n$. Every witness
+strictly after it evaluates the $n$ normalized columns used at
+the switch within $[-1,1]$. Its maximum norm is therefore at
+most $n!/\delta$ by cofactors. If two such rows occurred among
+the $n+1$ rows of $W$, every maximal minor would contain at
+least one bounded row, giving $\max_i|\det W^i|=O_n(D^{n-1})$.
+This contradicts \eqref{eq:big}. The switch thus occurs at
+$n-1$ or $n$. Step~2 now gives a reset at $0$ or $-1$.
+In the latter case $I_0$ is empty, which also gives $p_0=0$.
+\end{proof}
+
+\subsection{Two bounds from an augmented determinant}
+In the window of Lemma~\ref{lem:where}, the final row $d_n$
+of $W$ is a scaled half-difference by Lemma~\ref{lem:capped}.
+Projection on $d_n$ reduces the order of every earlier control term.
+The remaining terms involve one disturbance and the characteristic
+polynomial of a single feasible matrix.
+
+\begin{proof}[Proof of Proposition~\ref{prop:augment}]
+The switch time determines which plants we must consider
+when expanding the state recursion. Suppose $R_{n+1}\ge D^n$
+and put $d=d_n$. We have
+$|d x_j|\le1$ for $0\le j<n$. If the switch occurs at $n$,
+let $A$ be any plant consistent through $x_n$ and put
+$\widetilde x_n=x_n$. If the switch occurs at $n-1$, take any
+plant consistent through $x_{n-1}$ and use
+$\widetilde x_n=A x_{n-1}$. In this auxiliary last transition
+alone set $p_{n-1}=w_{n-1}=0$. All earlier noises explain the
+actual observations for the chosen $A$.
+
+\noindent\textbf{Step 1. Projected controls.}
+By Lemma~\ref{lem:where} the recursion for the predictions in
+\eqref{eq:cap} starts with $p_0=0$ and has the form
+\[
+ p_s=\sum_{j=0}^{s-1}\lambda_{s,j}(x_{j+1}+p_j)
+     =\sum_{l=1}^s c_{s,l}x_l,\qquad
+ |c_{s,l}|=O_n(D^{s+1-l}).
+\]
+This follows by induction from $|\lambda_{s,j}|\le\alpha D^{s-j}$,
+with unused coefficients zero. For $l\ge1$, $k\ge0$,
+$k+l\le n-1$, we have
+\begin{equation}\label{eq:low}
+ d A^k x_l=O_n(D^{k+l-1}).
+\end{equation}
+For $k=0$ use $|d x_l|\le1$. In the induction substitute
+$A x_l=x_{l+1}+p_l-w_l$. The first term satisfies the bound
+at $k-1,l+1$, every term $c_{l,j}d A^{k-1}x_j$ has order at
+most $D^{l+1-j+k-1+j-1}$, and the noise term is $O_n(D^k)$.
+This proves \eqref{eq:low}, whence
+\[
+ d A^k p_s=O_n(D^{k+s})\qquad(k+s\le n-1).
+\]
+
+\noindent\textbf{Step 2. The term of degree $n$.}
+Write $\det(tI-A)=\sum_{q=0}^n b_qt^{n-q}$ with $b_0=1$
+and put $B_m=\sum_{q=0}^m b_q A^{m-q}$. Expanding the state
+recursion and cancelling the coefficient of $x_0$ by
+Cayley--Hamilton gives
+\[
+ \widetilde x_n+\sum_{q=1}^n b_q x_{n-q}
+      =\sum_{s=0}^{n-1}B_{n-1-s}(w_s-p_s).
+\]
+The adjugate identity for $tI-A$ gives
+$B_{n-1}=(-1)^{n-1}\adj A$. Since $b_q=O_n(D^q)$,
+multiplication by $d$ leaves terms of order at most $D^{n-1}$
+from $1\le q<n$ on the left, all controls on the right by
+Step~1, and all noises with $s\ge1$. Hence
+\begin{equation}\label{eq:augment}
+ d\widetilde x_n=(-1)^n
+ \det\begin{pmatrix} A&w_0\\ d&-d x_0\end{pmatrix}
+            +O_n(D^{n-1}).
+\end{equation}
+Indeed the determinant equals
+$-(\det A)d x_0-d(\adj A)w_0$. The estimate is uniform over
+the indicated plants and histories.
+
+\noindent\textbf{Step 3. The two switch times.}
+At a switch at $n$, take the pair in row $i$ from which
+$d=d_n$ was obtained. Choose its midpoint as row $A_i$ and
+choose the other rows independently from their feasible sets.
+Convexity gives feasibility of both $A_i\pm d$, since the
+scaling lies in $[0,1]$. Replace row $i$ and the last row of
+\eqref{eq:augment} by their sum and difference.
+The absolute determinant doubles. Each of the first $n$ columns
+is still bounded entrywise by $D$. The last column is bounded by
+one since $w_{0,i}\mp d x_0$ are admissible disturbances. Thus
+\[
+ R_{n+1}-1=d x_n\le(H_{n+1}/2)D^n+O_n(D^{n-1}).
+\]
+
+At a switch at $n-1$, $d_n$ occurs strictly after the switch.
+Thus $\mx d\le n!/\delta$ by the cofactor estimate in Step~3
+of the proof of Lemma~\ref{lem:where}. The adjugate term in
+\eqref{eq:augment} is now $O_n(D^{n-1})$, and $|d x_0|\le1$.
+Every plant consistent through $x_{n-1}$ therefore satisfies
+$|d A x_{n-1}|\le H_n D^n+O_n(D^{n-1})$. The set of predictions
+$A x_{n-1}$ is a product of intervals. After centering, its
+projection on $d$ has the same radius as before, bounded by
+this same quantity. The last noise adds only $O_n(1)$.
+Finally $H_{n+1}\ge2H_n$ by repeating one row of a maximizing
+sign matrix and appending a sign column with opposite entries
+in the identical rows. This proves the required bound also at
+the earlier switch and covers windows with $R_{n+1}<D^n$.
+\end{proof}
+
+\subsection{Matching the coefficient in dimension three}
+For $x_1=\one$, a row with sum $-D$ ranges over a triangle with
+vertices $D(-\one+2e_j)$. We can vary two rows in that triangle.
+One produces a large third state while the other retains ambiguity
+for the fourth. We also need to allow first actions that exclude
+a corner.
+
+\begin{proposition}\label{prop:three}
+In dimension three, for every $D\ge0$,
+\[
+ V_4\ge1+8D^3+c(D)D^2+D.
+\]
+For each policy with $\mx{u_0}\le2$ the worst peak through
+$x_4$ is at least $1+8D^3+4D^2+2D$.
+\end{proposition}
+\begin{proof}
+Suppose $D>0$, since a first disturbance suffices at zero.
+Sign the coordinates so $u_0$ is nonnegative and call a component
+large when $u_{0,j}>2$. Each other component of $x_1$ can equal
+one. In the first three cases we find a row $d$ with $\mx d=1$
+and $d x_1=d x_2=0$. A pair separated by $2Dd$ then contributes
+radius at least $D|d x_3|$ at time three. We may choose the signs of $w_2$ to add $D\on d$ to
+the absolute projection. A final disturbance adds one.
+
+\noindent\textbf{Case 1. No large component.}
+Take $x_1=\one$. Choose $\sigma=\pm1$ and order $k,l,m$ with
+$\sigma u_{1,k}\ge\sigma u_{1,l}\ge\sigma u_{1,m}$ and the
+first gap $g$ at least the second gap $h$. Reversing the sign
+and order interchanges the gaps. Fix row $k$ as $\sigma D\one$
+and use for the other two rows
+\[
+ r(p)=\sigma D(-\one+2p),\qquad p_j\ge0,\quad\sum_j p_j=1 ,
+\]
+identifying rows with coordinate vectors. Take $w_{1,k}=\sigma$
+and $w_{1,l}=w_{1,m}=-\sigma$. The consecutive gaps of
+$z=\sigma x_2$ are $H=4D+2+g$ and $h$. Put
+\[
+ \alpha=h/(H+h),\qquad p'=\alpha e_k+(1-\alpha)e_m,\qquad d=e_l-p'.
+\]
+Since $p'z=z_l$, rows $r(e_l),r(p')$ agree on both states.
+In one continuation retain both choices in row $l$ and use
+$r(e_k)$ in row $m$. In the other interchange the roles of $l,m$.
+The action $u_2$ is the same in both continuations. Before $w_2$
+the values of $D d x_3$ are separated by $2D^2H(2-\alpha)$,
+since changing $r(e_l)$ to $r(e_k)$ changes the evaluation by
+$2DH$. As $H\alpha\le h\le g$, the larger modulus is at least
+$D^2H(2-\alpha)\ge8D^3+4D^2$. Since $\on d=2$, the two
+disturbances add $2D+1$, proving the stronger bound for
+$\mx{u_0}\le2$.
+
+\noindent\textbf{Case 2. One large component.}
+Write $x_1=(a,1,1)^{\mathsf T}$ with $a=u_{0,1}+1>3$.
+Choose $\sigma$ so that
+$\sigma u_{1,1}/a\le\sigma(u_{1,2}+u_{1,3})/2$, and label the
+other two indices $k,l$ with $\sigma u_{1,k}\ge\sigma u_{1,l}$.
+Use $\sigma D\one$ in row $k$, either $r(e_k)$ or $r(e_l)$
+from Case~1 in row $l$, and evaluation zero on $x_1$ in row one.
+Take $w_1=\sigma(e_k-e_l)$. Then for $z=\sigma x_2$, $t=z_1/a$,
+\[
+ z_k-z_l\ge2(a+1)D+2,\qquad t\le(z_k+z_l)/2,
+\]
+because $z_k=\sigma u_{1,k}+(a+2)D+1$ and
+$z_l=\sigma u_{1,l}-aD-1$. Set
+\[
+ d_l=1,\qquad d_k=\frac{t-z_l}{z_k-t},\qquad d_1=-\frac{1+d_k}{a}.
+\]
+Thus $|d_k|\le1$, $\mx d=1$ and $d$ annihilates both states.
+Keep $\pm Dd$ in row one. The two choices in row $l$ give
+projections $D d x_3$ separated by $2D^2(z_k-z_l)$.
+With $w_2$ and the final disturbance this gives at least
+$1+8D^3+2D^2+D$.
+
+\noindent\textbf{Case 3. Two large components with gap at most two.}
+Take $x_1=(a,a,1)^{\mathsf T}$ with $a>3$ one plus the smaller
+large input. Use first row $\sigma D\one$, and prescribe
+evaluations $-\sigma D,0$ on $x_1$ in rows two and three.
+With $w_1=(\sigma,-\sigma,0)^{\mathsf T}$ choose $\sigma$ so the
+first two rows of $[x_1,x_2]$ have absolute determinant
+$M\ge a[(2a+2)D+2]$. Let $d$ be a normal to the two columns
+with $\mx d=1$. Thus $|d_3|=M/B_2$ for the largest absolute
+minor $B_2$ of order two. The three signed terms of $d x_1$
+sum to zero, so
+\[
+ \sum_j x_{1,j}|d_j|=2\max_j x_{1,j}|d_j|\le2a .
+\]
+Consequently $\sum_j x_{1,j}(1-|d_j|)\ge1$. A row $m$ with
+$|m_j|\le D(1-|d_j|)$ can attain $m x_1=-\sigma D$, leaving
+$m\pm Dd$ feasible in row two. Here $B_1=a$. Divide the
+signed cofactors of the last column of a minor attaining $B_2$
+by $a$ and extend by zero as in Section~\ref{sec:cofactors}.
+This gives $\mx v\le1$, $v x_1=0$, $v x_2=B_2/a$.
+Thus row three can be either $\pm Dv$, with evaluation
+$\pm D B_2/a$ on $x_2$.
+It follows that $D|d x_3|$ can reach
+$D^2 M/a+D\on d\ge8D^3+2D^2+D$.
+
+\noindent\textbf{Case 4. All remaining first actions.}
+With three large components or two differing by more than two,
+the outward choice gives $\on{x_1}>9$. The first step in
+Section~\ref{sec:cofactors}, including the other disturbance
+in the two-row minor, gives
+$M_2/B_1\ge D\on{x_1}+1+1/B_1>9D+1$.
+For $M_3=B_3$ the largest absolute cofactor of the last column
+is $B_2$, so the
+disturbance adds at least $B_2$ to $DM_2 B_2/B_1$. The last row
+therefore gives a peak exceeding $1+9D^3+D^2+D$. For $D\ge1$
+use $D^3\ge D^2$ to obtain the stated bound.
+\end{proof}
+
+In dimension four, sections of the coefficient cube with common
+half-differences allow one more step of this construction.
+Appendix~\apref{sec:four} proves the following estimate, including
+the cases where the first action precludes $x_1=\one$ in every
+signed coordinate system.
+
+\begin{proposition}\label{prop:four}
+In dimension four, for every $D\ge0$,
+\begin{equation}\label{eq:fourbound}
+ V_5(D)\ge1+D+D^2+D^3+16D^4.
+\end{equation}
+\end{proposition}
+
+\begin{proof}[Conclusion of Theorem~\ref{thm:fixed}]
+Section~\ref{sec:minors} proves \eqref{eq:polynomial}.
+Theorem~\ref{thm:horizon} gives the common limit in
+\eqref{eq:fixed} and its algebraicity.
+Proposition~\ref{prop:augment} gives its upper bound in
+\eqref{eq:fixed}. We have $H_3=4$, $H_4=16$, $H_5=48$.
+Indeed sign determinants of order $k$ are divisible by $2^{k-1}$
+after subtracting the first row from every other row. Their
+moduli are at most $k^{k/2}$ by
+Hadamard's inequality. The tensor square of
+$\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)$
+attains $16$ with minors of order three of modulus four.
+In order five $\one\one^{\mathsf T}-2I$ has eigenvalues $3$
+and $-2$ with multiplicities one and four. Combining these values
+with Theorem~\ref{thm:plane} and Propositions~\ref{prop:three}
+and \ref{prop:four} gives
+\[
+ c_2^*=2,\qquad \gamma_3(D)=8D^3+O(D^2),\qquad16\le c_4^*\le24 .
+\]
+\end{proof}
+
+Thus the three-transition planar peak extends exactly to all time,
+whereas the fixed horizon in Theorem~\ref{thm:horizon} determines
+the leading term in every fixed dimension. The exact peak at
+arbitrary radii remains open here for $n\ge3$, as does sharpness
+of the determinant bound \eqref{eq:sharpupper} for $n\ge4$.

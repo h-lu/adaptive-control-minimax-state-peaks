@@ -1,0 +1,101 @@
+\section{Balancing signs at the third transition}\label{sec:parity}
+
+We complete the proof of Theorem~\ref{thm:third} for $n\ge3$.
+At a corner, balancing the other $n-1$ coordinates of a sign row
+leaves two different possible residuals, according to parity.
+With two zero inputs we prove the upper bound for every
+possible $x_1$. We then prove the matching lower bound against
+arbitrary first actions. Take $D>0$,
+since the zero policy and the first disturbance give the result
+at $D=0$. Recall $B=(n-1)D(1+nD)$ and put $f(p)=p(1+D-2p)$.
+By maximizing the quadratic we get
+\[
+ \max_{0\le p\le\min(D,1)} f(p)=f(p_*)=
+ \begin{cases}
+ D-D^2,& D\le1/3,\\
+ (1+D)^2/8,&1/3\le D\le3,\\
+ D-1,&D\ge3 .
+ \end{cases}
+\]
+In particular $D-D^2\le f(p_*)\le D$.
+
+\subsection{From a corner to an arbitrary first state}
+Take the first two controls zero. For a surviving pair $m\pm d$
+in row $i$ write
+\begin{gather*}
+ s_j=|x_{1,j}|,\qquad S=\sum s_j,\qquad q=n-S,\\
+ a_j=|d_j|,\qquad p=a_i,\qquad T=\sum_{j\ne i}(D-a_j),
+ \qquad r=|d x_1|.
+\end{gather*}
+All $s_j\le1$. The loss in coordinate $i$ relative to $1+DS$
+is at least $\sum a_js_j+r$ by \eqref{eq:pair}. Hence
+\begin{align}
+ |d x_2|&\le\Big(\sum_j a_j\Big)(1+DS)
+           -p\Big(\sum_j a_j s_j+r\Big)\notag\\
+ &= B+p(1+D-p)-(n-1)D^2q-p(D-p)(1-s_i)\notag\\
+ &\qquad -(1+DS)T+p\sum_{j\ne i}(D-a_j)s_j-pr .
+ \label{eq:odd}
+\end{align}
+At $s_j=1$ for all $j$ and $a_j=D$ for $j\ne i$, the smallest
+absolute signed sum is $r_0=D-p$ for even $n$ and $r_0=p$
+for odd $n$. Keeping the actual signs, the change from the
+corner sum is bounded by $\sum_{j\ne i}(D-a_j s_j)+p(1-s_i)
+\le T+Dq$. Hence $1\ge r\ge r_0-T-Dq$.
+
+If $S\ge2$, \eqref{eq:odd} gives
+\begin{equation}\label{eq:oddcost}
+ |d x_2|\le B+p(1+D-p-r_0)
+   -((n-1)D-p)Dq-(1+DS-2p)T .
+\end{equation}
+The two subtracted terms are nonnegative. For even $n$ the
+term after $B$ is $p$. For odd $n$ it is $f(p)$. If also $p>1$,
+then $p-1\le T+Dq$, and both coefficients of $T,Dq$ in the
+loss are at least $D-1-2p$. The loss thus covers any positive
+excess $f(p)-f(1)=(p-1)(D-1-2p)$.
+
+For $S<2$, the terms involving $T$ and the sum in \eqref{eq:odd}
+together are nonpositive since $p s_j\le DS$.
+Also $(n-1)D^2q\ge2D^2\ge p r_0$. In the odd case with $p>1$
+we may use $p(1+D-p)\le D^2$ instead. This proves the required
+radius bound. The earlier states have norm at most $1+nD$,
+which suffices since $f(p_*)\ge D-D^2$.
+
+\subsection{Allowing an arbitrary first action}
+Fix the controller and take the first disturbance outwards.
+After signing the coordinates write $x_{1,j}=s_j\ge1$ and now
+$S=\sum s_j=n+q$. We preserve two choices of row $i$ and use
+$y_{1,j}=\sigma\sgn(d_j)(1+DS)$, $|d_j|=D$, at $j\ne i$.
+The signs of the extreme rows and disturbances realize these
+observations. Choose the common $\sigma=\pm1$ so that the
+contribution of $u_1$ does not decrease the absolute projection.
+
+For $Dq\ge1/(n-1)$ choose $i$ with largest $s_i$. Add the
+terms $d_j s_j$ for $j\ne i$ successively with signs opposing
+the partial sum. Its modulus never exceeds $Ds_i$, so some
+$|d_i|\le D$ gives
+$d x_1=0$. Use rows $\pm d$ and $y_{1,i}=0$. This yields
+$|d x_2|\ge B+(n-1)D^2q\ge B+D$.
+
+For $Dq<1/(n-1)$ and even $n$, use equal numbers of signs
+$\pm D$ so that $|d x_1|\le Dq$. Both rows $\pm d$ explain
+$y_{1,i}=\sigma\sgn(d_i)(1-|d x_1|)$. We get
+$|d x_2|\ge B+(n-1)D^2q+D(1-Dq)\ge B+D$.
+
+In the remaining odd case balance the signs outside $i$, reversing
+them if necessary so $\sum_{j\ne i}d_j s_j=-\delta$ with
+$0\le\delta\le Dq$. Put $d_i=b=\min(p_*,1/s_i)$.
+Then $|bs_i-\delta|\le1$ and the two rows
+$\sigma(D-b)e_i^{\mathsf T}\pm d$ explain
+\[
+ y_{1,i}=\sigma[(D-b)s_i+1-|bs_i-\delta|].
+\]
+Hence
+\[
+ |d x_2|\ge B+(n-1)D^2 q+b[1+(D-2b)s_i]-b\delta .
+\]
+As a function of $s_i\ge1$, $b[1+(D-2b)s_i]$ starts at
+$f(p_*)$, has slope at least $-D^2$ up to $1/p_*$ and equals
+$D-1/s_i$ thereafter. It is at least $f(p_*)-D^2q$.
+Since $b\delta\le D^2q$ and $n\ge3$, this proves the bound.
+In every case the final choice of row and disturbance gives
+a peak at least $1+|d x_2|$ by \eqref{eq:pair}.

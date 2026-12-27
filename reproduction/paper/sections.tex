@@ -1,0 +1,377 @@
+\section{The prediction following a switch for \texorpdfstring{$D\ge2$}{D at least two}}\label{sec:sections}
+
+At an immediate switch in Lemma~\ref{lem:sections} both rows
+use only the most recent observation. At a delayed switch each
+row uses it alone unless its prediction radius is too large.
+To control the next prediction we estimate how far a surviving
+pair lies from both endpoints of the one-observation interval.
+We work with normalized rows as in \eqref{eq:oneobs}. A translation
+of a row set cancels from the centered prediction. The four domains
+below distinguish the two immediate tests and the two choices
+at a delayed switch.
+
+\subsection{A sufficient inequality}
+As in Section~\ref{sec:continue} put $q=1/D$, $T=2+2D$ and
+$C=DT=P(D)-1$. Write $R_j=\rad(B_j(Z,V)V)$ and let
+$m_j=\midpt(E_j V)$.
+Take two rows $f\pm d$ in $E_i$ still consistent with the next
+state $W$, and any row in the other set consistent with $W$.
+Put $a=|d_1|$, $b=|d_2|$, $\alpha=|d_i|$, $s=dV$ and
+$F=|fV-m_i|$. We have $|s|\le q$, and
+\[
+ |W_i|\le D F+1-D|s|,\qquad
+ |W_j|\le D R_j+1\quad (j\ne i).
+\]
+The first estimate follows by averaging the rows and using the
+two disturbance bounds. Thus $|Dd W|\le C$ follows if
+\begin{equation}\label{eq:firstloss}
+ aR_1+bR_2-\alpha(R_i-F+|s|)\le 2+(2-a-b)q .
+\end{equation}
+
+Suppose that $fV$ is at distance at least $D_0$ from both
+endpoints of $B_i(Z,V)V$. If $E_i=B_i(Z,V)$, then
+$F\le R_i-D_0$. For a smaller set the endpoint on the far side
+of $fV$ from $m_i$ is at least $|s|$ from $fV$, since
+$fV\pm s\in E_i V$. The other endpoint is at most $2R_i-D_0$
+away. Hence $2F\le2R_i-D_0-|s|$.
+Take $\nu=1$ if $E_i=B_i(Z,V)$ and $\nu=2$ for the latter
+estimate when $E_i\subsetneq B_i(Z,V)$. Then $\nu=2$ requires $R_i>T$.
+By \eqref{eq:firstloss} it suffices to prove
+\begin{equation}\label{eq:target}
+ \nu\big(2+(2-a-b)q-aR_1-bR_2\big)
+     +\alpha\big(D_0+(2\nu-1)|s|\big)\ge0 .
+\end{equation}
+
+\subsection{Support and loss at the two endpoints}
+After a signed permutation write
+\[
+ p=1/\mx Z,\quad pZ=(1,k)^{\mathsf T},\quad
+ pV=(x,\epsilon y)^{\mathsf T},
+\]
+where $0\le k\le1$, $x,y\ge0$ and $\epsilon\in\{1,-1\}$.
+We may also reverse $V$ and both row sets, which preserves
+\eqref{eq:firstloss}. Here $\mx Z>0$ and $p\le1$.
+Indeed \eqref{eq:sum} implies $\mx Z>D/2\ge1$.
+First suppose $k>0$. Write $L=1+k+p$,
+$c_j=(L-|pV_j|)/2$ and $w=(1,k,p)$. A row $\ell$ explaining
+$V_j$ can be represented by
+\[
+ P=(\ell_1,k\ell_2,p\xi),\qquad |P_r|\le w_r,\qquad
+ \sum_rP_r=pV_j,
+\]
+where $\xi$ is its disturbance. Thus $p\ell V=\theta P^{\mathsf T}$
+for $\theta=(x,\epsilon y/k,0)$. Order the three ratios
+$\theta_H\ge\theta_M\ge\theta_L$, using $H,M,L$ as indices
+only in subscripts of this calculation. For $pV_j\ge0$ and
+$c=c_j$, an upper endpoint uses
+\[
+ P_H=2\min(w_H,L-c)-w_H,\qquad
+ P_L=w_L-2\min(w_L,c).
+\]
+Indeed we start at $-w$ and allocate $2(L-c)$ to the coordinates
+in descending order of their ratios up to the allowed maxima.
+Moving any available mass to a larger ratio increases the
+objective. The lower endpoint uses the reverse order.
+A negative observation interchanges the endpoints up to sign.
+Consequently with $B_r(c)=\min(w_r,L-w_r,c)$ we have
+\begin{equation}\label{eq:ordered}
+ pR_j=B_H(c_j)(\theta_H-\theta_M)+B_L(c_j)(\theta_M-\theta_L).
+\end{equation}
+
+We orient the pair so $d=(e a,-b)$, $e=\pm1$, and introduce
+\begin{equation}\label{eq:rowsigns}
+ u=kb,\quad v=p|dZ|,\quad ea=u+\sigma v,\qquad
+ (\sigma,e)\in\{(+,+),(-,+),(-,-)\}.
+\end{equation}
+These choices exhaust the possibilities since $u\ge0$.
+The absolute half-differences of the three weighted coordinates
+are $(d'_1,d'_2,d'_3)=(a,u,v)$. Their signed sum is zero, so
+their maximum $h$ equals half their sum. Therefore $h\le c_i$.
+The center of the pair lies in the same section with weights
+$w_r-d'_r$, total weight $L-2h$ and $c_i$ replaced by $c_i-h$.
+For $pV_i\ge0$ take $(C'_H,C'_L)=(L-c_i,c_i)$ at the upper
+endpoint and $(c_i,L-c_i)$ at the lower endpoint. For $pV_i<0$
+negate $P$ and interchange the endpoints. With $C'=C'_r$ for
+$r=H,L$, the loss in that extreme coordinate is
+\begin{multline}\label{eq:coordinate}
+ 2\big(\min(w_r,C')-\min(w_r-d'_r,C'-h)\big)-d'_r\\
+ =d'_r+2\big(h-d'_r-(C'-w_r)_+\big)_+ .
+\end{multline}
+The middle ratio multiplies the unchanged observation. Thus the
+sum of the two losses times their respective ratio differences,
+divided by $p$, bounds the distance from the endpoint from below.
+
+Put $\eta=|kx-\epsilon y|/p$, and take $\tau$ so that
+$p\eta=\tau(kx-\epsilon y)$. Formula \eqref{eq:ordered} gives
+\begin{equation}\label{eq:radius}
+ R_j=N(c_j)x+\mu(c_j)\eta .
+\end{equation}
+Table~\ref{tab:orders} gives the coefficients in \eqref{eq:radius}
+for each order, independently of the plant row $i$.
+Ties allow either order. The entries use
+$J_{m,l}(c)=\min\{1,(1-l)/m,(c-l)_+/m\}$.
+
+\begin{table}[htbp]
+\caption{Orders of the ratios in \eqref{eq:ordered}}\label{tab:orders}
+\centering
+$\displaystyle
+\begin{array}{cclcll}
+ \text{order}&\epsilon&\text{condition}&\tau&N(c)&\mu(c)\\ \hline
+ 0&+& y\ge kx &-& J_{p,0}(c)&J_{k,0}(c)\\
+ 1&+& y\le kx &+& J_{p,0}(c)&J_{k,p}(c)\\
+ 2&-& \text{all} &+&J_{p,k}(c)&J_{k,0}(c)
+\end{array}$
+\end{table}
+
+For example, in order 1 the high and low indices are 1 and 3.
+The coefficient of $\eta$ is $(B_1(c)-B_3(c))/k$.
+
+Let $K=0$ when $\sigma=+$ or the order is 0, and otherwise
+put $K=\min\{u,v,(L-c_i-1)_+\}$. For either endpoint we may use
+\begin{equation}\label{eq:shrink}
+ D_0=(v/p)x+(b-2K/k)\eta .
+\end{equation}
+In order 2 we may also use
+\begin{equation}\label{eq:shrinkalt}
+ D_0=((v-2K)/p)x+b\eta .
+\end{equation}
+Indeed in order 0, indices 2 and 3 lose at least $u,v$,
+respectively. For orders 1 and 2, index 1 is high.
+When $\sigma=+$ it loses at least $a=u+v$. When $\sigma=-$
+we have $h-a=\min(u,v)$, so \eqref{eq:coordinate} gives loss
+at least $a+2(h-a-K)=u+v-2K$.
+Using loss at least $v$ for index 3 in order 1 proves
+\eqref{eq:shrink}. In order 2 the low index 2 loses at least $u$.
+This gives \eqref{eq:shrinkalt}, hence also \eqref{eq:shrink}
+since $\eta\ge kx/p$.
+
+
+\subsection{Four domains for the polynomial inequalities}
+We give the finite verification of \eqref{eq:target}. The
+calculation uses linear inequalities for many of the constraints,
+retaining two nonlinear identities in the estimates. Throughout
+we take
+\begin{equation}\label{eq:base}
+ 0<p,k\le1,\quad 0\le u\le k,\quad 0\le v\le p,\quad
+ 0\le a=e(u+\sigma v)\le1 .
+\end{equation}
+The response variables $x,y$ range from zero to $X_*,Y_*$
+respectively. The upper endpoint for the coordinate of row $i$
+is $L-2h$, the other is $L$. We impose the following additional
+conditions.
+\begin{enumerate}
+\item For \eqref{eq:capx} we take $\nu=1$, $p\le1/2$,
+$k+p\ge1$, $0\le q\le1/2$. We cap both upper endpoints by
+$L-2p$, splitting at $h=p$.
+\item For \eqref{eq:sum} we take $\nu=1$ and $p/2\le q\le1/2$.
+Here $p\ge q$ in the actual problem. From
+\[
+ 2L-2h\ge x+y>2p+2p/q\ge2p+2
+\]
+we obtain $p/2\le q$, $k\ge h$, $1+k-h\ge2p$.
+We impose the latter two inequalities in \eqref{eq:base}
+and raise the lower endpoints of $x,y$ to
+$2+2p-Y_*,2+2p-X_*$, respectively.
+\item For $\mx Z\ge D$ and $E_i=B_i(Z,V)$ we take $\nu=1$ and
+$p\le q\le1/2$.
+\item For $\mx Z\ge D$ and $R_i>T$ we take $\nu=2$ and
+$p\le q\le1/2$. We will also use the restriction $R_i>T$.
+\end{enumerate}
+
+In domain 4, for $\sigma=+$ and order 0 of Table~\ref{tab:orders},
+$R_i\le x+(y-kx)/p$ gives
+\[
+ 2p/q<p(R_i-2)\le1+(k-p)(1-x).
+\]
+If $k\le p$ the upper bound is at most
+$1+(p-k)(k+p)\le5/4$. Otherwise it is at most $1+k-p\le2-p$,
+so $p\le2/5$. For $w=k-p$ we use the bounds in Table~\ref{tab:split}.
+
+\begin{table}[htbp]
+\caption{Domain 4 with $\sigma=+$ and order 0}\label{tab:split}
+\centering
+$\displaystyle
+\begin{array}{c|cc}
+ &\text{upper bound on }p&\text{lower bound on }q\\ \hline
+ w\ge3/4&1/4&p\\
+ 1/2\le w\le3/4&2/5&8p/7\\
+ 1/4\le w\le1/2&3/8&4p/3\\
+ w\le1/4&5/16&8p/5
+\end{array}$
+\end{table}
+
+To express \eqref{eq:target} as a polynomial we keep $s$ as
+a variable with $|s|\le q$. By \eqref{eq:rowsigns},
+\begin{equation}\label{eq:transfer}
+ A_1=pa\eta=e\tau(kps-\sigma v\epsilon y),\qquad
+ A_2=pb\eta=\tau(ps-\sigma v x),\qquad
+ ps=eax-\epsilon b y .
+\end{equation}
+For $n_j=2pN(c_j)$, $l_j=2k\mu(c_j)$ we use
+\begin{align}
+ 2kp(aR_1+bR_2)&=(ka n_1+u n_2)x+l_1A_1+l_2A_2,\notag\\
+ 2kp\alpha D_0&=2k\alpha(v-d_x)x+2(u-d_\eta)A_i ,
+ \label{eq:replace}
+\end{align}
+where $(d_x,d_\eta)=(0,2K)$ for \eqref{eq:shrink} and
+$(2K,0)$ for \eqref{eq:shrinkalt}. Here $k\alpha$ equals $ka$ or $u$ according to $i$. Let $F_0$ be the left side of \eqref{eq:target}
+multiplied by $2kp$ with the substitutions
+\eqref{eq:transfer}--\eqref{eq:replace}. We verify
+\begin{equation}\label{eq:polycert}
+ F_0+\lambda_0 G_0+\lambda_1 G_1\ge0,\qquad
+ G_0=2p(ekax-\epsilon u y-kps),
+ \qquad \lambda_0\in\R,\quad\lambda_1\ge0 .
+\end{equation}
+Since $G_0=0$, it suffices to use any $G_1$ nonpositive
+at the data in question. First try $G_1=0$. Domain 2 also
+allows, in order,
+\[
+ 2+2p-x-y,\qquad J=2p-q(x+y-2p),\qquad kpJ .
+\]
+In domain 4, outside the case in Table~\ref{tab:split}, we also allow
+\begin{equation}\label{eq:wide}
+ 2kp^2 b(2+4/p-2q/p^2-R_i),\qquad 2kpb(6-R_i).
+\end{equation}
+Indeed $T=2+2/q\ge6$ and $1/q\ge2/p-q/p^2$.
+For \eqref{eq:wide} use $2kpbR_i=u n_i x+l_iA_2$.
+The two expressions are then polynomials on each piece.
+
+\subsection{Interpolation and verification}\label{sec:interpolate}
+For each orientation in \eqref{eq:rowsigns}, order in
+Table~\ref{tab:orders} and choice of $i$, the polynomials
+in \eqref{eq:polycert} are affine in $q,s$ on each sign of $s$.
+For $q$ use the two endpoints specified for the domain, using
+Table~\ref{tab:split} when applicable. For $s$
+use $0,q,-q$, retaining only the permitted signs. In order 0 with
+$\sigma=-$ we have $s\le0$, and in order 1 with $\sigma=+$ we
+have $s\ge0$ by \eqref{eq:transfer}. If $e\ne\epsilon$ we use
+$es\ge0$. No ordering restriction between $x$ and $y$ is needed
+in the polynomial tests once these choices have been made.
+
+For orders 1 and 2 we first split the base in \eqref{eq:base}
+at $k+p=1$. For either response variable the breakpoints of
+$n_j,l_j$ in the three orders lie in the following lists,
+respectively,
+\[
+ (L-2k,L-2p),\qquad(L-2p,1-k-p,L-2),\qquad
+ (L-2k,1-k-p,L-2).
+\]
+For the variable of row $i$ when $K$ can be nonzero add
+$2-L,2-L+2\min(u,v)$, using $\min(u,v)=v$ for $e=+$
+and $u$ for $e=-$ in this case.
+Adjoin the endpoints of the response interval. For each possible
+adjacent pair in the interval, impose the linear conditions that
+order the pair and place each remaining breakpoint on one side
+or the other of it. This gives intervals for $x,y$ with affine
+endpoints on polytopes in $(p,k,u,v)$. On each interval,
+$n_j,l_j,2K$ are affine. Ties are covered by closed cells.
+Equivalently these are subdivisions of the full-dimensional
+domains before the ordering restrictions on the responses.
+All boundary values follow by continuity within the closed pieces.
+For instance, in domain 1 with $\sigma=e=-1$ we have $h=v\le p$,
+so the part with $h=p$ is included on the $h\le p$ side.
+
+Triangulate each base polytope as in Section~\ref{sec:clipped}.
+One can form the vertices by successive half-space cuts of the
+unit four-cube, retaining the vertices on the allowed side and
+intersecting the cutting plane with each crossing edge. For the
+edges use pairs of vertices whose common active planes have rank
+three. As a check one may integrate the product of the two response
+interval lengths over the base before and after subdivision. On
+a four-simplex of volume $V_0$ with lengths $f_j,g_j$ at the five
+vertices this integral is
+\[
+ V_0\big((\textstyle\sum_j f_j)(\sum_j g_j)+\sum_j f_jg_j\big)/30 .
+\]
+The sums agree in every domain.
+
+For each base simplex take both $y$ endpoints. The polynomials
+are affine in $y$ and at most quadratic in $x$. Interpolate
+$x=(1-t)x_-+t x_+$, using the coefficients in
+$(1-t)^2,2t(1-t),t^2$. These are the values at the two
+endpoints and the middle coefficient
+$2f(1/2)-(f(0)+f(1))/2$ for a polynomial $f(t)$.
+Each coefficient is of degree at most four in $(p,k,u,v)$.
+As in Section~\ref{sec:clipped}, homogenize to degree four
+and expand in the five homogeneous vertices. A single pair of
+rational multipliers in \eqref{eq:polycert} must give nonnegative
+coefficients for all endpoint choices and all monomials on that
+simplex. The test is a system of linear inequalities in two
+unknowns. For fixed $\lambda_1$ compare the lower and upper
+bounds on $\lambda_0$ and retain inequalities independent of
+$\lambda_0$. The resulting bounds on $\lambda_1$ are linear.
+Take the least feasible nonnegative $\lambda_1$ when one exists.
+For $\lambda_0$ use the largest lower bound if present, otherwise
+the smallest upper bound, or zero if neither exists. We substitute
+both multipliers back into every coefficient and check all signs
+after clearing the positive denominators. This proves
+\eqref{eq:polycert} on the whole piece.
+
+
+We try \eqref{eq:shrink} first and also \eqref{eq:shrinkalt}
+in order 2 when $\sigma=-$. For each loss we try $G_1=0$
+before the other choices of $G_1$ allowed in that domain.
+Different simplices may require different losses or multipliers.
+If all tests fail, we bisect a base edge and test both children.
+In domains 2--4 we take the longest edge as in
+Section~\ref{sec:clipped}.
+
+In domain 1 the only choice is $G_1=0$. We choose an edge using
+the first conflict between coefficients in the last test.
+For reproducibility, scan coefficients in the order
+of the $y$ endpoints, the two endpoint coefficients in $x$
+followed by the middle one, the signs $0,+,-$ of $s$ as
+permitted, then the $q$ endpoints. Within each polynomial use
+lexicographic order on exponents starting from the last vertex.
+Retain the first occurrence of each tight bound. When the current
+lower bound exceeds the upper bound, subtract the exponent vector
+giving the upper bound from that giving the lower one. Bisect
+the edge joining a maximum and a minimum of the difference.
+For each extremum choose the least vertex index attaining it,
+counting from the first vertex, even though the monomial scan
+starts comparison at the last. For identical exponent vectors
+or a negative constant constraint take the first two vertices
+with positive exponents in increasing index order, reverting
+to the longest edge if there is only one.
+
+Summing over $i$, $(\sigma,e)$ and the three orders gives the
+following counts. The last column records the number of terminal
+simplices on which the second multiplier is positive.
+\[
+\begin{array}{c|rrrr}
+ \text{domain}&\text{initial}&\text{terminal}&
+       \text{max. depth}&\lambda_1>0\\ \hline
+ 1&894&910&3&0\\
+ 2&462&547&7&35\\
+ 3&1710&1854&7&0\\
+ 4&2394&2533&6&63
+\end{array}
+\]
+All terminal simplices pass. This proves \eqref{eq:target} for
+$k>0$.
+
+\subsection{A zero regressor coordinate}
+Only domains 3 and 4 can have $k=0$. Here the second coefficient
+in each row is free. The exact radius and a lower
+bound on the loss are
+\[
+ R_j=x\min(1,c_j/p)+y/p,\qquad
+ D_0=|dZ|x+by/p .
+\]
+Indeed the interval of the first coefficient is
+$[-1,1]\cap[pV_j-p,pV_j+p]$. Passing to a pair center moves
+both ends in by $a=p|dZ|$ in row $i$. We justify
+\eqref{eq:target} with these formulas by a limit of the proven
+inequalities. Keep $p,q$ fixed and let $k$ decrease to zero
+from above, multiplying both $d$ and $V$ by $1-\sqrt{k}$.
+Then $|dZ|\le1$, $|s|\le q$ and the response bounds hold for
+small $k$ since the changes due to the new regressor coordinate
+are $O(k)$. In \eqref{eq:radius}, $c_j\ge k$ for small $k$.
+If $y>0$ the order is 0 or 2 and $\mu(c_j)=1$.
+If $y=0$ then $\eta\to0$. In both cases the radii converge to
+the indicated values, so a strict $R_i>T$ persists. Either
+loss used in the polynomial tests is at most $(v/p)x+b\eta$.
+Replacing it by this upper bound only increases the left side
+of \eqref{eq:target}, and the new expression converges to the
+one required. This proves Lemma~\ref{lem:sections}.
+

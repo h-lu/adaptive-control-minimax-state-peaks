@@ -1,0 +1,27 @@
+\begin{abstract}
+We study fully actuated discrete-time linear systems from rest.
+The unknown matrix is fixed, with entries bounded in modulus by
+$\Delta$. Disturbances have maximum norm at most one. We minimize
+the worst all-time peak of the state in maximum norm over deterministic
+causal feedback laws based on state histories. In the plane we prove
+that the value is $1+2\Delta+2\Delta^2$ for every $\Delta\ge0$.
+Three transitions suffice for the lower bound. Our controller
+attains it for all time using a bounded number of real variables.
+The proof uses computer-assisted exact finite coverings. We characterize
+the optimal first actions and determine when centering the coefficient
+intervals is optimal. Centering each prediction interval gives the
+exact peak $1+2\Delta+3\Delta^2$. In every fixed dimension $n$ this
+rule matches the minimax growth order $\Delta^n$ as $\Delta\to\infty$.
+A horizon depending only on $n$ determines the minimax leading
+coefficient, a real algebraic number equal to eight in dimension
+three.
+\end{abstract}
+\maketitle
+\input{introduction}
+\input{three-steps}
+\input{prediction}
+\input{coefficient}
+\input{switch}
+\input{minors}
+\input{horizon}
+\input{leading}

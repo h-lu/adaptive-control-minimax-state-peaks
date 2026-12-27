@@ -1,0 +1,3 @@
+Mixed small: all signs, forced splits, duplicate rejection, worker error passed.
+Terminal low and departure: signed handoffs, depth, overflow and parser checks passed.
+Bounded scheduler tests passed.

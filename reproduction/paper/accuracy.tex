@@ -1,0 +1,107 @@
+\section{Finite approximations at arbitrary uncertainty radii}
+\label{sec:accuracy}
+
+Theorem~\ref{thm:selector} gives an optimal action by an infinite
+intersection. For a quantitative approximation we can truncate
+the history or discretize the states and actions. Both arguments
+use slack in the disturbance bound and preserve a single fixed
+matrix.
+
+\subsection{Reusing a finite history}
+To prove \eqref{eq:modulus} we scale down the true state. The resulting
+disturbance margin absorbs the mismatch when we return to a nearby
+state in the finite policy.
+
+\begin{proposition}\label{prop:stack}
+For integers $m\ge1$ and $T\ge m^n$,
+\[
+ V_T^{-1}-2nD/m\le\gamma_n(D)^{-1}\le V_T^{-1}.
+\]
+\end{proposition}
+\begin{proof}
+Let $L=V_T$ and $\epsilon=2nD L/m$. The upper bound follows from
+restriction to $T$ steps, and if $\epsilon\ge1$ the lower bound is
+immediate. Otherwise partition $[-L,L]^n$ into $m^n$ equal cells
+with fixed boundary conventions. Work with scaled states
+$\xi_t=(1-\epsilon)x_t$. Keep a finite history for an optimal
+$T$-step policy, starting with zero. Its entries occupy distinct
+cells. At each step take the action $a$ of this policy at the
+retained history, and use $u_t=a/(1-\epsilon)$ on the true system.
+
+Let $v$ be the last retained state. Our rule ensures that it is
+in the same cell as $\xi_t$, so
+\[
+ \xi_{t+1}=Av+a+(1-\epsilon)w_t+A(\xi_t-v),
+ \qquad \mx{A(\xi_t-v)}\le 2nD L/m.
+\]
+This is a valid extension with the very same $A$. The retained
+history has at most $m^n$ states, so the action is available and
+$\mx{\xi_{t+1}}\le L$. If its cell is new, append $\xi_{t+1}$.
+Otherwise truncate the history at the previous entry in that cell,
+keeping that entry. Every retained prefix is still feasible, proving
+the induction. Hence $\gamma_n(D)\le L/(1-\epsilon)$.
+\end{proof}
+
+\subsection{A lattice game and its finite truncation}
+We discretize the states and actions and retain the full box
+$[-D,D]^{n\times n}$ of real matrices. On any feasible finite
+history, a matrix in the final posterior explains every lattice
+observation on that history.
+
+\begin{theorem}\label{thm:grid}
+Let $D\ge0$, $h>0$, $r=1+(1+nD)h/2$ and $c=r+h/2$. Consider the game
+with states and actions in $h\mathbb Z^n$, the same prior, and
+disturbance bound $r$. Thus an observed lattice successor is
+allowed precisely when it leaves a nonempty posterior with slab
+half-width $r$. Its all-time value $W_h$ satisfies
+\begin{equation}\label{eq:grid}
+ W_h/c\le\gamma_n(D)\le W_h+h/2 .
+\end{equation}
+For rational $D,h$ a finite algorithm using rational operations
+computes $W_h$ and an attaining lattice policy.
+\end{theorem}
+\begin{proof}
+The continuous game with disturbance bound $c$ has value
+$c\gamma_n(D)$ by scaling. On lattice histories round the actions
+of its optimal controller to the nearest lattice points, keeping
+the continuous controller's own actions for its internal history.
+Any lattice transition with disturbance bound $r$ then gives a
+valid continuous transition, since the action discrepancy is at
+most $h/2$. This proves $W_h\le c\gamma_n(D)$.
+
+Conversely apply a lattice controller to the nearest lattice states
+$\widehat x_t$ of a continuous trajectory. Then
+\[
+ \widehat x_{t+1}=A\widehat x_t+u_t+
+   w_t+(\widehat x_{t+1}-x_{t+1})+A(x_t-\widehat x_t).
+\]
+The last three terms together have norm at most $r$ and the actual
+peak exceeds the lattice bound by at most $h/2$.
+
+For finiteness, choose $B$ to be the first multiple of $h$ at least
+$c\poly_n(D)$. The preceding comparison gives a winning policy at
+cap $B$. Inside this box discard actions of norm above
+$(1+nD)B+r$, since they necessarily leave the box, and a lattice
+successor always exists by rounding for any feasible matrix.
+For the remaining actions only finitely many lattice successors
+are possible, including those outside the box, which count as
+failures. Hence only finitely many different slabs can occur, and
+the possible row sets are intersections of subsets of this finite
+list with the prior. For any candidate cap at most $B$, start
+with all information states inside it. Repeatedly remove every
+state for which each allowed action has some feasible successor
+outside the remaining set. The procedure stops on a finite set.
+At every surviving state one action keeps all successors in
+the surviving set. At each removed state the adversary can force
+a violation in finitely many steps, by induction on removal time.
+The posterior sets along that play are nested, so one plant
+realizes the whole violation.
+When $D,h$ are rational, all feasibility tests use rational linear
+inequalities. Trying the multiples of $h$ up to $B$ gives the
+least winning cap and an attaining policy.
+\end{proof}
+
+Since $W_h/c\le\poly_n(D)$, the interval in \eqref{eq:grid} has
+length at most $h/2+(c-1)\poly_n(D)$. Thus the two finite
+constructions quantify the approximation error even where a closed
+formula for $\gamma_n(D)$ is unavailable.

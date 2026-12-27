@@ -1,0 +1,13 @@
+E.8, E.9, E.11, E.13, E.17  19031 surviving triples in centered intervals
+E.14, E.18, E.19  6561 vector quadruples, signed tests (5832, 5832, 5184)
+E.15-E.17  unequal row selection at D=3/2, radii (6,0), retained (23/9,0)
+  u3=(31/6,-6) u4=(4499/6912,-53/16) x4=(-29/24,-1) y=(295/216,0)
+  Two fixed plants, eight direction choices, W_2(V)=W_2(X)=0, h_2(V)=6, h_2(X)=5/36
+Section E.4 step (4)  289 numerator pairs for directed half-term rounding
+D.2  10344 endpoint losses by separate section vertex enumeration
+B.4  both active bounds coincide, cleared excess is twice the threshold cubic
+C.1  4374 substitutions at theta = -1 for the algebraic identity
+F.3, F.4  425 normalized completions and 125 clipping tests
+G, steps 2 and 3  remaining allocation products for 1 to 64 directions
+Section 7.2  zero-prefix example at D = 2, 5/2, 128
+Local formula checks only. No certificate traversal.

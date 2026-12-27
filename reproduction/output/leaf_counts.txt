@@ -1,0 +1,17 @@
+Rational leaves grouped by the first successful test in boxes.py
+high leaves 1772296, maximum depth 63
+  Empty 28234 = old(2937) + state(25247) + empty(50)
+  Proved 1743761 = large(4817) + small(19) + direct(1229874) + signed(509051)
+  Local 301 = local(301)
+  Correction 0 = none
+low_small leaves 574288, maximum depth 80
+  Empty 74740 = domain(74740)
+  Proved 496190 = sum(6505) + slope(200047) + kink(7988) + slab(215738) + crossing(65912)
+  Local 3358 = local(3358)
+  Correction 0 = none
+low_extended leaves 340223, maximum depth 50
+  Empty 38048 = domain(38048)
+  Proved 264146 = sum(16253) + slope(115986) + kink(38723) + slab(81226) + crossing(11958)
+  Local 0 = none
+  Correction 38029 = correction(38029)
+All 12 printed entries agree. Total 2686807. No tree traversal.

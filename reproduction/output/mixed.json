@@ -1,0 +1,151 @@
+{
+  "nodes_per_job": 32768,
+  "roots": [
+    {
+      "cumulative_depth": 88,
+      "depth": 88,
+      "domain": "short",
+      "jobs": 11167,
+      "leaves": 29314137,
+      "signs": [
+        1,
+        1
+      ],
+      "splits": 29314136
+    },
+    {
+      "cumulative_depth": 88,
+      "depth": 41,
+      "domain": "short",
+      "jobs": 404,
+      "leaves": 1118349,
+      "signs": [
+        1,
+        -1
+      ],
+      "splits": 1118348
+    },
+    {
+      "cumulative_depth": 88,
+      "depth": 43,
+      "domain": "short",
+      "jobs": 358,
+      "leaves": 914602,
+      "signs": [
+        -1,
+        1
+      ],
+      "splits": 914601
+    },
+    {
+      "cumulative_depth": 88,
+      "depth": 33,
+      "domain": "short",
+      "jobs": 1,
+      "leaves": 12679,
+      "signs": [
+        -1,
+        -1
+      ],
+      "splits": 12678
+    },
+    {
+      "cumulative_depth": 45,
+      "depth": 45,
+      "domain": "wide",
+      "jobs": 1038,
+      "leaves": 2592836,
+      "signs": [
+        1,
+        1
+      ],
+      "splits": 2592835
+    },
+    {
+      "cumulative_depth": 45,
+      "depth": 37,
+      "domain": "wide",
+      "jobs": 138,
+      "leaves": 306740,
+      "signs": [
+        1,
+        -1
+      ],
+      "splits": 306739
+    },
+    {
+      "cumulative_depth": 45,
+      "depth": 39,
+      "domain": "wide",
+      "jobs": 80,
+      "leaves": 267113,
+      "signs": [
+        -1,
+        1
+      ],
+      "splits": 267112
+    },
+    {
+      "cumulative_depth": 45,
+      "depth": 25,
+      "domain": "wide",
+      "jobs": 1,
+      "leaves": 3551,
+      "signs": [
+        -1,
+        -1
+      ],
+      "splits": 3550
+    },
+    {
+      "cumulative_depth": 9,
+      "depth": 9,
+      "domain": "small",
+      "jobs": 1,
+      "leaves": 47,
+      "signs": [
+        1,
+        1
+      ],
+      "splits": 46
+    },
+    {
+      "cumulative_depth": 9,
+      "depth": 6,
+      "domain": "small",
+      "jobs": 1,
+      "leaves": 20,
+      "signs": [
+        1,
+        -1
+      ],
+      "splits": 19
+    },
+    {
+      "cumulative_depth": 11,
+      "depth": 11,
+      "domain": "small",
+      "jobs": 1,
+      "leaves": 85,
+      "signs": [
+        -1,
+        1
+      ],
+      "splits": 84
+    },
+    {
+      "cumulative_depth": 11,
+      "depth": 4,
+      "domain": "small",
+      "jobs": 1,
+      "leaves": 10,
+      "signs": [
+        -1,
+        -1
+      ],
+      "splits": 9
+    }
+  ],
+  "serial_segment_sha256": "01fc29b2cf31e7cabcb44675fdf5860b2b13ceced82bcfcd98852ec89e44904b",
+  "stage": "mixed"
+}

@@ -1,0 +1,11 @@
+Correction: 24 signed paths, at times 2, 3, 6. One component per path.
+Untransformed path: x_3=(129/32,-1), u_{3,1}=15/16, fourth norm 813/128.
+Positive epsilon gives three vertices, zero gives four. Three exact fourth-state tests.
+Waiting: four zero histories. The scalar gains include -3/4 and 3/4.
+Value versus prefix at D=64: 1+D P > (1+32/D)P.
+Switch example: retained, divided and empty data give [0,2], [-1/2,5/2], [-64,64].
+Completion: the projected shift identity holds for both new images in a 32D example.
+B.2: both loop guards, strict N test, two-pass refresh and zero divisors.
+B.5: all 8 zero patterns. m=0,n=2,t=4 gives 65/48, not a truncated 143/144.
+B.5: D=5/4 path closes by correction at depth 33, J'=344369/81920.
+D.4: 70 degree-four vectors, 4900 ordered conflicts, 70 singletons and a longest-edge tie.

@@ -1,0 +1,201 @@
+\section{A Gaussian estimate for fixed matrix completions}
+\label{sec:dimension}
+
+We prove Proposition~\ref{prop:gauss}. The component of $x_s$
+orthogonal to the earlier states is the part on which we can
+still prescribe a new matrix image. Within a group of consecutive
+steps we keep track of the set of possible completions by its
+Gaussian measure. Ratios of successive measures then telescope.
+
+\subsection{Gaussian measure on a matrix subspace}
+The lower bound will use standard Gaussian measure in orthonormal
+coordinates on each subspace, including unit mass at zero in
+dimension zero. We need to estimate the cost of an entry bound and
+of prescribing the image of a new direction. The estimates will
+serve only to choose deterministic matrix entries.
+
+\begin{lemma}\label{lem:mass}
+For an $m$-dimensional linear subspace $U\subset\R^N$, the standard
+Gaussian measure in $U$ assigns mass at least $e^{-m/17}$ to
+$U\cap[-2,2]^N$.
+\end{lemma}
+\begin{proof}
+The $i$th ambient coordinate has variance $p_i$, the corresponding
+diagonal entry of the orthogonal projection onto $U$.
+Thus $0\le p_i\le1$ and $\sum_i p_i=m$. For $p_i>0$, put
+$t=2/\sqrt{p_i}$. The probability of violating the $i$th slab
+is bounded by
+\[
+ \sqrt{2/\pi}\,e^{-t^2/2}/t\le p_i/18 .
+\]
+To see this, integrate the Gaussian tail with the factor $s/t\ge1$
+for $s\ge t$, and use the decrease of $t e^{-t^2/2}$ on
+$[2,\infty)$ and $e^{-2}/\sqrt{2\pi}<1/18$.
+The slab therefore has probability at least
+$1-p_i/18\ge e^{-p_i/17}$, also for $p_i=0$.
+
+For any preceding collection of slabs, condition on the $i$th
+coordinate with $p_i>0$. In orthonormal coordinates adapted to
+this linear functional, the conditional probability of the preceding
+slabs is even by symmetry and log-concave by Pr\'ekopa's marginal
+theorem \cite[Theorem~6]{Prekopa}. This theorem says that integration
+in a subset of the variables preserves log-concavity for a nonnegative
+log-concave integrand. Here the integrand is a Gaussian density in
+the remaining variables times the indicator of a convex set.
+The conditional probability is therefore nonincreasing in the
+absolute coordinate. Its covariance with the indicator of the
+new slab is nonnegative, since for two nonincreasing functions
+$g,h$ and independent copies $X,X'$ the product
+$(g(X)-g(X'))(h(X)-h(X'))$ is nonnegative. Multiplication of
+the individual bounds proves the lemma.
+\end{proof}
+
+Our second estimate lets us choose a large projected image while
+retaining enough Gaussian measure for the remaining choices.
+
+\begin{lemma}\label{lem:slice}
+Let $F\subset U\oplus W$ be compact with positive standard Gaussian
+measure $V$, where $U,W$ are Euclidean spaces. Write $f(q)$ for
+the Gaussian measure in $W$ of the section at $q\in U$.
+Let $P$ be an orthogonal projection of rank $l$ on $U$, $b\in U$,
+and $p$ a positive even integer with $p\le l-2$. There is $q$
+with $f(q)>0$ and
+\begin{equation}\label{eq:slice}
+ \eu{P(q+b)}\ge\sqrt{l/e}\,(V/f(q))^{1/p}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $g$ be standard Gaussian in $U$. The probability that
+$\eu{P(g+b)}$ is below any given radius is maximal at $P b=0$.
+Indeed in the range of $P$ choose one axis along the shift and
+condition on the other coordinates. The one-dimensional Gaussian
+mass of an interval of fixed length is largest when centered at zero.
+Consequently, for $j=p/2$,
+\[
+ \mathbb E\,\eu{P(g+b)}^{-p}\le
+ \mathbb E\,\eu{Pg}^{-p}
+ =\prod_{i=1}^j (l-2i)^{-1}\le(e/l)^j .
+\]
+The equality follows by $j$ integrations by parts in the radial
+integrals with weight $r^{l-1}e^{-r^2/2}$. For the final inequality,
+$l\ge2(j+1)$ gives
+\[
+ \prod_{i=1}^j(1-2i/l)\ge j!/(j+1)^j\ge e^{-j}
+\]
+by $\log(j!)\ge j\log j-j+1$ and $j\log(1+1/j)\le1$.
+Now $V=\mathbb E f(g)$ is at most the maximum of
+$f(q)\eu{P(q+b)}^p$ times the negative moment. The maximum exists
+by compactness and upper semicontinuity of $f$ (integrate the
+bounded indicators of the sections). This proves \eqref{eq:slice}.
+\end{proof}
+
+\subsection{Successively prescribing orthogonal directions}
+We use a sequence of matrix increments. Restricting both their
+domain of action and their range to the remaining subspace will
+keep the dimension in Lemma~\ref{lem:mass} small.
+
+\begin{proof}[Proof of Proposition~\ref{prop:gauss}]
+For $D=0$ the result follows from $V_1=1$.
+Suppose $D>0$ and fix the controller. Choose $w_0$ so
+$\eu{x_1}\ge\sqrt n$. Set $S_s=\spanof(x_1,\ldots,x_s)$,
+$S_0=\{0\}$, and let $P_s$ be orthogonal projection onto $S_s^\perp$.
+Write $r_s=\eu{P_{s-1}x_s}$ and $v_s=P_{s-1}x_s/r_s$.
+We keep these residuals positive through $s=n$. We first
+analyze a group of steps, then bound its cost and sum the losses
+over the groups and the remaining directions.
+
+\noindent\textbf{Step 1. A group of transitions.}
+At the start of a group, say at $s=t$, let $U=S_{t-1}^\perp$
+and $m=\dim U\ge16$. Put $h=\lceil m/2\rceil$, $k=m-h$ and
+let $p$ be the largest even integer at most $k-2$.
+Allocate the matrix increment
+\[
+ (hD/(2n))B,\qquad B=P_{t-1}B P_{t-1},\quad |B_{ij}|\le2
+\]
+to steps $t,\ldots,t+h-1$. The allowable $B$ form a compact set
+in the $m^2$-dimensional space of operators on $U$ with its
+Frobenius inner product. Its Gaussian mass is at least
+$e^{-m^2/17}$ by Lemma~\ref{lem:mass} in the ambient matrix space.
+
+At step $s$ we have already specified the action of $B$ on
+$v_t,\ldots,v_{s-1}$. The remaining choices form a compact set
+of operators from $S_{s-1}^\perp$ to $U$ of positive Gaussian
+measure $V_s$. Decomposition along $v_s$ identifies this space
+isometrically with the orthogonal sum of a copy of $U$, for the
+image $q=Bv_s$, and the space of operators from $S_s^\perp$ to $U$.
+Let $A_{<t}$ be the sum of the completed matrix increments from
+earlier groups, zero for the first group, and put $\lambda=hD/(2n)$.
+The vector $x_s-r_sv_s$ lies in $S_{s-1}$, where $B$ is known
+since it vanishes on $S_{t-1}$. Thus the vector
+\[
+ b=\frac{P_{t-1}\big(A_{<t}x_s+u_s+
+                   \lambda B(x_s-r_sv_s)\big)}{\lambda r_s}
+   \in U
+\]
+is fixed before choosing $q$. With $w_s=0$ and $P_sP_{t-1}=P_s$,
+\[
+ P_s x_{s+1}
+ =P_s\big(A_{<t}x_s+u_s+\lambda Bx_s\big)
+ =\lambda r_s P_s(q+b).
+\]
+All future groups vanish on $x_s$. On $U$ the rank of $P_s$
+is $n-s\ge k$.
+By Lemma~\ref{lem:slice} we can choose $q$ with remaining mass
+$V_{s+1}>0$ and
+\[
+ r_{s+1}\ge a_s r_s,\qquad
+ a_s=\frac{hD}{2n}\sqrt{(n-s)/e}
+                    (V_s/V_{s+1})^{1/p}.
+\]
+The choice uses only a Gaussian integral with the history fixed.
+No integration of the controller is involved.
+
+\noindent\textbf{Step 2. Cost of one group.}
+Complete $B$ with any remaining choice at the end of the group.
+The product of mass ratios to the power $1/p$ is at least
+$\exp(-m^2/(17p))$, since $V_{t+h}\le1$.
+Relative to the factors $D\sqrt{n-s}$ the loss is
+\[
+ -\log\prod_{s=t}^{t+h-1}\frac{a_s}{D\sqrt{n-s}}
+ \le h\log(n/h)+h(\log2+1/2)+m^2/(17p).
+\]
+Here $k\ge8$, $k\le h\le k+1$, $p\ge k-3\ge5k/8$ and
+$m^2/(hk)\le4+1/72$. Consequently
+\begin{equation}\label{eq:cost}
+ \log2+1/2 +m^2/(17ph) < 3-2\log2 .
+\end{equation}
+
+\noindent\textbf{Step 3. The last directions.}
+Repeat Step~1 while $m\ge16$. For each of the remaining steps
+$s<n$ use the increment $(D/n)\xi v_s^{\mathsf T}$ with
+$\xi\in\{-1,1\}^n$. Averaging over independent signs shows that
+some choice gives $r_{s+1}\ge(D/n)r_s\sqrt{n-s}$, since the
+mean squared projected length of $\xi$ is $\tr P_s=n-s$ and the
+cross term has mean zero. At $s=n$ allocate $D/n$ times
+$\pm v_n^{\mathsf T}$ to one row and zero to the others. Its sign
+and the last disturbance secure a peak at least $1+(D/n)r_n$.
+Every later increment annihilates all previously used regressors.
+The allocations sum to the available entry bound, so the completed
+matrix gives exactly this history.
+
+For the singleton steps put $a_s=(D/n)\sqrt{n-s}$ for $s<n$
+and $a_n=D/n$ for the final projection. With $m$ directions
+remaining, their share of the entry bound is $mD/n$. Define
+\[
+ L_m=-\log\left(\frac{a_n}{mD/n}
+             \prod_{s=n-m+1}^{n-1}
+                  \frac{a_s}{(mD/n)\sqrt{n-s}}\right)
+\]
+at the beginning of each remaining group or singleton tail.
+We prove $L_m\le3m$. For $1\le m<16$ we have $L_m=m\log m$.
+For a split into $h,k$, changing the reference allocation from
+$mD/n$ to $hD/n$ and $kD/n$ gives, by Step~2 and \eqref{eq:cost},
+\[
+ L_m\le h\log(m/h)+k\log(m/k)+(3-2\log2)h+L_k.
+\]
+The first two terms sum to at most $m\log2$. By induction
+$L_k\le3k$, and $2h\ge m$ gives $L_m\le3m$.
+Thus $\prod_{s=1}^n a_s\ge e^{-3n}D^n\sqrt{(n-1)!}$.
+Finally the product of the initial $\sqrt n$
+and the $\sqrt{n-s}$ factors is $\sqrt{n!}$, proving \eqref{eq:gauss}.
+\end{proof}

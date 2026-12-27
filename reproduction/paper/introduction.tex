@@ -1,0 +1,226 @@
+\section{Introduction}
+
+How much can a controller gain by allowing a larger prediction error
+now in order to keep later states small? For a scalar system with
+bounded disturbances and a fixed unknown coefficient, Ho
+\cite[Definition~1 and Theorem~1]{Ho} proved that centering each
+prediction interval is minimax for the peak state. In dimension
+two we determine the value left open in \cite[\S9]{Ho}. The
+excess peak from centering every prediction equals the square
+of the uncertainty radius. In every fixed dimension we also
+prove the predicted growth orders.
+
+Consider
+\begin{equation}\label{eq:model}
+ x_0=0,\qquad x_{t+1}=Ax_t+u_t+w_t,\qquad
+ |A_{ij}|\le\D,\qquad \mx{w_t}\le1 .
+\end{equation}
+All vectors are in $\R^n$, $n\ge1$, and $\D\ge0$. A single real
+matrix $A$ governs the entire trajectory. The controller observes
+the full state and chooses $u_t=K_t(x_0,\ldots,x_t)$ deterministically,
+without a bound on its magnitude. We study
+\begin{equation}\label{eq:value}
+ \Peak_n(K,\D)=\sup_A\ \sup_{(w_t)_{t\ge0}}\ \sup_{t\ge0}\mx{x_t},
+ \qquad \gamma_n(\D)=\inf_K\Peak_n(K,\D).
+\end{equation}
+Write $V_T=V_T(\D)$ for the minimax peak through $x_T$, inclusive,
+with dimension understood. In this notation the scalar answer is
+$\gamma_1(\D)=1+\D$, also immediate at $\D=0$.
+
+\subsection{Prediction and control in the plane}
+After each transition the controller knows $y_s=x_{s+1}-u_s$.
+At time $t$ the possible values of row $i$ are exactly
+\begin{equation}\label{eq:row}
+ F_{i,t}=\{a\in[-\D,\D]^n: |a x_s-y_{s,i}|\le1\ \ (0\le s<t)\}.
+\end{equation}
+Write $Fv=\{a v:a\in F\}$, and let $\midpt I,\rad I$ denote the
+midpoint and half-length of an interval. One can center a row's
+predictions or its coefficients. These operations agree in the
+scalar problem.
+
+\begin{definition}\label{def:laws}
+The \emph{functional midpoint} $K^{\rm f}$ and the
+\emph{coefficient midpoint} $K^{\rm c}$ choose, respectively,
+\begin{equation}\label{eq:two}
+ u_{t,i}=-\midpt(F_{i,t}x_t),\qquad
+ u_{t,i}=-\sum_{j=1}^n x_{t,j}\midpt(F_{i,t}e_j).
+\end{equation}
+\end{definition}
+
+The first rule minimizes the worst magnitude of each component of
+$x_{t+1}$. The second evaluates the center of the smallest coordinate
+box containing each row set. Our main result compares both rules
+with the unrestricted optimum.
+
+\begin{theorem}\label{thm:plane}
+For $n=2$ and every $\D\ge0$,
+\begin{align}
+ V_3=\gamma_2(\D)&=1+2\D+2\D^2\eqqcolon P(\D),\label{eq:small}\\
+ \Peak_2(K^{\rm f},\D)&=1+2\D+3\D^2.\label{eq:bad}
+\end{align}
+The coefficient midpoint attains $P(\D)$ precisely for
+$0\le\D\le D_\star$, where $D_\star\simeq1.233752$ is the
+positive root of $2d^3-d^2-d-1=0$.
+
+The optimal first actions for $V_3$ and $\gamma_2$ coincide.
+At $\D=0$ only zero is optimal. For $\D>0$ they are
+\begin{equation}\label{eq:initial}
+ \beta e_i,\qquad i\in\{1,2\},\qquad
+ |\beta|\le\min\{2\D,(1-2\D)_+/(3\D)\}.
+\end{equation}
+
+There exists an optimal all-time controller using at most ten
+half-planes per row and a bounded number of additional real
+scalars. For $D_\star<\D\le4/3$ there is an optimal policy
+that uses the coefficient midpoint formula except for a correction
+to one control component at most once along each trajectory.
+The correction time depends on the observed history. All
+subsequent row sets use the actions actually taken in \eqref{eq:row}.
+\end{theorem}
+
+A family of four-step histories explains the gap between
+\eqref{eq:small} and \eqref{eq:bad}. An observation on an
+arbitrarily small $x_1$ cuts one row square in half while
+leaving a whole diagonal feasible. Centering at $x_2$ moves
+$x_3$ in a direction on which the endpoints of that diagonal
+disagree. The norm $\mx{x_4}$ approaches the value in
+\eqref{eq:bad}. For the matching analytic upper bound we reflect predictions twice and
+use a determinant estimate at the third centering action.
+Thus $\Peak_2(K^{\rm f},\D)/P(\D)\to3/2$ as $\D\to\infty$.
+
+To attain \eqref{eq:small} at small radii we track the loss of
+width of each coefficient interval. For $D_\star<\D\le4/3$
+a correction at state $z$ is possible only if $|z_i|\le1.4$
+and $3\le|z_j|\le4$ for distinct $i,j$. This singles out
+coordinate $i$. Two successive states and the coefficient radii
+determine whether to correct it and in which direction.
+
+At larger radii the observed states determine when to start
+centering predictions. At state $V$ consider a row set $F$ and
+a pair $p\pm d$ still feasible after the next observation.
+The estimates use $|pV-\midpt(FV)|$. Keeping only the latest
+observation can reduce this distance even if it widens $FV$.
+At the switch we either use that observation in both rows or
+choose separately in each row between it and the available
+history. A restart in the unit square discards the earlier
+observations. The finite checks on continuous parameter sets are in
+Sections~\apref{sec:highboxes} and \apref{sec:lowboxes} for
+the correction, \apref{sec:clipped} and \apref{sec:positive}
+for a scalar action, and \apref{sec:interpolate} and
+\apref{sec:integer} for the states following a switch.
+
+\subsection{A fixed number of transitions in higher dimensions}
+In \eqref{eq:polynomial} a finite game gives a lower bound on
+the all-time value, and centering predictions from a short history
+gives an upper bound. For $k\ge1$ put
+\[
+ H_k=\max_{M\in[-1,1]^{k\times k}}|\det M|,\qquad H_0=1 .
+\]
+A sign matrix attains the maximum by affinity in each entry. Set
+$c(D)=1+\mathbf 1_{\{D\ge1\}}$ and
+$\poly_n(D)=\sum_{k=0}^n\binom nk H_{k+1}H_k D^k$.
+
+\begin{theorem}\label{thm:fixed}
+For $n\ge2$ and $\D\ge0$,
+\begin{equation}\label{eq:polynomial}
+ 1+n\D^n+c(\D)\D^{n-1}\le V_{n+1}\le \gamma_n(\D)
+ \le \Peak_n(K^{\rm f},\D)\le\poly_n(\D).
+\end{equation}
+The upper bound $\poly_n(\D)$ holds also for functional centering
+using only the last $n$ completed transitions.
+For fixed $n$ the limit
+\begin{equation}\label{eq:fixed}
+ c_n^*=\lim_{\D\to\infty}\frac{\gamma_n(\D)}{\D^n}
+      =\lim_{\D\to\infty}\frac{V_{n(n+1)+3}(\D)}{\D^n}
+      \le \frac{H_{n+1}}2
+\end{equation}
+exists and is real algebraic. In particular
+$c_2^*=2$, $c_3^*=8$ and $16\le c_4^*\le24$.
+\end{theorem}
+
+Thus both $\gamma_n(\D)$ and $\Peak_n(K^{\rm f},\D)$ have
+order $\D^n$ as $\D\to\infty$ for fixed $n$, as conjectured in
+\cite[\S9]{Ho}.
+For \eqref{eq:polynomial} we bound
+a product of determinants, one of states and one of row differences.
+For the sharper upper bound in \eqref{eq:fixed} we first
+predict by linear combinations of observations with coefficients
+bounded according to their age. We switch to functional centering
+when consecutive states span a sufficiently large volume after
+normalization. For large $\D$ a state of maximum norm at least $\D^n$
+can occur only one or two steps after the switch. In the first
+case, taking the sum and difference of two rows in an augmented
+determinant doubles its modulus and gives two feasible rows.
+In the second, a bound uniform over all plants feasible at the
+switch gives the coefficient $H_n\le H_{n+1}/2$.
+
+To prove existence of the limit we compare values. For
+$N=n(n+1)+3$ and all sufficiently large $\D$,
+Theorem~\ref{thm:horizon} gives
+\[
+ 1\le\gamma_n(\D)/V_N(\D)\le 1+4H_{n+1}H_n/\D .
+\]
+We construct the all-time policy from an optimal $N$-step policy
+by switching early, restarting or scaling as needed. The finite
+value is semialgebraic in $\D$, so the comparison transfers its
+limiting coefficient to $\gamma_n$. For such large $\D$ we have
+$\gamma_n=V_N$ if some optimal $N$-step policy satisfies
+$\mx{u_0}\notin(1,1+4H_{n+1}H_n/\D)$.
+Theorem~\ref{thm:joint} treats the case in which $n$ also varies.
+
+\subsection{Related work}
+Ho, Matni and Doyle \cite[preprint, Theorems~V.3--V.4]{HMD}
+analyze passive-aggressive learning and control in the scalar
+case. Ho and Doyle
+\cite[extended version, (16a)--(16b) and Theorems~V.1--V.2]{HD} stabilize unknown
+systems by combining past observations without an entrywise
+prior. Ho \cite[\S9]{Ho} asks for the multivariate peak under
+entrywise uncertainty and singles out the first rule in
+\eqref{eq:two}. Equations~\eqref{eq:small} and \eqref{eq:bad}
+separate its exact performance from the value of the game.
+
+Chen and Hazan \cite[\S4.1 and Appendix~E, Theorem~27]{CH} use coordinate
+excitations for identification and successive orthogonal directions
+for a regret lower bound. Here every excitation enters the peak.
+The lower constructions start at rest and must allow an arbitrary
+first control.
+
+Rantzer \cite{Rantzer} studies an $\ell_2$-gain
+criterion for a finite model set. His single-input problem
+\cite[Fig.~1 and Theorem~2]{Dual} has known $A$, an uncertain
+input vector and a gain bound for an expected quadratic cost.
+In his fully actuated problem \cite[(1)--(3)]{Fully}, the unknown
+matrices satisfy $AA^{\mathsf T}=\alpha^2 I$ and $B=\pm I$.
+The controller may randomize its actions and the criterion is
+the expected sum of $\eu{x_t}^2-\gamma^2\eu{w_t}^2$.
+In \eqref{eq:model} the input matrix is known to be $I$ and $A$
+ranges over a real box. We minimize the worst peak over time
+under pointwise disturbance bounds using deterministic feedback.
+After each feasible history the possible matrices form the product
+of the row polytopes in \eqref{eq:row}.
+
+\noindent\textbf{Organization.}
+Section~\ref{sec:plane} determines $V_3$ and restricts the first
+action. Section~\ref{sec:reflect} proves \eqref{eq:bad} and gives
+a determinant bound used after the controller changes its row sets.
+Sections~\ref{sec:coef} and \ref{sec:continue} construct the
+infinite-horizon continuation in \eqref{eq:small}.
+Section~\ref{sec:minors} uses a common determinant expansion
+for the upper bounds in \eqref{eq:polynomial} and \eqref{eq:joint}.
+The lower bounds use successive row choices, Gaussian estimates
+and groups of coordinates.
+Section~\ref{sec:horizon} reduces the leading coefficient to a
+finite game. Section~\ref{sec:leading} proves the upper bound in
+\eqref{eq:fixed} and obtains the low-dimensional constants.
+Appendices~\apref{sec:parity}--\apref{sec:accuracy} contain the
+longer case analyses, the covering proofs and two quantitative
+finite approximations.
+
+\noindent\textbf{Conventions and notation.}
+We write $D=\D$, $R_t=\max(1,\mx{x_t})$, $r_+=\max(r,0)$
+and $\sgn(0)=1$. States are columns, $a x$ is the evaluation of
+a row, $e_i$ is a coordinate vector and $\one$ has all entries
+one. We identify a row with its vector of coefficients. Vector norms
+$\|\cdot\|_p$ have their usual meanings.
+Empty products and determinants equal one. Logarithms are natural.
+Ties in choices over compact sets may be settled lexicographically.

@@ -1,0 +1,4 @@
+article.pdf  37 A4 pages, 21 embedded fonts, 362 internal links, 29 companion links, 9 HTTPS annotations.
+supplement.pdf  44 A4 pages, 21 embedded fonts, 283 internal links, 103 companion links, 1 HTTPS annotations.
+complete.pdf  80 A4 pages, 23 embedded fonts, 756 internal links, 0 companion links, 9 HTTPS annotations.
+All named destinations resolve. All 230 indexed labels agree with the printed page index in both editions. Citation keys and HTTPS addresses match the bibliography.

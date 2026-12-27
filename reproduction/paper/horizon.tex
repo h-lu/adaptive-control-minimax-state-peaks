@@ -1,0 +1,290 @@
+\section{A finite game for the leading coefficient}\label{sec:horizon}
+
+For a fixed dimension the bounds in \eqref{eq:polynomial} do not
+yet imply that $\gamma_n(D)/D^n$ has a limit. We compare
+$\gamma_n(D)$ to the value for $n(n+1)+3$ transitions. Our
+all-time controller can leave the finite policy before its
+horizon. It switches permanently once the current prediction
+uncertainty is small and an earlier state is large enough to use
+\eqref{eq:reduced} in every later window.
+
+\subsection{Attainment and the information state}\label{sec:value}
+We first justify the use of an optimal finite policy and describe
+the corresponding all-time choice. Let $F=\prod_i F_i$ be a
+product of nonempty compact convex row sets inside the prior,
+and let $x$ be the observed state. The information state is
+$(F,x)$. For the next observation $y$ put
+\[
+ Y(F,x)=\prod_i(F_i x+[-1,1]),\qquad
+ F(y,x)=\prod_i\{a\in F_i:|a x-y_i|\le1\}.
+\]
+The controller chooses $u$ before observing $y\in Y(F,x)$.
+The successor is $(F(y,x),u+y)$. For a finite history from rest
+with the full prior, choose one row per final set in \eqref{eq:row}.
+For an infinite history use the nested intersections as in
+Section~\ref{sec:plane}. In either case the resulting matrix $A$
+and $w_s=y_s-Ax_s$ realize the history. Define
+\begin{align}
+ \vseq_0(F,x)&=\mx x,\notag\\
+ \vseq_{k+1}(F,x)&=\max\left\{\mx x,\
+  \min_{u\in\R^n}\ \max_{y\in Y(F,x)}
+        \vseq_k(F(y,x),u+y)\right\}.\label{eq:bellman}
+\end{align}
+The posterior $F(y,x)$ can be discontinuous even along feasible
+histories, as in Section~\ref{sec:fourth}. To prove continuity of
+the finite values we can vary the observation in the inner maximum
+when a slab is tangent to a row set.
+
+\begin{theorem}\label{thm:selector}
+The extrema in \eqref{eq:bellman} are attained. The $k$-transition
+values $\vseq_k$ are continuous in $x$ and in the row sets with
+their Hausdorff metric. They increase to the finite all-time value
+$\vseq_\infty$ from $(F,x)$. For $L\ge\vseq_\infty(F,x)$ the
+actions admitting a continuation with peak at most $L$ form the
+nonempty compact set
+\begin{equation}\label{eq:choices}
+ \bigcap_{k\ge0}
+ \left\{u:\ \max_{y\in Y(F,x)}\vseq_k(F(y,x),u+y)\le L\right\}.
+\end{equation}
+Taking its lexicographically least action at
+$L=\vseq_\infty(F,x)$ gives stationary optimal feedback in
+the information state.
+\end{theorem}
+
+\begin{proof}
+The finite values are monotone in $k$ and in each row set under
+inclusion, by inclusion of possible plays. We justify the recursion
+by induction, starting with $\vseq_0$. Suppose $\vseq_k$ is
+continuous and consider the inner maximum in \eqref{eq:bellman}
+as a function of $(F,x,u)$.
+
+\noindent\textbf{Upper limit.}
+Along a convergent sequence of arguments the observations are
+locally bounded. We can take a subsequence on which the observations
+and all posterior row sets converge. Indeed, nonempty compact
+subsets of a compact box form a compact space for the Hausdorff
+metric, as follows by taking uniformly convergent subsequences of
+their distance functions. The limiting sets are convex and lie
+inside the limiting observation's posterior by closedness of the
+slab inequalities. By continuity and monotonicity of $\vseq_k$
+the limiting cost is at most the cost at that posterior. This
+gives both attainment and upper semicontinuity.
+
+\noindent\textbf{Lower limit.}
+Fix $y\in Y(F,x)$ and suppose $F^{(j)}\to F$, $x^{(j)}\to x$.
+We choose $y^{(j)}\to y$ so the posteriors converge, row by row.
+If $|a_0x-y_i|<1$ for some $a_0\in F_i$, keep $y_i$ fixed.
+Mixing every point of the limiting posterior with $a_0$ by the
+same small positive weight gives uniform slack. Approximation
+in $F_i^{(j)}$ preserves the slab inequality for large $j$, and
+the weight can be arbitrarily small. Otherwise convexity implies
+that all posterior evaluations equal $y_i+\sigma$ for the same
+$\sigma\in\{1,-1\}$. Use $y_i^{(j)}=y_i+\sigma\epsilon_j$ where
+$\epsilon_j\downarrow0$ dominates the evaluation error from
+nearest-point approximation and replacement of $x$ by $x^{(j)}$.
+Every such approximant then satisfies the new slab inequality
+for large $j$. In both cases the reverse inclusion in the limit
+follows from closedness. Thus the inner maximum is continuous.
+
+\noindent\textbf{Optimal actions.}
+The cost at $u=0$ is locally bounded and the cost at $u$ is
+at least $\mx u-\mx y$ for every attainable $y$. We can therefore
+minimize locally over a fixed compact ball. This proves attainment
+and continuity at the next horizon. Backward induction gives the
+game values, in particular $V_k$ at rest with the full prior.
+
+For finiteness put $b=\max(1,\mx x)$. Treat $x/b$ as a first
+disturbance from rest with the full prior and scale the resulting
+functional midpoint actions by $b$. Future divided disturbances
+are admissible. By the upper bound of \eqref{eq:polynomial} this
+gives an all-time bound $b\poly_n(D)$, also for $n=1$ by the same
+expansion. The sets in \eqref{eq:choices} are nonempty, compact
+and nested by \eqref{eq:bellman}. Every action in their intersection
+has successors with limiting value at most $L$. Taking the action
+at each state's own limiting value therefore keeps that value
+nonincreasing. This proves optimality since each finite value is
+a lower bound. An action outside \eqref{eq:choices} fails a finite
+constraint, proving the characterization.
+\end{proof}
+
+For arbitrary $D$ the convergence has a quantitative estimate.
+For integers $m\ge1$ one has
+\begin{equation}\label{eq:modulus}
+ 0\le V_{m^n}^{-1}-\gamma_n(D)^{-1}\le2nD/m .
+\end{equation}
+Appendix~\apref{sec:accuracy} proves \eqref{eq:modulus} by reusing
+a finite history when the state returns to a previously visited
+cell. Theorem~\apref{thm:grid} compares $\gamma_n(D)$ with
+a lattice game for every real $D\ge0$ and mesh $h>0$, retaining
+the entire box of real matrices. A peak cap leaves only finitely
+many states, actions and observation slabs to consider. For
+rational $D,h$ the resulting finite game is solvable by rational
+operations.
+
+\subsection{Comparing a fixed horizon with all time}
+In the limit $D\to\infty$ the horizon in \eqref{eq:modulus}
+would have to grow for that estimate to give small relative
+error. Instead we keep the horizon fixed and change the feedback
+as soon as the observed states allow a permanent switch.
+
+\begin{theorem}\label{thm:horizon}
+Fix $n\ge2$, $N=n(n+1)+3$ and $K=4H_{n+1}H_n$. For every
+sufficiently large $D$,
+\begin{equation}\label{eq:horizon}
+ V_N(D)\le\gamma_n(D)\le(1+K/D)V_N(D).
+\end{equation}
+If at this $D$ some optimal $N$-step policy starts with
+$\mx{u_0}\le1$ or $\mx{u_0}\ge1+K/D$, then
+$\gamma_n(D)=V_N(D)$. Unconditionally the common limit
+\begin{equation}\label{eq:algebraic}
+ c_n^*=\lim_{D\to\infty}V_N(D)/D^n
+      =\lim_{D\to\infty}\gamma_n(D)/D^n
+\end{equation}
+exists and is a real algebraic number computable in principle
+from $n$.
+\end{theorem}
+
+Even when $\gamma_n=V_N$, a given optimal finite policy may
+have to be changed before time $N$. For example, take $n=2$,
+$D\ge2$ and $N=9$. Follow Construction~\ref{con:large} except
+on the all-zero history through $x_{N-1}$, where we set
+$u_{N-1}=(P(D)-1)e_1$. This policy still guarantees $P(D)$
+through $x_N$, hence is optimal by \eqref{eq:small}. But it
+allows $x_N=P(D)e_1$ with the entire prior still feasible.
+For every next action the worst next norm is then at least
+$1+DP(D)>P(D)$.
+
+The switch requires two estimates. The current regressor controls
+the first $n$ successors. A single older one will control the
+remaining infinite sequence of windows.
+
+\begin{lemma}\label{lem:stop}
+With $K$ as in Theorem~\ref{thm:horizon} and $D$ sufficiently
+large, consider a feasible history through $x_s$, indexed from
+the start of the current segment. Suppose $\mx{x_t}\ge K/D$
+for some $t<s$ and
+\begin{equation}\label{eq:rstar}
+ r_s=\max\{|d x_s|:\mx d\le D,\ |d x_j|\le1\ (j<s)\}
+       \le\eta D,\qquad \eta=1/(4n^{n-1}).
+\end{equation}
+At each $i\ge s$ center predictions using \eqref{eq:row} for
+all $0\le j<i$ in this segment, with its initial transition and
+the actual states and actions thereafter. Use the unit disturbance
+bound throughout. Then $\mx{x_i}\le D^n$ for every $i>s$.
+\end{lemma}
+\begin{proof}
+By \eqref{eq:pair} the first successor has norm at most $1+r_s$.
+For the next $n-1$ transitions use $R_{i+1}\le1+nD R_i$.
+The bound through $x_{s+n}$ after the switch is therefore at most
+$\eta n^{n-1}D^n+O_n(D^{n-1})$. In any window of $n+1$
+transitions beginning at or after $s$, the two rows defining
+each witness in \eqref{eq:wits} still explain the same observation
+on $x_t$. Thus $|d_i x_t|\le1$ however far back $t$ lies.
+By \eqref{eq:reduced}
+the term of degree $n$ in the window bound is at most
+$H_{n+1}H_n D^{n-1}/\mx{x_t}\le D^n/4$. The other terms in
+\eqref{eq:window} total $O_n(D^{n-1})$ in modulus, uniformly
+over windows.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:horizon}]
+We show that the switch must become available quickly once a state
+of norm at least $K/D$ has occurred. The size of the first
+action determines whether we need the factor $1+K/D$.
+
+\noindent\textbf{Step 1. Waiting time.}
+On a history through $x_N$ of peak at most $2\poly_n(D)$, let $B_s$
+be the largest absolute determinant of $n$ columns chosen from
+the $x_j$ for $j<s$ and the $e_i/D$. In a maximizing basis,
+Cramer's rule bounds each coordinate of $x_s$ by $B_{s+1}/B_s$
+in modulus. Every row in \eqref{eq:rstar} evaluates these basis
+vectors within $[-1,1]$. Thus
+\[
+ r_s\le n B_{s+1}/B_s,\qquad
+ D^{-n}\le B_s\le n!(2\poly_n(D))^n\quad(s\le N+1).
+\]
+If $r_s>\eta D$ for $m=n(n+1)+1$ consecutive indices through $N$,
+then
+\[
+ D^{-n}(\eta D/n)^m\le n!(2\poly_n(D))^n .
+\]
+The exponents of $D$ are $n^2+1$ and $n^2$. This is impossible
+for large $D$. In particular if $t=1$ or $2$ is a time with
+$\mx{x_t}\ge K/D$, there is a first $t<s\le N$ satisfying
+\eqref{eq:rstar}. The test uses only states through $x_s$.
+
+\noindent\textbf{Step 2. The first action.}
+By Theorem~\ref{thm:selector} take an optimal $N$-step policy
+with first action $u_0$. We have $D^n\le V_N(D)\le\poly_n(D)$
+by \eqref{eq:polynomial}. Once a local time $t=1$ or $2$ qualifies,
+we follow the current policy only until the first $s>t$ passing
+\eqref{eq:rstar}. From $s$ onwards we use Lemma~\ref{lem:stop}.
+Step~1 applies to the prefix since we can complete it to time
+$N$ under the current policy.
+
+If $\mx{u_0}\ge1+K/D$, then $\mx{x_1}\ge K/D$. We use the given
+policy until the switch, keeping the peak at most $V_N(D)$.
+
+For $\mx{u_0}\le1$, every vector of norm below $K/D\le1$ can
+play the role of $x_1$ after signing its components to agree
+with $u_0$. Indeed in these coordinates $\mx{x_1-u_0}\le1$.
+Start with $u_0$. Until a state first reaches the threshold $K/D$,
+restart at each new state below it. For a restart at $v$ choose
+a diagonal sign matrix $S$ with $\mx{Sv-u_0}\le1$. Use
+$(0,Sv)$ as the initial history, with the virtual action $u_0$.
+This transition imposes no restriction on the plant. In these
+coordinates the plant is $SAS$ and the disturbances are $Sw_j$.
+Transform each prescribed action back by $S$.
+
+If the threshold is never reached, the peak is at most $K/D$.
+Otherwise the first crossing occurs at local time one or two.
+From then on keep these coordinates and this segment's data,
+including after the switch, with no further restarts. The peak is
+again at most $V_N(D)$.
+
+For $1<\mx{u_0}<1+K/D$, scale the finite policy by $\rho=1+K/D$.
+Until the switch feed it $x_j/\rho$ and multiply its actions by
+$\rho$, including the first. Then
+$\mx{x_1}\ge\rho\mx{u_0}-1>K/D$. Since the divided disturbances
+are admissible, a full run of this scaled policy through $N$
+would have peak at most $\rho V_N(D)\le2\poly_n(D)$.
+Use the actual states for \eqref{eq:rstar}. From the switch
+on, use the undivided observations and unit noise bound, including
+for the pre-switch data. This gives \eqref{eq:horizon}.
+If either of the first two cases is available for some optimal
+finite policy, we have proved $\gamma_n(D)=V_N(D)$.
+
+\noindent\textbf{Step 3. A real algebraic limit.}
+For $D,L\ge0$ and $x_0=0$ let $\mathcal H(A)$ abbreviate
+$|A_{ij}|\le D$ for all entries and
+$\mx{x_{t+1}-u_t-Ax_t}\le1$ for $0\le t<N$.
+The assertion $V_N(D)\le L$ is equivalent to
+\begin{equation}\label{eq:quantifiers}
+ \exists u_0\,\forall x_1\ \cdots\
+ \exists u_{N-1}\,\forall x_N\,\forall A\quad
+ \left(\mathcal H(A)\ \Longrightarrow\
+ \max_{1\le j\le N}\mx{x_j}\le L\right).
+\end{equation}
+Each action depends on the previous states. The plant is tested
+against the entire path and is hidden from those choices.
+Infeasible paths impose no condition. On a feasible path the
+same $A$ explains every transition, with $w_t=x_{t+1}-Ax_t-u_t$.
+Attainment justifies the weak inequality.
+
+Effective real quantifier elimination
+\cite[Theorems~2.1 and~2.27]{Basu} converts a first-order
+formula of polynomial sign conditions into a quantifier-free
+formula over the same rational coefficient field. Applied to
+\eqref{eq:quantifiers} and minimality of $L$, it gives a
+semialgebraic graph for $V_N(D)/D^n$ on $D>0$.
+This function is bounded for $D\ge1$ by \eqref{eq:polynomial}.
+Its superlevel sets at rational levels are finite unions of points
+and intervals by univariate sign tests. Distinct upper and lower
+limits at infinity would contradict this at an intermediate
+rational level. The unique limit is definable over the rationals
+by the definition of convergence. An isolated point of a
+univariate sign condition has to be a root of a nonzero polynomial
+in that condition. This proves algebraicity and effective
+specifiability. Equation \eqref{eq:horizon} gives
+\eqref{eq:algebraic} without any first-action assumption.
+\end{proof}

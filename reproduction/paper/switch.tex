@@ -1,0 +1,511 @@
+\section{Which observations should the controller keep?}\label{sec:continue}
+
+For $D\ge4/3$ we begin with zero input. We switch to functional
+centering only when the state tests below call for it. Some paths,
+including the zero trajectory, never switch. Using every observation
+minimizes the width of the prediction interval, but the midpoint
+may then be far from the predictions of a pair of rows that also
+explains the next state. With one observation, we can estimate
+both endpoints of the interval obtained by projecting the remaining
+part of the row square onto the current state.
+
+\subsection{Selecting a row set}
+Throughout this section put $q=1/D$, $T=2+2D$ and
+$C=DT=P(D)-1$. A \emph{restart} at a state in the unit square
+discards the prior observations and treats this state as $x_1$
+after a virtual zero action at rest. This step is legitimate for
+every fixed plant since $x_1=w_0$ imposes no condition on $A$.
+
+Write $Z=D x_{t-1}$, $V=x_t$, and define
+\begin{equation}\label{eq:oneobs}
+ B_i(Z,V)=\{f\in[-1,1]^2:|fZ-V_i|\le1\},\qquad M=\mx Z.
+\end{equation}
+If $u_{t-1}=0$, the normalized true row belongs to $B_i$.
+More generally we will know rows $c_i$ such that
+$A_{i,\cdot}/D\in c_i+B_i$. These rows are zero unless
+explicitly specified. Let $F_i^{\rm all}$ be the set in
+\eqref{eq:row} from the original box using all observations
+since the most recent start. When a switch may require this
+history, we choose
+\begin{equation}\label{eq:selection}
+ F_{i,t}=
+ \begin{cases}
+ D(c_i+B_i(Z,V)),&\rad(B_i(Z,V)V)\le T,\\
+ F_i^{\rm all},&\rad(B_i(Z,V)V)>T .
+ \end{cases}
+\end{equation}
+From a switch onwards we center predictions in these sets and
+intersect them with each new observation until a restart.
+
+For medium radii the test for continuing with zero input uses the
+two most recent states. When $M\le1$, the threshold on
+$\on V$ for another zero input increases from $2$ to $T$.
+
+\begin{construction}\label{con:intermediate}
+Let $4/3\le D\le2$. Starting with $u_0=0$, at each $t\ge1$
+continue with zero input if
+\begin{equation}\label{eq:wait}
+ \mx V\le1+q/2\quad\text{or}\quad\on V\le2
+ \quad\text{or}\quad (M\le1\text{ and }\on V\le T).
+\end{equation}
+At the first failure of \eqref{eq:wait} switch at $V$ using
+\eqref{eq:selection} with $c_i=0$. At the first return to the
+unit square after the switch, restart.
+\end{construction}
+
+For $D\ge2$, we decide at the first exit from the unit square
+whether to switch or to delay one step. In the latter case a scalar
+action permits a translation of the row squares. Write
+$\operatorname{clip}(v)=\max(-1,\min(1,v))$.
+
+\begin{construction}\label{con:large}
+Let $D\ge2$. Take $u_0=u_1=0$ and restart at each subsequent visit
+to the unit square. At the first exit $V=x_t$ after a start we have
+$M\le D$. Put $\delta=\big||Z_1|-|Z_2|\big|$.
+
+\noindent\textbf{Immediate switch.}
+Switch at $V$ with $F_{i,t}=D B_i(Z,V)$ in both rows if either
+of the following tests holds,
+\begin{align}
+ &\on V>T,\label{eq:sum}\\
+ &M>2,\quad \delta<1,\quad\mx V\le\on Z-1.\label{eq:capx}
+\end{align}
+
+\noindent\textbf{One scalar action.}
+If both tests fail take $u_t=-D\lambda V$. Let $j$ be the first
+index attaining $|Z_j|=M$. Use $\lambda=0$ except in the following
+two cases.
+\begin{itemize}
+\item For $M>1$ and $\delta\ge1$ take
+$\lambda=\operatorname{clip}(V_j/Z_j)$.
+\item For $1<M\le2$ and $\delta<1$, if the ratios $V_i/Z_i$ have
+the same strict sign, take
+\begin{equation}\label{eq:gain}
+ \lambda=\operatorname{clip}\left(\frac{V_j}{Z_j}
+       \left(1-\frac{1-\delta}{\min_i|V_i|}\right)_+\right).
+\end{equation}
+\end{itemize}
+
+\noindent\textbf{Delayed switch.}
+Put $G=0$ if $\lambda=0$. Otherwise let column $j$ of $G$ be
+$\lambda V/V_j$ and the other column zero. If $W=x_{t+1}$ is
+outside the unit square, switch at $W$ using \eqref{eq:selection}
+with $(Z,V)$ replaced by $(DV,W)$ and $c_i=G_{i,\cdot}$.
+\end{construction}
+
+The ratios in \eqref{eq:gain} are well defined when the sign test
+passes, since $\min_i|Z_i|=M-\delta>0$ there. To verify the
+translation take any normalized plant $H=A/D$ consistent with
+$V=HZ+w$. For $V_i\ne0$ and a nonzero gain we have
+\[
+ \sgn(V_i/Z_j)H_{ij}\ge -1+\frac{|V_i|-1+\delta}{M}.
+\]
+The sign of $G_{ij}$ is $\sgn(V_i/Z_j)$. Its modulus is at most
+$|V_i|/M$ for $\delta\ge1$, and at most
+$(|V_i|-1+\delta)/M$ in \eqref{eq:gain}. Thus every entry of
+$H-G$ has modulus at most one, also when $V_i=0$. Since
+$GV=\lambda V$,
+\begin{equation}\label{eq:shifted}
+ W=(H-G)DV+w',\qquad \mx W\le1+D\on V\le P(D).
+\end{equation}
+In particular, when \eqref{eq:selection} at $(DV,W)$ selects
+$F_i^{\rm all}$, we have
+$F_i^{\rm all}\subseteq D(G_{i,\cdot}+B_i(DV,W))$.
+
+\subsection{Prediction after a zero or scalar action}
+The state bound \eqref{eq:shifted} leaves a second requirement.
+If the next action uses the whole history, its prediction radius
+must be at most $C$. We test this on two consecutive transitions,
+the first with zero action, of the form
+\begin{align}
+ z&=D x_{t-1},\qquad x=x_t=Hz+w,\qquad H=A/D,\label{eq:scale}\\
+ u_t&=-D\lambda x,\qquad y=x_{t+1}=D(Hx-\lambda x)+w'.\label{eq:scalar}
+\end{align}
+In the row under consideration, placed first, take $H$ to have
+the center of a normalized pair consistent with both observations.
+In the other row take any consistent choice. The disturbances in
+\eqref{eq:scale}--\eqref{eq:scalar} are for this $H$. Write
+\[
+ H=\begin{pmatrix}h&m\\e&f\end{pmatrix},\qquad
+ z=(z_1,z_2)^{\mathsf T},\qquad x=(X,Y)^{\mathsf T}.
+\]
+By signing the axes the half-difference can be taken as
+$d=(a,b)\ge0$. This preserves the gain rules. Thus
+$|h|\le1-a$, $|m|\le1-b$ and, writing $r=dz$, $s=dx$, $g=dHx$,
+\begin{equation}\label{eq:survive}
+ |r|\le1,\quad |s|\le q,\quad |w_1|\le1-|r|,\quad
+ |w'_1|\le1-D|s|.
+\end{equation}
+A sufficient bound for the radius at $y$ is
+\begin{equation}\label{eq:aim}
+ |g-\lambda s|\le2+(2-b)|s|.
+\end{equation}
+Indeed, it implies
+$|D d y|\le2D^2+D^2(2-a-b)|s|+D(a+b)\le C$.
+
+By Cayley--Hamilton,
+$g=(\tr H)s-(\det H)r-d(\adj H)w$. We will use
+\begin{align}
+ g-\lambda s&=(h+f-\lambda)s-L,\notag\\
+ L&=(\det H)r+(af-be)w_1+(bh-am)w_2,\label{eq:L}\\
+ |L|&\le |r|L_1+(1-|r|)L_2,\notag\\
+ L_1&=|\det H|+|bh-am|\le2-2ab,\notag\\
+ L_2&=|af-be|+|bh-am|\le2-2(1-a)(1-b).\notag
+\end{align}
+Here $|\det H|\le2-a-b$, $|af-be|\le a+b$ and
+$|bh-am|\le a+b-2ab$. Consequently a violation of
+\eqref{eq:aim} requires
+\begin{equation}\label{eq:defect}
+ 0\le K\coloneqq2-|L|<(|h+f-\lambda|-2+b)|s|.
+\end{equation}
+For zero gain the following bound on just one coordinate of $z$
+rules out such a violation.
+
+\begin{lemma}\label{lem:zero}
+Under \eqref{eq:scale}--\eqref{eq:survive}, $|z_1|\le1$ implies
+\eqref{eq:aim} with $\lambda=0$.
+\end{lemma}
+\begin{proof}
+To bound $g$ from above we may take $s\ge0$ by replacing
+$(x,H,w)$ by $(-x,-H,-w)$, which preserves $g$. Negating
+$z,x,w$ together gives the other sign. Let $c=2-b$ and
+$\tau=h+f-c$. If $\tau\le0$ apply \eqref{eq:L}. Otherwise
+$b>a$, $h>1-b$, $f>1+a-b$ and $0<\tau\le b-a$. Put
+\[
+ u=c-f,\quad v=c-h,\quad \xi=be-av,\quad \eta=am-bu,\quad
+ B=\xi-a\eta/b .
+\]
+Then $\eta\le0$, $B=be+a(h-f)-a^2m/b$ and $|B|\le b+a$
+by $|h-f|\le b$. Substituting $z_2=(r-a z_1)/b$ gives
+\begin{align*}
+ g-cs&=\xi X+\eta Y=\tau B z_1+(\xi m+\eta f)r/b+\xi w_1+\eta w_2\\
+ &\le\tau |B|-\eta+\max\{|\xi|,|\xi m+\eta f|/b\}.
+\end{align*}
+For the first term of the maximum we use $u+v=c-\tau$,
+$v\ge1-b+a$ and $\tau\le b-a$ to obtain
+\begin{align*}
+ \tau |B|-\eta+|\xi|
+ &\le(1+\tau)(b+av)+(1+\tau a/b)(bu+a(1-b))\\
+ &=b(1+c)+(a-b)v+a(1-b)+\tau a(c-\tau+a(1-b)/b)\\
+ &\le b(3-b)-(b-a)(1-b+a)+a(1-b)+(b-a)a(3-2b)\\
+ &=2-2(1-b)(1-a-ab+a^2)\le2 .
+\end{align*}
+For the second, $(\xi m+\eta f)/b=(e+a\tau/b)m-fu$ gives
+\begin{align*}
+ \tau |B|-\eta+|\xi m+\eta f|/b
+ &\le(1-b)(1+a)+(f+b)(c-f)\\
+ &\qquad+\tau[b+a+(1-b)a/b]\\
+ &\le(1-b)(1+a)+1+(b-a)(1+a)\le2 ,
+\end{align*}
+since $(f+b)(c-f)\le1$.
+\end{proof}
+
+\subsection{Bounds up to the switch}
+For Construction~\ref{con:intermediate} the last test in
+\eqref{eq:wait} is covered by Lemma~\ref{lem:zero}.
+The other two tests use a weaker inequality than \eqref{eq:aim},
+which keeps the dependence on $q$.
+
+\begin{lemma}\label{lem:wait}
+For $4/3\le D\le2$, consider any segment of
+Construction~\ref{con:intermediate} from rest or a restart.
+After each zero input before the switch, including the one
+at rest and all such inputs if there is no switch, the next
+state has norm at most $P(D)$. Its two prediction radii
+computed from the history of the segment are at most $C$.
+\end{lemma}
+\begin{proof}
+The action at rest gives norm at most one and radii at most $2D$.
+In all other cases \eqref{eq:wait} implies $\on V\le T$, since
+$2+q\le T$. The successor $y$ therefore has norm at most $P(D)$.
+
+In \eqref{eq:scale}--\eqref{eq:survive} use $z=Z$, $x=V$ and
+$\lambda=0$. We may take $g\ge0$ by reversing $Z,V,w$ and
+then $s\ge0$ by reversing $H,V,w$. The absolute projections and
+\eqref{eq:wait} are preserved. If $|D d y|>C$, then
+\begin{equation}\label{eq:waitbad}
+ g>2+(2-a-b)q+as .
+\end{equation}
+As $s\le q$, this contradicts Lemma~\ref{lem:zero} if $\mx Z\le1$.
+Also $g\le2+(h+f)s$ by \eqref{eq:L}, so $s>0$ and
+\[
+ 2-a\ge h+f>a+(2-a-b)q/s\ge2-b.
+\]
+Thus $b>a$, $f>1+a-b$, $h>1-b$ and $s>q/2$. The last inequality
+follows from $2-a-b\ge1-a$. Write $v=|X|$, $w_*=|Y|$,
+$L_*=v+w_*$ and $c=a+b$.
+
+\noindent\textbf{Case 1. $L_*\le2$.}
+Since $cw_*\ge aL_*-s$ and $b>a$,
+\begin{align*}
+ g-as&\le cL_*-a(av+bw_*+s)\\
+ &\le(c-2a^2b/c)L_*-2a^2s/c
+ \le2(c-2a^2b/c)-qa^2/c .
+\end{align*}
+Subtract $(2-c)q$. The result increases with $b$ because
+$\partial_b(c-2a^2b/c)=1-2a^3/c^2\ge1/2$. At $b=1$ it is
+$2(4-c-2/c)-q/c\le2$ by $2(c-3/2)^2+q-1/2\ge0$.
+This contradicts \eqref{eq:waitbad}.
+
+\noindent\textbf{Case 2. $\mx V\le1+q/2$.}
+Eliminating $Y$ gives
+\[
+ g=\big(be+a(h-f)-a^2m/b\big)X+(f+am/b)s .
+\]
+The coefficient of $s$ is at most $2-b$. That of $X$ is at most
+\[
+ b+a(b-2a)+(a^2/b)(1-b)\le1+a-2a^2\le9/8 .
+\]
+As $\mx V\le11/8$ and $(9/8)(11/8)<2$, \eqref{eq:waitbad}
+requires $X=-v<0$ and hence $Y=w_*>0$. Let $\tau=q/s-1\in[0,1)$.
+Using $h>1-b+(2-a-b)\tau$ yields
+\begin{align*}
+ g&\le bL_*+a(1-b)(w_*-v)-a(2-a-b)\tau v,\\
+ g-as&\le L_*-aq+a\tau\big(s-(2-a-b)v\big)
+       \le2\max(v,w_*)-aq .
+\end{align*}
+Indeed $s-(2-a-b)v=bw_*-(2-b)v\le w_*-v$. Since
+$2\max(v,w_*)\le2+q\le2+(2-b)q$, this again contradicts
+\eqref{eq:waitbad}. The other row follows by interchange.
+\end{proof}
+
+For Construction~\ref{con:large} the analogous assertion uses
+the gain selected at the exit. For $M>1$ this gain lies between
+zero and the signed value $\operatorname{clip}(V_j/Z_j)$,
+including the endpoints. The expression inside the absolute
+value in \eqref{eq:aim} is affine in $\lambda$. Once we have
+the bound at the clipped ratio, any violation on the segment
+therefore implies a violation at zero.
+Appendix~\apref{sec:scalars} uses \eqref{eq:defect} to
+restrict the remaining signs and proves the following statement.
+
+\begin{lemma}\label{lem:scalar}
+Under the scalar action of Construction~\ref{con:large},
+\eqref{eq:aim} holds for either ambiguous row with $z=Z$ and $x=V$.
+Both radii at $W$ using the history since the last start are
+therefore at most $C$ in the original units.
+\end{lemma}
+
+These estimates cover the first successor of every switch.
+Indeed, at an immediate switch of Construction~\ref{con:large}
+we may use \eqref{eq:third} with $x_1=Z/D$, $x_2=V$ since
+$\mx{Z/D}\le1$. At all other switches \eqref{eq:selection}
+uses the one-observation set when its radius is small enough
+and otherwise uses Lemma~\ref{lem:wait} or \ref{lem:scalar}.
+
+\subsection{From the second successor to all later times}
+Suppose the switch takes place at $V=x_t$ with $Z=D x_{t-1}$.
+Thus for a delayed switch the current symbols $Z,V$ represent
+$DV,W$ from \eqref{eq:shifted}. Both selected sets retain the
+observation on $x_{t-1}$ and lie in translates of $[-D,D]^2$.
+At each later time until the next restart we retain that
+observation. Proposition~\ref{prop:reflect} gives
+\begin{equation}\label{eq:late}
+ \mx{x_j}\le 1+3D^2/M+3D\le P(D)
+ \qquad (j\ge t+3,\ M\ge3/(2-q)).
+\end{equation}
+It remains to bound the second successor and the later states
+with smaller $M$. We state precisely the three estimates whose
+proofs require the coverings in Appendices~\apref{sec:sections}
+and \apref{sec:terminal}.
+
+For $4/3\le D\le2$ the threshold in \eqref{eq:late} may exceed
+$D$. We use the widths at two successive observations. An
+observation close to one endpoint of a prediction interval leaves
+little room for two different evaluations there.
+
+\begin{lemma}\label{lem:terminal}
+Let $4/3\le D\le2$ and suppose Construction~\ref{con:intermediate}
+switches at $t$. If the next restart is at $t'$ (possibly
+infinite), then $\mx{x_j}\le P(D)$ for $t+2\le j\le t'$.
+\end{lemma}
+
+For $D\ge2$ the threshold is at most two. An observation made
+outside the unit square therefore suffices for \eqref{eq:late}.
+To bound the second successor we estimate how much the
+predictions of a pair consistent with the next observation must
+fall short of the endpoints of $B_i(Z,V)V$.
+
+\begin{lemma}\label{lem:sections}
+Let $D\ge2$ and $V=x_t$, $Z=D x_{t-1}$, $M=\mx Z$ at the
+switch. Use compact convex row sets $D(c_i+E_i)$ containing
+the true rows. Suppose one of the following holds.
+\begin{itemize}
+\item $M\le D$ and either \eqref{eq:sum} or \eqref{eq:capx}
+holds with $\delta=\big||Z_1|-|Z_2|\big|$. Both $E_i=B_i(Z,V)$.
+\item $M\ge D$ and $E_i\subseteq B_i(Z,V)$, with equality
+whenever $\rad(B_i(Z,V)V)\le T$.
+\end{itemize}
+After centering at $V$ and imposing the new observation,
+both prediction radii at $x_{t+1}$ are at most $C$.
+\end{lemma}
+
+At an immediate switch with $M<2$, only \eqref{eq:sum} can hold.
+Then $2+2D<\on V\le2+4M$, so $2\le D<4$. This bounded range
+allows one additional application of the width estimates.
+
+\begin{lemma}\label{lem:departure}
+At an immediate switch of Construction~\ref{con:large} with
+$M<2$, $\mx{x_{t+3}}\le P(D)$ if no restart has occurred
+strictly between the switch and that state.
+\end{lemma}
+
+Appendix~\apref{sec:sections} proves Lemma~\ref{lem:sections}.
+Appendix~\apref{sec:terminal} proves Lemmas~\ref{lem:terminal}
+and \ref{lem:departure}. The table lists the estimates through
+the next restart, with $t$ the time of the first centering
+action in each case. The last three rows concern
+Construction~\ref{con:large}. In the four state columns,
+unparenthesized references to Section~\ref{sec:continue}
+denote lemmas.
+\begin{center}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Switch & $x_{t+1}$ & $x_{t+2}$ & $x_{t+3}$ & $x_{t+4},\ldots$\\
+\midrule
+Construction~\ref{con:intermediate} &
+ \ref{lem:wait} & \apeqref{eq:mixedgoal} &
+ \multicolumn{2}{l@{}}{\ref{lem:terminal}, domains 1--3 and \eqref{eq:late}}\\
+Immediate, $M\ge2$ & \eqref{eq:third} & \ref{lem:sections} &
+ \eqref{eq:late} & \eqref{eq:late}\\
+Immediate, $M<2$ & \eqref{eq:third} & \ref{lem:sections} &
+ \ref{lem:departure}, domain 4 & \eqref{eq:late} at $t+1$\\
+Delayed & \ref{lem:scalar} & \ref{lem:sections} &
+ \eqref{eq:late} & \eqref{eq:late}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Domains 1--4 refer to \apeqref{eq:terminalgoal}. The first
+column of bounds uses \eqref{eq:selection} whenever the controller
+chooses between one observation and a longer history.
+
+\begin{proof}[Proof of \eqref{eq:small} for $D\ge4/3$]
+With Construction~\ref{con:intermediate} the bounds up to the
+switch and on the first successor follow from Lemma~\ref{lem:wait}
+and \eqref{eq:selection}. Lemma~\ref{lem:terminal} covers the
+remaining times through the next restart.
+
+With Construction~\ref{con:large} the exit state has norm at most
+$1+2D$. If we delay, \eqref{eq:shifted} controls the next state
+even if it requires a restart. For the first successor use
+\eqref{eq:third} at an immediate switch, and \eqref{eq:selection}
+with Lemma~\ref{lem:scalar} at a delayed switch. By
+\eqref{eq:shifted} and \eqref{eq:selection} the two cases of
+Lemma~\ref{lem:sections} apply respectively to the immediate
+and delayed switches. They give the second
+successor bound on centering. For $M\ge2$ use \eqref{eq:late}.
+Otherwise the switch is immediate. Lemma~\ref{lem:departure}
+covers $x_{t+3}$, and \eqref{eq:late} applies starting at $t+1$
+for all states from $x_{t+4}$ since $D\mx{x_t}>D\ge2$.
+
+Each argument applies for as long as the stated segment lasts.
+The restarting state lies in the unit square, so the same proof
+applies after any number of restarts, including a last segment of
+infinite length. A segment that never switches is covered by the
+initial bounds. This proves the all-time upper bound. The lower
+bound is \eqref{eq:p3}.
+\end{proof}
+
+\subsection{A controller with bounded storage}
+Discarding an observation can enlarge a prediction interval and
+change its midpoint. For the block estimate \eqref{eq:reflected}
+we must know that later rows are consistent with each interval
+used to compute the earlier actions. Storing that interval along
+with the observation suffices.
+
+\begin{proposition}\label{prop:storage}
+There is an optimal planar controller with at most ten half-planes
+per row and a bounded number of additional real scalars. A version
+of functional centering with the same storage bound has the peak
+in \eqref{eq:bad}.
+\end{proposition}
+
+\begin{proof}
+A strip for a row $a$ is a constraint $a x_j\in I$ with $I$ a
+closed interval. The observation strip uses
+$I=[y_{j,i}-1,y_{j,i}+1]$ in row $i$.
+
+\noindent\textbf{Coefficient intervals.}
+In Construction~\ref{con:correction} start with the entry box.
+After each observation intersect the coordinate bounding box of
+the current row set with the newest observation strip and, when
+available, the preceding one. Use the resulting set for the next
+action and the tests. The coordinate intervals are nested and
+retain the true coefficients.
+
+The bound \eqref{eq:clip} uses only that nesting and the newest
+strip. Hence \eqref{eq:previous} and Lemma~\ref{lem:aux} apply.
+The derivation of \eqref{eq:signed} uses both strips. In
+\apeqref{eq:aligned} the support at $z$ uses the preceding
+observation, and in \apeqref{eq:opposite} the two new endpoints
+satisfy both observations. The remaining bounds of
+Appendix~\apref{sec:interval} use the resulting inequalities
+and radius bounds. Thus the same induction applies. Store the
+preceding state and radii as well for \eqref{eq:orientation}--%
+\eqref{eq:trigger}. In Proposition~\ref{prop:start} the only
+estimates needed are \eqref{eq:clip} and \eqref{eq:hm}.
+For $0<D<1/2$ one strip therefore suffices, including after a
+nonzero optimal first action.
+
+\noindent\textbf{At the switch.}
+In Constructions~\ref{con:intermediate} and \ref{con:large}
+keep at most the two latest observation strips per row before
+the switch. Use these with the entry box whenever the selection
+calls for the whole history. The pairs in Lemmas~\ref{lem:wait}
+and \ref{lem:scalar} need explain only \eqref{eq:scale} and
+\eqref{eq:scalar}, and the translation in \eqref{eq:shifted}
+holds for every such pair. If one observation is selected, keep
+its strip and its specified box, possibly translated. The chosen
+box in each row stays fixed until a restart.
+
+\noindent\textbf{Recording a prediction.}
+Write $P_{i,j}$ for the row set at a centering action. On observing
+$x_{j+1}$ append a strip on $x_j$ with interval
+\begin{equation}\label{eq:stored}
+ (P_{i,j}x_j)\cap[y_{j,i}-1,y_{j,i}+1].
+\end{equation}
+The strips kept at the switch enter the same chronological
+list as the new strips. Whenever a fourth strip is appended,
+discard the oldest one. Intersect the remaining strips with
+the box fixed at the switch. The true row satisfies
+\eqref{eq:stored}. At a restart discard the strips and restore
+the original box.
+
+For a block of at most four consecutive centering actions ending
+at $l$ before a restart put, for each $k$ in the block,
+\[
+ \widehat P_{i,k}=\operatorname{conv}\bigcup_{j=k}^l P_{i,j}.
+\]
+Every set with $j>k$ in this union retains the strip recorded
+at $k$, because $l-k\le3$. Thus
+$\widehat P_{i,k}x_k=P_{i,k}x_k$. These enlarged row sets
+are nested, lie in the fixed box and satisfy \eqref{eq:updates}.
+On the block they give exactly the actions used.
+
+At the switch time $t$, $P_{i,t+1}$ is the ordinary intersection
+with the next observation since at most two strips were present.
+This proves the estimates through $x_{t+2}$. For $x_{j+3}$ with
+$j\ge t$ use the block $j,\ldots,j+2$ and include $j-1$ if
+$j>t$. All sets at $j,j+1,j+2$ retain the observation on
+$x_{j-1}$ as required in \eqref{eq:late}. For $j>t$ we also
+have the centered prediction at $j-1$ needed in
+Appendix~\apref{sec:terminal}. For $j=t$ the hull at $t$ still
+satisfies the most recent observation. If only this observation
+was selected in a row, the hull equals the selected set there.
+These are precisely the alternatives used for
+\apeqref{eq:terminalgoal}. Hence the estimates hold through
+each restart. The box and the three strips require four and six
+half-planes, respectively.
+
+Finally, one may use \eqref{eq:stored} from rest with no switches
+or restarts. The hull argument for blocks of three actions gives
+Proposition~\ref{prop:passive}, and through time three the history
+in \eqref{eq:loss} has lost no strip.
+\end{proof}
+
+The storage bound counts real numbers. Exact rational endpoints
+may require increasing bit lengths. Propositions~\ref{prop:necessary}
+and \ref{prop:start} give the asserted set of first actions since
+all remaining optimal constructions start at zero. Together with
+Sections~\ref{sec:reflect}--\ref{sec:coef} and the two switch
+constructions this proves Theorem~\ref{thm:plane}.
