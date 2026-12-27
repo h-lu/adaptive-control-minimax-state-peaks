@@ -16,13 +16,13 @@ x_{t+1}=Ax_t+u_t+w_t,\qquad x_0=0,
 $$
 
 $$
-|A_{ij}|\leq\Delta,\qquad \|w_t\|_\infty\leq1.
+|A_{ij}|\leq\Delta,\qquad \lVert w_t\rVert_\infty\leq1.
 $$
 
 Here $A\in\mathbb R^{n\times n}$ is a fixed but unknown matrix. The controller observes the complete state history and chooses $u_t=K_t(x_0,\ldots,x_t)$ deterministically, with no bound on control amplitude. The minimax peak is
 
 $$
-\gamma_n(\Delta)=\inf_K\;\sup_A\;\sup_{(w_t)}\;\sup_{t\geq0}\|x_t\|_\infty.
+\gamma_n(\Delta)=\inf_K\quad \sup_A\quad \sup_{(w_t)}\quad \sup_{t\geq0}\lVert x_t\rVert_\infty.
 $$
 
 The question originates in [Ho's work on adaptive control, §9](https://arxiv.org/html/2608.13651v1#S9). In the scalar model, the optimal strategy centers the one-step prediction interval. The multidimensional problem asks for the minimax peak and its growth as uncertainty increases.
