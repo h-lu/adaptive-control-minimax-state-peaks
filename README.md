@@ -117,6 +117,8 @@ For the full parallel covering computation, use `python3 -B reproduce.py covers 
 
 Haibo Lu. *Minimax state peaks in adaptive control*. 27 December 2026.
 
+[**Zenodo (DOI: 10.5281/zenodo.25672473)**](https://doi.org/10.5281/zenodo.25672473) · [**Hexagon (2612.08883v1)**](https://hexagonmath.org/2612.08883v1)
+
 - [Article PDF](reproduction/output/pdf/article.pdf)
 - [Supporting proofs PDF](reproduction/output/pdf/supplement.pdf)
 - [Complete manuscript PDF](reproduction/output/pdf/complete.pdf)
