@@ -98,22 +98,24 @@ This connects the infinite-time adaptive-control problem to an explicitly bounde
 
 ## Lean formalization
 
-[![Official verifier — seven selected principal targets](https://github.com/h-lu/adaptive-control-minimax-state-peaks/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/h-lu/adaptive-control-minimax-state-peaks/actions/workflows/lean.yml)
+[![Original seven-target verification run](https://github.com/h-lu/adaptive-control-minimax-state-peaks/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/h-lu/adaptive-control-minimax-state-peaks/actions/workflows/lean.yml)
+
+[![Correction-only official verifier](https://github.com/h-lu/adaptive-control-minimax-state-peaks/actions/workflows/lean-correction.yml/badge.svg?branch=main)](https://github.com/h-lu/adaptive-control-minimax-state-peaks/actions/workflows/lean-correction.yml)
 
 The [frozen Lean source](formalization/) uses Lean 4.36.0 and a pinned Mathlib revision. The original paper and supporting proofs are unchanged. [Statement.lean](formalization/Statement.lean) gives precise propositions; [Challenge](formalization/PeakReview/Challenge.lean) and existing Solution modules specify corresponding declarations. Certificates are Lean source; compiled objects and exported proof caches are excluded.
 
-**Verification scope (30 December 2026).** All 145 frozen target declarations compiled in Lean and passed the recorded axiom audit. Thirteen principal target declarations passed independent **local** Con-Ron verification, including nine checked in a single run completed after 20 h 34 min. The remaining 132 targets have no full independent-verification verdict. The [local verification receipt](formalization/evidence/PRINCIPAL13-VERDICT.json), [axiom audit](formalization/evidence/all145-axioms.log), and [frozen source manifest](formalization/evidence/FROZEN-SOURCE.sha256) distinguish these scopes. The 6,486 originally frozen files are preserved byte for byte; additions are publication metadata and CI configuration only. The [candidate notes](formalization/README.md) retain historical build documentation; the dated receipt supersedes their earlier outstanding-status statements.
+**Verification scope (30 December 2026).** All 145 frozen target declarations compiled in Lean and passed the recorded axiom audit. Thirteen principal target declarations passed independent **local** Con-Ron verification, including nine checked in a single run completed after 20 h 34 min. The remaining 132 targets have no full independent-verification verdict. The [local verification receipt](formalization/evidence/PRINCIPAL13-VERDICT.json), [axiom audit](formalization/evidence/all145-axioms.log), and [frozen source manifest](formalization/evidence/FROZEN-SOURCE.sha256) distinguish these scopes. The 6,486 originally frozen files are preserved byte for byte; the original Challenge and every Solution proof are unchanged. A separate [Correction comparison module](formalization/PeakReview/CorrectionChallenge.lean) preserves its exact theorem type and mathematical definitions while aligning the name of an identical generated auxiliary proof used in `oriented`. The unmodified Lake comparator passed locally on the resulting dependency graph. The [candidate notes](formalization/README.md) retain historical build documentation; the dated receipt supersedes their earlier outstanding-status statements.
 
 | Principal declaration group | Local independent verification | GitHub official verifier |
 | --- | --- | --- |
-| Fixed: `fixedBounds`, `fixedLimits`, `fixedOrder` | Passed | [Pilot (3)](formalization/comparators/fixed.json) |
-| Joint: `joint` | Passed | [Pilot (1)](formalization/comparators/joint.json) |
-| Horizon: `horizonComparison`, `effectiveLimit` | Passed | [After pilot (2)](formalization/comparators/horizon.json) |
-| Correction: `oneCorrection` | Passed | [After pilot (1)](formalization/comparators/correction.json) |
+| Fixed: `fixedBounds`, `fixedLimits`, `fixedOrder` | Passed | [Passed (3)](https://github.com/h-lu/adaptive-control-minimax-state-peaks/actions/runs/52728695742) |
+| Joint: `joint` | Passed | [Passed (1)](https://github.com/h-lu/adaptive-control-minimax-state-peaks/actions/runs/52728695742) |
+| Horizon: `horizonComparison`, `effectiveLimit` | Passed | [Passed (2)](https://github.com/h-lu/adaptive-control-minimax-state-peaks/actions/runs/52728695742) |
+| Correction: `oneCorrection` | Passed | [Correction-only recheck](https://github.com/h-lu/adaptive-control-minimax-state-peaks/actions/workflows/lean-correction.yml) |
 | Plane: `plane`, `firstActions`, `planeAttack`, `start` | Passed | Pending, resource-intensive (4) |
 | Storage: `storage`, `branches` | Passed | Pending, resource-intensive (2) |
 
-The GitHub workflow calls the pinned Palomar reusable **full** verification workflow for seven selected principal targets. Its dynamic badge reports only that workflow, not the six resource-intensive targets nor Palomar registry admission. The latter six share a large proof dependency graph and remain pending official validation. Neither local verification nor CI substitutes for external peer review.
+The GitHub workflow calls the pinned Palomar reusable **full** verification workflow for seven selected principal targets. The six successful targets in the original run are unchanged. The separate Correction-only workflow repeats the same pinned full verifier on the repaired comparison module, without rerunning the six unchanged targets. The badges report their respective workflows, not the six resource-intensive targets nor Palomar registry admission. The latter six share a large proof dependency graph and remain pending official validation. Neither local verification nor CI substitutes for external peer review.
 
 Check the frozen source inventory:
 

@@ -1,5 +1,5 @@
 {
-  "challenge_module": "PeakReview.Challenge",
+  "challenge_module": "PeakReview.CorrectionChallenge",
   "solution_module": "PeakReview.Correction.Solution",
   "theorem_names": [
     "StatePeaks.Target.oneCorrection"

@@ -37,4 +37,4 @@ alignment:
       module: PeakReview.Correction.Solution
       status: proved
 fidelity:
-  divergences: No change to the frozen Lean statements or proofs is made for this CI grouping; only existing declarations are selected. The exact model and quantifiers are in Statement.lean and the frozen Challenge.
+  divergences: The original frozen Challenge and all Solution proofs are unchanged. The dedicated Correction comparison module has the identical theorem type and mathematical definitions; only the name of an identical auxiliary proof reference in oriented is aligned. The unmodified Lake comparator and axiom check passed locally. The exact model and quantifiers are in Statement.lean and the frozen Challenge.
