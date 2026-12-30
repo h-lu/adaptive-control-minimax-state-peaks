@@ -1,0 +1,28 @@
+{
+  "finished": "2026-12-30T18:23:19+09:00",
+  "status": "PASS: agreed principal-only local independent Con-Ron verification",
+  "prior_independent_targets": [
+    "StatePeaks.Target.fixedBounds",
+    "StatePeaks.Target.fixedLimits",
+    "StatePeaks.Target.fixedOrder",
+    "StatePeaks.Target.joint"
+  ],
+  "new_independent_targets": [
+    "StatePeaks.Target.plane",
+    "StatePeaks.Target.firstActions",
+    "StatePeaks.Target.planeAttack",
+    "StatePeaks.Target.start",
+    "StatePeaks.Target.oneCorrection",
+    "StatePeaks.Target.storage",
+    "StatePeaks.Target.branches",
+    "StatePeaks.Target.horizonComparison",
+    "StatePeaks.Target.effectiveLimit"
+  ],
+  "dependencies_checked": 440974,
+  "accepted_declarations": 441958,
+  "elapsed": "20:34:12",
+  "frozen_source_manifest_sha256": "78f227b0ef9cf1ba134c99183db217c145b8e0e3a3dca8c6cdf08528340f65aa",
+  "conron_log_sha256": "bcefe591e1000063a5f8a31b5192b3778ecec467c028001327f6a28acb989633",
+  "principal_export_sha256": "98bd8d859542eaf929b2c80211c734f64d895e50777e2278b5d532721971619b",
+  "scope": "13 principal targets; all 145 compile/axiom checks retained; no full 145 independent verdict; not official CI or external peer review."
+}

@@ -1,0 +1,51 @@
+name: Lean official verifier (7 selected principal targets)
+on:
+  push:
+    branches: [main]
+    paths: ['formalization/**', '.github/workflows/lean.yml', 'README.md', 'LICENSE', 'LICENSE-SCOPE.md', 'PAPER-LICENSE.md']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fixed:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: hofx20261230
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path":"formalization","comparator_config_path":"formalization/comparators/fixed.json","formalization_metadata_path":"formalization/metadata/fixed.yaml","authorization_relationship":"I have approval from a responsible author or maintainer"}'
+  joint:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: hojt20261230
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path":"formalization","comparator_config_path":"formalization/comparators/joint.json","formalization_metadata_path":"formalization/metadata/joint.yaml","authorization_relationship":"I have approval from a responsible author or maintainer"}'
+  horizon:
+    needs: [fixed, joint]
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: hohz20261230
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path":"formalization","comparator_config_path":"formalization/comparators/horizon.json","formalization_metadata_path":"formalization/metadata/horizon.yaml","authorization_relationship":"I have approval from a responsible author or maintainer"}'
+  correction:
+    needs: [fixed, joint]
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: hocr20261230
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path":"formalization","comparator_config_path":"formalization/comparators/correction.json","formalization_metadata_path":"formalization/metadata/correction.yaml","authorization_relationship":"I have approval from a responsible author or maintainer"}'

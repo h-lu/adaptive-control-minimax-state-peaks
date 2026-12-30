@@ -1,0 +1,13 @@
+{
+  "challenge_module": "PeakReview.Challenge",
+  "solution_module": "PeakReview.Horizon.Solution",
+  "theorem_names": [
+    "StatePeaks.Target.horizonComparison",
+    "StatePeaks.Target.effectiveLimit"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

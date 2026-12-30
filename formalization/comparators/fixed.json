@@ -1,0 +1,14 @@
+{
+  "challenge_module": "PeakReview.Challenge",
+  "solution_module": "PeakReview.Fixed.Solution",
+  "theorem_names": [
+    "StatePeaks.Target.fixedBounds",
+    "StatePeaks.Target.fixedLimits",
+    "StatePeaks.Target.fixedOrder"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -96,6 +96,34 @@ $$
 
 This connects the infinite-time adaptive-control problem to an explicitly bounded finite-horizon problem. Under the additional sufficient condition on the first action stated in the theorem, the two values coincide exactly.
 
+## Lean formalization
+
+[![Official verifier — seven selected principal targets](https://github.com/h-lu/adaptive-control-minimax-state-peaks/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/h-lu/adaptive-control-minimax-state-peaks/actions/workflows/lean.yml)
+
+The [frozen Lean source](formalization/) uses Lean 4.36.0 and a pinned Mathlib revision. The original paper and supporting proofs are unchanged. [Statement.lean](formalization/Statement.lean) gives precise propositions; [Challenge](formalization/PeakReview/Challenge.lean) and existing Solution modules specify corresponding declarations. Certificates are Lean source; compiled objects and exported proof caches are excluded.
+
+**Verification scope (30 December 2026).** All 145 frozen target declarations compiled in Lean and passed the recorded axiom audit. Thirteen principal target declarations passed independent **local** Con-Ron verification, including nine checked in a single run completed after 20 h 34 min. The remaining 132 targets have no full independent-verification verdict. The [local verification receipt](formalization/evidence/PRINCIPAL13-VERDICT.json), [axiom audit](formalization/evidence/all145-axioms.log), and [frozen source manifest](formalization/evidence/FROZEN-SOURCE.sha256) distinguish these scopes. The 6,486 originally frozen files are preserved byte for byte; additions are publication metadata and CI configuration only. The [candidate notes](formalization/README.md) retain historical build documentation; the dated receipt supersedes their earlier outstanding-status statements.
+
+| Principal declaration group | Local independent verification | GitHub official verifier |
+| --- | --- | --- |
+| Fixed: `fixedBounds`, `fixedLimits`, `fixedOrder` | Passed | [Pilot (3)](formalization/comparators/fixed.json) |
+| Joint: `joint` | Passed | [Pilot (1)](formalization/comparators/joint.json) |
+| Horizon: `horizonComparison`, `effectiveLimit` | Passed | [After pilot (2)](formalization/comparators/horizon.json) |
+| Correction: `oneCorrection` | Passed | [After pilot (1)](formalization/comparators/correction.json) |
+| Plane: `plane`, `firstActions`, `planeAttack`, `start` | Passed | Pending, resource-intensive (4) |
+| Storage: `storage`, `branches` | Passed | Pending, resource-intensive (2) |
+
+The GitHub workflow calls the pinned Palomar reusable **full** verification workflow for seven selected principal targets. Its dynamic badge reports only that workflow, not the six resource-intensive targets nor Palomar registry admission. The latter six share a large proof dependency graph and remain pending official validation. Neither local verification nor CI substitutes for external peer review.
+
+Check the frozen source inventory:
+
+```sh
+cd formalization
+sha256sum -c evidence/FROZEN-SOURCE.sha256 --quiet
+```
+
+The original Lean code is Apache-2.0; manuscript licensing remains CC BY 4.0. See [license scope](LICENSE-SCOPE.md).
+
 ## Proof method and reproducibility
 
 The results combine analytic lower bounds, constructive feedback laws, finite-horizon comparison, and exact computer-assisted coverings of continuous uncertainty domains. The planar proof is accompanied by rational and integer certificates: the two large coverings contain 44 signed roots and 3,512,908,988 leaves.
@@ -131,4 +159,4 @@ OpenAI Codex (GPT-6.3 Astra) was used extensively to assist in developing and ch
 
 ## License
 
-The manuscript and its LaTeX source are licensed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). See [LICENSE.md](LICENSE.md) for the scope of the license; scientific records and accompanying reproduction files are preserved as supplied.
+The manuscript and its LaTeX source are licensed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). See [LICENSE.md](PAPER-LICENSE.md) for the scope of the license; scientific records and accompanying reproduction files are preserved as supplied.

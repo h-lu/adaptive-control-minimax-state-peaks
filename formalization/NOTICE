@@ -1,0 +1,9 @@
+Minimax state peaks in adaptive control — Lean formalization
+Copyright 2026 Haibo Lu.
+
+Original Lean formalization code is licensed under Apache License 2.0.
+The relocated real quantifier elimination library retains its upstream
+Apache-2.0 license and notice in PeakReview/Proofs/QE/.
+The scientific manuscript and LaTeX source remain CC BY 4.0
+under their separate original license. Third-party dependencies retain
+their own terms; none are copied into this archive.

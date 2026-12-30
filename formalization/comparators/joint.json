@@ -1,0 +1,12 @@
+{
+  "challenge_module": "PeakReview.Challenge",
+  "solution_module": "PeakReview.Joint.Solution",
+  "theorem_names": [
+    "StatePeaks.Target.joint"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

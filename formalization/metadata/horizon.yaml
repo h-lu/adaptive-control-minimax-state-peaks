@@ -1,0 +1,44 @@
+version: v0.4
+project:
+  name: Minimax state peaks in adaptive control - Horizon
+  description: Exact principal results from the unchanged frozen Lean formalization.
+  authors:
+    - Haibo Lu
+  responsible_maintainers:
+    - Haibo Lu
+  license: Apache-2.0
+classification:
+  arxiv:
+    - math.OC
+  msc2020:
+    - 93C40
+    - 93D21
+sources:
+  - title: Minimax state peaks in adaptive control
+    authors:
+      - Haibo Lu
+    type: paper
+    relationship: formalizes
+    license: CC-BY-4.0
+    location: https://github.com/h-lu/adaptive-control-minimax-state-peaks/blob/c27e8e1f0518a61ac74cfaf1188801e082bfae63/reproduction/output/pdf/complete.pdf
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: Lean 4.36.0 and pinned Mathlib
+  notes: AI-assisted formalization and verification.
+review:
+  status: Local proof verification completed
+  notes: All 145 target declarations compiled and passed the local axiom audit. Thirteen principal declarations passed independent local Con-Ron verification. Official verification is tracked separately by GitHub Actions.
+alignment:
+  statements:
+    - source: Theorem 7.2, (7.4)
+      lean: StatePeaks.Target.horizonComparison
+      module: PeakReview.Horizon.Solution
+      status: proved
+    - source: Theorem 7.2, (7.5)
+      lean: StatePeaks.Target.effectiveLimit
+      module: PeakReview.Horizon.Solution
+      status: proved
+fidelity:
+  divergences: No change to the frozen Lean statements or proofs is made for this CI grouping; only existing declarations are selected. The exact model and quantifiers are in Statement.lean and the frozen Challenge.
