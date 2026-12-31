@@ -1,0 +1,16 @@
+name: Lean official verifier (Plane initial targets)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  plane-initial:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: hopi20261231
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path":"formalization","comparator_config_path":"formalization/comparators/plane-initial.json","formalization_metadata_path":"formalization/metadata/plane-initial/formalization.yaml","authorization_relationship":"I have approval from a responsible author or maintainer"}'

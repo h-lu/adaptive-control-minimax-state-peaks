@@ -1,0 +1,44 @@
+version: v0.4
+project:
+  name: Minimax state peaks in adaptive control - Plane initial targets
+  description: Exact principal results from the unchanged frozen Lean formalization.
+  authors:
+    - Haibo Lu
+  responsible_maintainers:
+    - Haibo Lu
+  license: Apache-2.0
+classification:
+  arxiv:
+    - math.OC
+  msc2020:
+    - 93C40
+    - 93D21
+sources:
+  - title: Minimax state peaks in adaptive control
+    authors:
+      - Haibo Lu
+    type: paper
+    relationship: formalizes
+    license: CC-BY-4.0
+    location: https://github.com/h-lu/adaptive-control-minimax-state-peaks/blob/c27e8e1f0518a61ac74cfaf1188801e082bfae63/reproduction/output/pdf/complete.pdf
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: Lean 4.36.0 and pinned Mathlib
+  notes: AI-assisted formalization and verification.
+review:
+  status: Local proof verification completed
+  notes: Two selected planar targets passed exact local comparison, standard axiom audit, and three local kernel replays. Hosted verification is tracked separately.
+alignment:
+  statements:
+    - source: Proposition 2.1, fixed-plant attack
+      lean: StatePeaks.Target.planeAttack
+      module: PeakReview.PlaneInitial.Solution
+      status: proved
+    - source: Proposition 4.3, first-action override
+      lean: StatePeaks.Target.start
+      module: PeakReview.PlaneInitial.Solution
+      status: proved
+fidelity:
+  divergences: The frozen original definitions and theorem types are preserved. The independent PlanarChallenge module aligns an auxiliary numeral instance with the same proof value as Statement; two selected declarations are checked by the unchanged comparator. The original paper, shared definitions, and earlier solution proof sources are unchanged.
