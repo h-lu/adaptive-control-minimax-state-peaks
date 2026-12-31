@@ -1,6 +1,8 @@
 module
 
-public import PeakReview.Proofs.BoxResult
+public import PeakReview.CorrectionProof.Connect
+public import PeakReview.CorrectionProof.High
+public import PeakReview.CorrectionProof.Low
 
 /-! The single correction on the actual trajectory. -/
 
@@ -31,4 +33,5 @@ theorem Target.oneCorrection :
         fits F A ∧
         K h i = coefficients F z i -
           if ¬ already D o ∧ fires D o z i then shift D (previous o) z i else 0 := by
-  exact Proof.oneCorrection
+  exact Proof.CorrectionProof.finish Proof.CorrectionProof.HighTree.check_root
+    Proof.CorrectionProof.LowTree.check_root

@@ -1,0 +1,99 @@
+{
+  "scope": "StatePeaks.Target.oneCorrection only. Local evidence; hosted independent verification pending.",
+  "previous_public_commit": "11c14c47aa0ea45f2cb5d12654d0695e3e5d1353",
+  "previous_source_solution_sha256": "03a3b6007e6a584fbe7a3e8d06e67164ff34722158ca3ee6709c87cc991db060",
+  "exact_statement_sha256": "926bd782dc19dcff6cafd599c07faee30e544a77f73df04a8e2549728f3f4465",
+  "candidate_solution_sha256": "5d7a82e5894812c6d273a647d4db5c8912dda3adae853b9715cc4dbb10ced524",
+  "challenge_sha256": "a5a5e3c08ac9befa22cf18930ccc6a1a9287218f125301bcdff4f0a8c6961b9f",
+  "source_manifest_sha256": "b20590ac4ae894839c34b410534b00b6572ac1c12244d748fbac428c705299f6",
+  "original_frozen_files": 6486,
+  "changed_existing_paths": [
+    "PeakReview/Correction/Solution.lean"
+  ],
+  "new_correction_modules": 54,
+  "correction_closure_before": 787,
+  "correction_closure_after": 169,
+  "remaining_61_groups_unchanged": true,
+  "historic_checks": {
+    "local_principal_targets": 13,
+    "all_compiled_targets": 145,
+    "official_6_run": "https://github.com/h-lu/adaptive-control-minimax-state-peaks/actions/runs/52728695742",
+    "previous_correction_timeout": "https://github.com/h-lu/adaptive-control-minimax-state-peaks/actions/runs/52766481258",
+    "scope": "Historical receipts, not new-commit official results."
+  },
+  "comparison": {
+    "unmodified_Lake_compareAt": "pass",
+    "unmodified_Lake_checkAxioms": "pass",
+    "type_exact": true,
+    "type_graph_nodes": 12158,
+    "mismatches": 0,
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ]
+  },
+  "export": {
+    "solution_bytes": 115802836,
+    "solution_sha256": "2fea659d31f183b20810739e70e11638193857ffb52fd32be408cf09329293ca",
+    "challenge_bytes": 46740338,
+    "challenge_sha256": "a17ef052b7f68990156829cc16e78803f228561aa7bf7aae8ba259be4f2809f4"
+  },
+  "local_stages": {
+    "build": {
+      "returncode": 0,
+      "elapsed_seconds": 426.829,
+      "maxrss_kib": 1982684,
+      "sampled_peak_pss_kib": 3015578
+    },
+    "challenge-export": {
+      "returncode": 0,
+      "elapsed_seconds": 2.001,
+      "maxrss_kib": 3450180,
+      "sampled_peak_pss_kib": 154
+    },
+    "solution-export": {
+      "returncode": 0,
+      "elapsed_seconds": 3.972,
+      "maxrss_kib": 3560724,
+      "sampled_peak_pss_kib": 3034717
+    },
+    "compare": {
+      "returncode": 0,
+      "elapsed_seconds": 4.243,
+      "maxrss_kib": 954196,
+      "sampled_peak_pss_kib": 555212
+    },
+    "default": {
+      "returncode": 0,
+      "elapsed_seconds": 874.466,
+      "maxrss_kib": 3492968,
+      "sampled_peak_pss_kib": 3491811
+    },
+    "conron": {
+      "returncode": 0,
+      "elapsed_seconds": 810.2,
+      "maxrss_kib": 1837732,
+      "sampled_peak_pss_kib": 1736101
+    },
+    "nanoda": {
+      "returncode": 0,
+      "elapsed_seconds": 189.298,
+      "maxrss_kib": 1238688,
+      "sampled_peak_pss_kib": 1087759
+    }
+  },
+  "local_conron": {
+    "accepted_declarations": 22624,
+    "sha256": "4e5616d94374cae37324dad2594f6230c2bb2297240249fc78ff508f3bc5acef",
+    "official_expected_sha256": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+    "same_version_as_official": false
+  },
+  "caveat": "Local canonical Challenge object digest differs from the previous hosted report although Challenge source and local exact comparisons match. Hosted execution remains necessary.",
+  "local_timed_subtotal_seconds": 2311.009,
+  "original_certificate_leaves": 2686807,
+  "candidate_certificate_leaves": 211737,
+  "pipeline_commit": "e6254aed82dfc3bace3b4a7109c2c29a1cca56e8",
+  "execution_profile": "palomar-standard-v1",
+  "local_evidence_manifest_sha256": "13accc731587a11d1d8a8d18f6cf2d5bbf1916c54529be433717f246695c6076"
+}

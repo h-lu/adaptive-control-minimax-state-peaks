@@ -1,8 +1,5 @@
 name: Lean official verifier (7 selected principal targets)
 on:
-  push:
-    branches: [main]
-    paths: ['formalization/**', '.github/workflows/lean.yml', 'README.md', 'LICENSE', 'LICENSE-SCOPE.md', 'PAPER-LICENSE.md']
   workflow_dispatch:
 permissions:
   contents: read

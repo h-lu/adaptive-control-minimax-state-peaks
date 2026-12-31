@@ -1,0 +1,220 @@
+module
+
+public import PeakReview.CorrectionProof.Cover
+
+/-!
+Low enclosure, leaves 14100 through 18756 of 138559.
+Each natural literal stores five-bit instructions in preorder, low bits first.
+A branch consumes both children. Each terminal requires its exact leaf check.
+-/
+
+@[expose] public section
+
+namespace StatePeaks.Proof.CorrectionProof.LowTree
+
+set_option maxHeartbeats 12000000
+set_option maxRecDepth 16384
+
+theorem check_llllllrlrrllrrlrrll : (((((((((((((((((((extended.l 0).l 2).l 1).l 0).l 3).l 2).r 3).l 1).r 4).r 0).l 1).l 0).r 1).r 3).l 0).r 1).r 4).l 3).l 0).ok := by
+  apply Job.checked _ 16 0x14a3280a42940520ca519483294652806129405214a4094a329481014a129420194a12942029403214a4114a0290a500ca52146129425114a118025284a12940518ca519401294a2114a029061014a0290a329405184a501465280a408065284a028ca50146429405214a2184a501485288652940228c2029425194a100c8528045288a5014812940520ca50146528025280a3204a5094a029405184a2114a128ca509460080a50148528c25280a42940100ca5008a501405194a028c25280a32940518405280a500464088a5284a3114a0214a50146520825280a12906329485194a3094a028ca3294051946129425190a5214252840528065280a32044528ca510464
+  decide +kernel
+
+theorem check_llllllrlrrllrrlrrlr : (((((((((((((((((((extended.l 0).l 2).l 1).l 0).l 3).l 2).r 3).l 1).r 4).r 0).l 1).l 0).r 1).r 3).l 0).r 1).r 4).l 3).r 0).ok := by
+  apply Job.checked _ 14 0x14a0294a528000014a128ca500c85080a5014a028405290a500ca5214a0214a029025280a4180a5094a129425200a520c0129425280a3014a028c23014a1294852802029405214a0194a028065280a429403080a52848528ca52040321445284a501425284a129465094a0080002940528405280a429483294032940519461010a5208222948529025280a4294832942520405294202942418ca501465194a5000a3094a128ca32942519460014a029405188a510c85284a5094602942528405180a50146519025290a520ca518464
+  decide +kernel
+
+theorem check_llllllrlrrllrrlrrl : ((((((((((((((((((extended.l 0).l 2).l 1).l 0).l 3).l 2).r 3).l 1).r 4).r 0).l 1).l 0).r 1).r 3).l 0).r 1).r 4).l 3).ok :=
+  Job.join _ 0 check_llllllrlrrllrrlrrll check_llllllrlrrllrrlrrlr
+
+theorem check_llllllrlrrllrrlrrrllll : ((((((((((((((((((((((extended.l 0).l 2).l 1).l 0).l 3).l 2).r 3).l 1).r 4).r 0).l 1).l 0).r 1).r 3).l 0).r 1).r 4).r 3).l 2).l 4).l 0).l 1).ok := by
+  apply Job.checked _ 12 0x14a4280a4284a02940519465290a3094a4284a500c85290a32946429481014a028ca5190632942521405290a12942029425010a520c64294a1290a5200a501465280832940529064184a5088a5290a1290a50146520ca519405214a4080a52140520460
+  decide +kernel
+
+theorem check_llllllrlrrllrrlrrrlllrl : (((((((((((((((((((((((extended.l 0).l 2).l 1).l 0).l 3).l 2).r 3).l 1).r 4).r 0).l 1).l 0).r 1).r 3).l 0).r 1).r 4).r 3).l 2).l 4).l 0).r 1).l 3).ok := by
+  apply Job.checked _ 12 0x14a12948528402294a500845114a0290a500ca500c25284a2294050946528ca300405280a428ca50146129425114a028c20204a5214a5214012884529405288a2008a5114a2094a400420294a0114a028c652940229405184252944229405194a320403294a0114a500825284a5080a500ca501464094a0294a028025108a51142528405284a020405284a3294242946529020190a529002
+  decide +kernel
+
+theorem check_llllllrlrrllrrlrrrlllrr : (((((((((((((((((((((((extended.l 0).l 2).l 1).l 0).l 3).l 2).r 3).l 1).r 4).r 0).l 1).l 0).r 1).r 3).l 0).r 1).r 4).r 3).l 2).l 4).l 0).r 1).r 3).ok := by
+  apply Job.checked _ 15 0x14a5094a429484108a5288a5104a511421104a5088a509445080a52944228025294a50842529480114a508402094a129420114a528845004a5294a1084a529002294a108041294252840220ca5284a5214a4208452944528825288a10882528445284a228405294a2104a5288a5114a128821104a5088a529421094a1100a52944209445280a42940329403094a2294452802101064294a12940511405284a50082528045280a329425104a229445290a008082294a429480114a4094a4290a1014a3290a129480204a5088a5294212944500445114a4280a52102029465214a4194a32902528ca429481014a4280a4094a4280a5210a520404184a5208a52948529002294a429480104a5288452942510820294a129420114250046528040
+  decide +kernel
+
+theorem check_llllllrlrrllrrlrrrlllr : ((((((((((((((((((((((extended.l 0).l 2).l 1).l 0).l 3).l 2).r 3).l 1).r 4).r 0).l 1).l 0).r 1).r 3).l 0).r 1).r 4).r 3).l 2).l 4).l 0).r 1).ok :=
+  Job.join _ 3 check_llllllrlrrllrrlrrrlllrl check_llllllrlrrllrrlrrrlllrr
+
+theorem check_llllllrlrrllrrlrrrlll : (((((((((((((((((((((extended.l 0).l 2).l 1).l 0).l 3).l 2).r 3).l 1).r 4).r 0).l 1).l 0).r 1).r 3).l 0).r 1).r 4).r 3).l 2).l 4).l 0).ok :=
+  Job.join _ 1 check_llllllrlrrllrrlrrrllll check_llllllrlrrllrrlrrrlllr
+
+theorem check_llllllrlrrllrrlrrrllrl : ((((((((((((((((((((((extended.l 0).l 2).l 1).l 0).l 3).l 2).r 3).l 1).r 4).r 0).l 1).l 0).r 1).r 3).l 0).r 1).r 4).r 3).l 2).l 4).r 0).l 1).ok := by
+  apply Job.checked _ 13 0x5280a5290052902029405094a02948428405280a5080a528005280a3214a0294800806528044294a1014a5010a520401294a129425080a528c85290252902029485280a4014a4094a0284a4014a42902029405214a029065284a0094a0290a1010a50148509401180a52900229405094a0284a50142528020014a129405080a501465194a5000a3080a521425194a4284a508c042948529005280a4194a029400084a501465280a3214a028ca501023014a5080a50146528c20294a1014a0204a5094a1014a0194a028c85280a329401080a5014852902528ca520403214a520043
+  decide +kernel
+
+theorem check_llllllrlrrllrrlrrrllrrl : (((((((((((((((((((((((extended.l 0).l 2).l 1).l 0).l 3).l 2).r 3).l 1).r 4).r 0).l 1).l 0).r 1).r 3).l 0).r 1).r 4).r 3).l 2).l 4).r 0).r 1).l 2).ok := by
+  apply Job.checked _ 2 0x529480
+  decide +kernel
+
+theorem check_llllllrlrrllrrlrrrllrrrl : ((((((((((((((((((((((((extended.l 0).l 2).l 1).l 0).l 3).l 2).r 3).l 1).r 4).r 0).l 1).l 0).r 1).r 3).l 0).r 1).r 4).r 3).l 2).l 4).r 0).r 1).r 2).l 3).ok := by
+  apply Job.checked _ 12 0x14a129425080a529483194a2094a2294a000425100a5014a5014a2008252904529402294a128c01294a5004a2114a128ca519460080a5114a4094a5008a520405284a50806429402080a5284a3014a028c85280a5094a128400094a1290a5094802940520ca501465280a3014a028c8100ca521405014a028ca4194a508045114a0290a5094802940520c25280a5290a51004129482294252840528065280a320405290a329405204a519485280a408064
+  decide +kernel
+
+theorem check_llllllrlrrllrrlrrrllrrrrll : ((((((((((((((((((((((((((extended.l 0).l 2).l 1).l 0).l 3).l 2).r 3).l 1).r 4).r 0).l 1).l 0).r 1).r 3).l 0).r 1).r 4).r 3).l 2).l 4).r 0).r 1).r 2).r 3).l 4).l 0).ok := by
+  apply Job.checked _ 12 0x5280a52842528001294a4008a529400114a1014a0294a0014a2008252804129425284a521420114a2294402942528041080a5014a5084a50002529480114a509442294a500041288a5094a51082510025284a5094a42840229445290a4094a228401010a529002294a02940510045294a50000229445294a300801094a5014a028802294a0094a029425284a300041214a52004329425280a50944011445280a429400094a501463294812942520085290a02948409445290a42948129485080a1014a0290a5004a50148329405194a50808129405214a008ca509465288a1014a028c85280a4194a4280a529003080a5284022940519465280a328c25284a329465180a50146101061
+  decide +kernel
+
+theorem check_llllllrlrrllrrlrrrllrrrrlr : ((((((((((((((((((((((((((extended.l 0).l 2).l 1).l 0).l 3).l 2).r 3).l 1).r 4).r 0).l 1).l 0).r 1).r 3).l 0).r 1).r 4).r 3).l 2).l 4).r 0).r 1).r 2).r 3).l 4).r 0).ok := by
+  apply Job.checked _ 13 0x5284a5094a12840029405290a529020114a12944528020294a0114a22944108025284402944529440094a029425280a100025114a02948529481008a501445280a50146228825294022944528821004a508804288a52840529400294252940028400294a428401014a1294a001420294252940028405290a501463294052040529424294800808529041294a209445294a42802129422014a528401288a5114a2294051842021445280a129425094a1284a52146528420000a5094a028405280a4294a4004a508c0428823
+  decide +kernel
+
+theorem check_llllllrlrrllrrlrrrllrrrrl : (((((((((((((((((((((((((extended.l 0).l 2).l 1).l 0).l 3).l 2).r 3).l 1).r 4).r 0).l 1).l 0).r 1).r 3).l 0).r 1).r 4).r 3).l 2).l 4).r 0).r 1).r 2).r 3).l 4).ok :=
+  Job.join _ 0 check_llllllrlrrllrrlrrrllrrrrll check_llllllrlrrllrrlrrrllrrrrlr
+
+theorem check_llllllrlrrllrrlrrrllrrrrrl : ((((((((((((((((((((((((((extended.l 0).l 2).l 1).l 0).l 3).l 2).r 3).l 1).r 4).r 0).l 1).l 0).r 1).r 3).l 0).r 1).r 4).r 3).l 2).l 4).r 0).r 1).r 2).r 3).r 4).l 0).ok := by
+  apply Job.checked _ 13 0x14a0294a1094a0004a5008a5290452840529482294a21002528041294052942129400094a0114a5188a5080a5014a029440104a50082429425290a5080a5014a101045280a5084a5214a1014a42942020820294a501440114a529400008a5114a5280020042529405280a2008a5294a000045288a5294001002120ca5214a1008a528005280a129405094a008005284a5014a128802288a5014a4294800048529485090a50940500025284a22948501401294450940028405284a509420294252942028c25114a1294250802029445294212942028825294622944528821014a5108a5004a229481294852142029425194a128c05290a12940518083080a529402114a5014a128802094a4114a5080a50942528ca128400094a5004a2294a1014a020465288a528425114a128801294a500045284a5008202948521425284a4014a028ca50106101065290a508041
+  decide +kernel
+
+theorem check_llllllrlrrllrrlrrrllrrrrrr : ((((((((((((((((((((((((((extended.l 0).l 2).l 1).l 0).l 3).l 2).r 3).l 1).r 4).r 0).l 1).l 0).r 1).r 3).l 0).r 1).r 4).r 3).l 2).l 4).r 0).r 1).r 2).r 3).r 4).r 0).ok := by
+  apply Job.checked _ 11 0x5294a4200a529001294a0094a5014a20082529424294a501045294a001020094a429481100a528025114a5280212942200ca521425290a5290a1200a529001014a1294a1014a129425280a100080184a528c22
+  decide +kernel
+
+theorem check_llllllrlrrllrrlrrrllrrrrr : (((((((((((((((((((((((((extended.l 0).l 2).l 1).l 0).l 3).l 2).r 3).l 1).r 4).r 0).l 1).l 0).r 1).r 3).l 0).r 1).r 4).r 3).l 2).l 4).r 0).r 1).r 2).r 3).r 4).ok :=
+  Job.join _ 0 check_llllllrlrrllrrlrrrllrrrrrl check_llllllrlrrllrrlrrrllrrrrrr
+
+theorem check_llllllrlrrllrrlrrrllrrrr : ((((((((((((((((((((((((extended.l 0).l 2).l 1).l 0).l 3).l 2).r 3).l 1).r 4).r 0).l 1).l 0).r 1).r 3).l 0).r 1).r 4).r 3).l 2).l 4).r 0).r 1).r 2).r 3).ok :=
+  Job.join _ 4 check_llllllrlrrllrrlrrrllrrrrl check_llllllrlrrllrrlrrrllrrrrr
+
+theorem check_llllllrlrrllrrlrrrllrrr : (((((((((((((((((((((((extended.l 0).l 2).l 1).l 0).l 3).l 2).r 3).l 1).r 4).r 0).l 1).l 0).r 1).r 3).l 0).r 1).r 4).r 3).l 2).l 4).r 0).r 1).r 2).ok :=
+  Job.join _ 3 check_llllllrlrrllrrlrrrllrrrl check_llllllrlrrllrrlrrrllrrrr
+
+theorem check_llllllrlrrllrrlrrrllrr : ((((((((((((((((((((((extended.l 0).l 2).l 1).l 0).l 3).l 2).r 3).l 1).r 4).r 0).l 1).l 0).r 1).r 3).l 0).r 1).r 4).r 3).l 2).l 4).r 0).r 1).ok :=
+  Job.join _ 2 check_llllllrlrrllrrlrrrllrrl check_llllllrlrrllrrlrrrllrrr
+
+theorem check_llllllrlrrllrrlrrrllr : (((((((((((((((((((((extended.l 0).l 2).l 1).l 0).l 3).l 2).r 3).l 1).r 4).r 0).l 1).l 0).r 1).r 3).l 0).r 1).r 4).r 3).l 2).l 4).r 0).ok :=
+  Job.join _ 1 check_llllllrlrrllrrlrrrllrl check_llllllrlrrllrrlrrrllrr
+
+theorem check_llllllrlrrllrrlrrrll : ((((((((((((((((((((extended.l 0).l 2).l 1).l 0).l 3).l 2).r 3).l 1).r 4).r 0).l 1).l 0).r 1).r 3).l 0).r 1).r 4).r 3).l 2).l 4).ok :=
+  Job.join _ 0 check_llllllrlrrllrrlrrrlll check_llllllrlrrllrrlrrrllr
+
+theorem check_llllllrlrrllrrlrrrlrlll : (((((((((((((((((((((((extended.l 0).l 2).l 1).l 0).l 3).l 2).r 3).l 1).r 4).r 0).l 1).l 0).r 1).r 3).l 0).r 1).r 4).r 3).l 2).r 4).l 0).l 1).l 0).ok := by
+  apply Job.checked _ 12 0x14a5094a0114a5084a500825290a02948428025284a5280022940519465280a3094a229401004a5094a500045290a028ca52146009065284a229485004a5204a5214202944528825290a3094a028ca32946500403214a5214a4194a3214a4094a4290a100ca521485094a40102528443
+  decide +kernel
+
+theorem check_llllllrlrrllrrlrrrlrllr : (((((((((((((((((((((((extended.l 0).l 2).l 1).l 0).l 3).l 2).r 3).l 1).r 4).r 0).l 1).l 0).r 1).r 3).l 0).r 1).r 4).r 3).l 2).r 4).l 0).l 1).r 0).ok := by
+  apply Job.checked _ 16 0x5294a0010a521425000a1280a5094a5200a52040529480094a129425080a5288a50944128845280a501420080a5094a028401214a1114a129445284a2094a5000a51002529421294022942528825114a20048229482294a0214a4014a4094a0290a520401014a0284a5014252802029445280a328c25280a12940509460080a501465194a5000a3094a028ca50146129423010632948529025280a428405290a128005094052944029405200a501483294a3014a3004a5014652808329425280a1014a3284012942229405194a3094a328405280a3194a028ca518024294a5084a5014a400845114a0290a50146520c2528ca4280a50102029405214a029005280a4194a0290a500ca50140308c64294a5000a5204a5014a42142029405094a5200a520ca500405284a50142029485194a30808329485014a4214a4094a129005290a329405184a52146528c201906129422
+  decide +kernel
+
+theorem check_llllllrlrrllrrlrrrlrll : ((((((((((((((((((((((extended.l 0).l 2).l 1).l 0).l 3).l 2).r 3).l 1).r 4).r 0).l 1).l 0).r 1).r 3).l 0).r 1).r 4).r 3).l 2).r 4).l 0).l 1).ok :=
+  Job.join _ 0 check_llllllrlrrllrrlrrrlrlll check_llllllrlrrllrrlrrrlrllr
+
+theorem check_llllllrlrrllrrlrrrlrlrl : (((((((((((((((((((((((extended.l 0).l 2).l 1).l 0).l 3).l 2).r 3).l 1).r 4).r 0).l 1).l 0).r 1).r 3).l 0).r 1).r 4).r 3).l 2).r 4).l 0).r 1).l 2).ok := by
+  apply Job.checked _ 2 0x14a129420
+  decide +kernel
+
+theorem check_llllllrlrrllrrlrrrlrlrrl : ((((((((((((((((((((((((extended.l 0).l 2).l 1).l 0).l 3).l 2).r 3).l 1).r 4).r 0).l 1).l 0).r 1).r 3).l 0).r 1).r 4).r 3).l 2).r 4).l 0).r 1).r 2).l 3).ok := by
+  apply Job.checked _ 14 0x5284a529002294a1294a411401114a1294a0094a5210a52882028c25280a5010452948228ca5094a42948010402094a4294a408041294a50148520c650142529480114a528421294a40082329485194a51140129482114a5084a329405194a029420094a229425104a20082029425290a50804529425288a0088a5094a5084a528002294852880519445284a500801104a528402294a500845294250144229405214a0194a01842528445284a5294022942528041104a508804094a521483280a1294a4008a528045294212940208465294a428025108a528425284a5080a5114452940008041294a2114a4294a4294400944208c04
+  decide +kernel
+
+theorem check_llllllrlrrllrrlrrrlrlrrr : ((((((((((((((((((((((((extended.l 0).l 2).l 1).l 0).l 3).l 2).r 3).l 1).r 4).r 0).l 1).l 0).r 1).r 3).l 0).r 1).r 4).r 3).l 2).r 4).l 0).r 1).r 2).r 3).ok := by
+  apply Job.checked _ 13 0x14a429463294452840529402088a5094a3180a52948211465294a0108a5080252840429485214a029482294a501040114a42948528425290a501042094a4294250040129425290a1014a4284a5214a408082294a12948529025284a229481014a2294251040229405094a5008a50040529402294a0004a529400114a500820204a528425294a410825294a0114a228422080a5094a1008a5094a229420288a5094a41144129445284a208045294a4008a5288a2100a5094a0294a000041294a520045290a029404094a51144229481010252844529421294a500841294a5008a521405004412942201061294a4280a1294242948528425290a520405288a509441008a5294841142500460
+  decide +kernel
+
+theorem check_llllllrlrrllrrlrrrlrlrr : (((((((((((((((((((((((extended.l 0).l 2).l 1).l 0).l 3).l 2).r 3).l 1).r 4).r 0).l 1).l 0).r 1).r 3).l 0).r 1).r 4).r 3).l 2).r 4).l 0).r 1).r 2).ok :=
+  Job.join _ 3 check_llllllrlrrllrrlrrrlrlrrl check_llllllrlrrllrrlrrrlrlrrr
+
+theorem check_llllllrlrrllrrlrrrlrlr : ((((((((((((((((((((((extended.l 0).l 2).l 1).l 0).l 3).l 2).r 3).l 1).r 4).r 0).l 1).l 0).r 1).r 3).l 0).r 1).r 4).r 3).l 2).r 4).l 0).r 1).ok :=
+  Job.join _ 2 check_llllllrlrrllrrlrrrlrlrl check_llllllrlrrllrrlrrrlrlrr
+
+theorem check_llllllrlrrllrrlrrrlrl : (((((((((((((((((((((extended.l 0).l 2).l 1).l 0).l 3).l 2).r 3).l 1).r 4).r 0).l 1).l 0).r 1).r 3).l 0).r 1).r 4).r 3).l 2).r 4).l 0).ok :=
+  Job.join _ 1 check_llllllrlrrllrrlrrrlrll check_llllllrlrrllrrlrrrlrlr
+
+theorem check_llllllrlrrllrrlrrrlrrl : ((((((((((((((((((((((extended.l 0).l 2).l 1).l 0).l 3).l 2).r 3).l 1).r 4).r 0).l 1).l 0).r 1).r 3).l 0).r 1).r 4).r 3).l 2).r 4).r 0).l 1).ok := by
+  apply Job.checked _ 14 0x14a52908029401294a129405280a1000a52900529025280a1294012948529404014a4094a008004294a121401180a5094a12942508005284a501425294a1010a508400294a02840129425284a5094a128400014a0284a5014a128c052942520025280a520460214a520045284a529484014a408025294202942528ca1014a028c802942529480294810046400ca529002
+  decide +kernel
+
+theorem check_llllllrlrrllrrlrrrlrrrl : (((((((((((((((((((((((extended.l 0).l 2).l 1).l 0).l 3).l 2).r 3).l 1).r 4).r 0).l 1).l 0).r 1).r 3).l 0).r 1).r 4).r 3).l 2).r 4).r 0).r 1).l 2).ok := by
+  apply Job.checked _ 2 0x529480
+  decide +kernel
+
+theorem check_llllllrlrrllrrlrrrlrrrrl : ((((((((((((((((((((((((extended.l 0).l 2).l 1).l 0).l 3).l 2).r 3).l 1).r 4).r 0).l 1).l 0).r 1).r 3).l 0).r 1).r 4).r 3).l 2).r 4).r 0).r 1).r 2).l 3).ok := by
+  apply Job.checked _ 12 0x14a1294a001420294052940528802094a4114a5080a52940128845114a0294a50808008025294a1000a509425294a1200a521464180a529005294a0014a428403004a2294a0014a0284a52884128801180a501425280a1284a528c852842528420014a0294a029440104a5208a528405294a1008a5094a2294a100401014a2294a0004a529420114a528002294052940200420214a0104a528c0528c85284a1014a0280a1094a5080a5214a4080a5094a101065114a1294a1214a0080a528c65294420944008c04
+  decide +kernel
+
+theorem check_llllllrlrrllrrlrrrlrrrrr : ((((((((((((((((((((((((extended.l 0).l 2).l 1).l 0).l 3).l 2).r 3).l 1).r 4).r 0).l 1).l 0).r 1).r 3).l 0).r 1).r 4).r 3).l 2).r 4).r 0).r 1).r 2).r 3).ok := by
+  apply Job.checked _ 14 0x14a129425284a1000a521425294a50008029443294a519001014a4294a4014a40802529481110a5094a2294a000405294a420025284a5200a5014a1084a5094a429424014a42948529080088052948229465280a2100a52880529422294a22948110001194a5000452948029481294a508085294a0208a52940020405290a5280a120020294a400825280a52802528001294a3214a1014a4294a520080084a52840529480088a521425290a5080a5214a101045280a5084a5094a4294240082029485290a5014a41004529401294a0014a129420294a20944000823294a1008a5214a4294050900529480094a1288a50140129445094002840529460294012944529400094a5008a5114a208405290a12944528025294000802029485280a5184a2014a508025280a5014a0094a1004a5094a429481008a5290052902529401288a500405280a50142029405114a0294802948308061010652948010480
+  decide +kernel
+
+theorem check_llllllrlrrllrrlrrrlrrrr : (((((((((((((((((((((((extended.l 0).l 2).l 1).l 0).l 3).l 2).r 3).l 1).r 4).r 0).l 1).l 0).r 1).r 3).l 0).r 1).r 4).r 3).l 2).r 4).r 0).r 1).r 2).ok :=
+  Job.join _ 3 check_llllllrlrrllrrlrrrlrrrrl check_llllllrlrrllrrlrrrlrrrrr
+
+theorem check_llllllrlrrllrrlrrrlrrr : ((((((((((((((((((((((extended.l 0).l 2).l 1).l 0).l 3).l 2).r 3).l 1).r 4).r 0).l 1).l 0).r 1).r 3).l 0).r 1).r 4).r 3).l 2).r 4).r 0).r 1).ok :=
+  Job.join _ 2 check_llllllrlrrllrrlrrrlrrrl check_llllllrlrrllrrlrrrlrrrr
+
+theorem check_llllllrlrrllrrlrrrlrr : (((((((((((((((((((((extended.l 0).l 2).l 1).l 0).l 3).l 2).r 3).l 1).r 4).r 0).l 1).l 0).r 1).r 3).l 0).r 1).r 4).r 3).l 2).r 4).r 0).ok :=
+  Job.join _ 1 check_llllllrlrrllrrlrrrlrrl check_llllllrlrrllrrlrrrlrrr
+
+theorem check_llllllrlrrllrrlrrrlr : ((((((((((((((((((((extended.l 0).l 2).l 1).l 0).l 3).l 2).r 3).l 1).r 4).r 0).l 1).l 0).r 1).r 3).l 0).r 1).r 4).r 3).l 2).r 4).ok :=
+  Job.join _ 0 check_llllllrlrrllrrlrrrlrl check_llllllrlrrllrrlrrrlrr
+
+theorem check_llllllrlrrllrrlrrrl : (((((((((((((((((((extended.l 0).l 2).l 1).l 0).l 3).l 2).r 3).l 1).r 4).r 0).l 1).l 0).r 1).r 3).l 0).r 1).r 4).r 3).l 2).ok :=
+  Job.join _ 4 check_llllllrlrrllrrlrrrll check_llllllrlrrllrrlrrrlr
+
+theorem check_llllllrlrrllrrlrrrr : (((((((((((((((((((extended.l 0).l 2).l 1).l 0).l 3).l 2).r 3).l 1).r 4).r 0).l 1).l 0).r 1).r 3).l 0).r 1).r 4).r 3).r 2).ok := by
+  apply Job.checked _ 13 0x5290a5014a528c0029465194a0090a52800128405294652142528ca128405280a1294012942511420008a521481014a0294a528000014a529400014a328c83294012840029425294a418ca0284a501425284a50040029405280252942518805280a429403190a528405280a42840110065294a3284a1000a50946528ca0014a129401080a529401094a52942000025284a5080a509421014a528401294a1014a328c20190a5280a4004a5280a22940129401294a319480114a518ca42946518ca021420294a528ca321420014a0284a519463014a0294832948329465184a509463214a521462294842946520c0529405214a4180a52146008c82
+  decide +kernel
+
+theorem check_llllllrlrrllrrlrrr : ((((((((((((((((((extended.l 0).l 2).l 1).l 0).l 3).l 2).r 3).l 1).r 4).r 0).l 1).l 0).r 1).r 3).l 0).r 1).r 4).r 3).ok :=
+  Job.join _ 2 check_llllllrlrrllrrlrrrl check_llllllrlrrllrrlrrrr
+
+theorem check_llllllrlrrllrrlrr : (((((((((((((((((extended.l 0).l 2).l 1).l 0).l 3).l 2).r 3).l 1).r 4).r 0).l 1).l 0).r 1).r 3).l 0).r 1).r 4).ok :=
+  Job.join _ 3 check_llllllrlrrllrrlrrl check_llllllrlrrllrrlrrr
+
+theorem check_llllllrlrrllrrrl : ((((((((((((((((extended.l 0).l 2).l 1).l 0).l 3).l 2).r 3).l 1).r 4).r 0).l 1).l 0).r 1).r 3).r 0).l 1).ok := by
+  apply Job.checked _ 12 0x5294a1014a1284a509425290a12940100005284a5080a501425284a1294a1214a108000188a5094a129405080052942528405290a12948508005280a5094a028400294252840519065294202940520022014a429485290a520000294052142528400294a1014a020ca52800529065280a129001214a5010a520ca5214a4184a50948528465280a1194a12942320064
+  decide +kernel
+
+theorem check_llllllrlrrllrrrrll : ((((((((((((((((((extended.l 0).l 2).l 1).l 0).l 3).l 2).r 3).l 1).r 4).r 0).l 1).l 0).r 1).r 3).r 0).r 1).l 4).l 3).ok := by
+  apply Job.checked _ 7 0x5294802948508ca52808529025290a520464294a1014a1214a428465290a520ca50046528ca5204a5194a408c80
+  decide +kernel
+
+theorem check_llllllrlrrllrrrrlrl : (((((((((((((((((((extended.l 0).l 2).l 1).l 0).l 3).l 2).r 3).l 1).r 4).r 0).l 1).l 0).r 1).r 3).r 0).r 1).l 4).r 3).l 4).ok := by
+  apply Job.checked _ 12 0x14a1294a2214a2194a128c2029465294802948129483010a5280a0284a500ca5190a50146329485190a52148529061114a5080a5090a5094a100ca50146528085280a428c2029425194a42840329405214a0194a0190a229465214a428025280a428405284a508065284a5080a3214a410440294a3014a51808528ca5004a42940508c03
+  decide +kernel
+
+theorem check_llllllrlrrllrrrrlrr : (((((((((((((((((((extended.l 0).l 2).l 1).l 0).l 3).l 2).r 3).l 1).r 4).r 0).l 1).l 0).r 1).r 3).r 0).r 1).l 4).r 3).r 4).ok := by
+  apply Job.checked _ 16 0x14a1294012942528025284a50942029421000a5280a5014a52840128400294a5080a1014a02946519485290612940528ca300405280a5190a521460190a528001114a129425080a5014a028405290a5084a5194a4094a5090a520c20014a4284a501425284a501420200252942029405280a20944029405284a5214a008001194a1100a501425280a12942528020014a129420294a1014a028c20294252840528064294a1014a0284a509460014a12942029403204a508805294802948329405214a0194a0290a308064288a528405284a5094a028400294a100405284a5094a0080a5014a3214a028ca1014a029065290a02940520c20214a410445290a329485284a3014a028c25280a3180a528405284a3014a0190a521425294202942429423014a1294202940320460
+  decide +kernel
+
+theorem check_llllllrlrrllrrrrlr : ((((((((((((((((((extended.l 0).l 2).l 1).l 0).l 3).l 2).r 3).l 1).r 4).r 0).l 1).l 0).r 1).r 3).r 0).r 1).l 4).r 3).ok :=
+  Job.join _ 4 check_llllllrlrrllrrrrlrl check_llllllrlrrllrrrrlrr
+
+theorem check_llllllrlrrllrrrrl : (((((((((((((((((extended.l 0).l 2).l 1).l 0).l 3).l 2).r 3).l 1).r 4).r 0).l 1).l 0).r 1).r 3).r 0).r 1).l 4).ok :=
+  Job.join _ 3 check_llllllrlrrllrrrrll check_llllllrlrrllrrrrlr
+
+theorem check_llllllrlrrllrrrrr : (((((((((((((((((extended.l 0).l 2).l 1).l 0).l 3).l 2).r 3).l 1).r 4).r 0).l 1).l 0).r 1).r 3).r 0).r 1).r 4).ok := by
+  apply Job.checked _ 15 0x14a129405094a1284a509425284a128400000a5014a02840529400294a4014a4094a1294a00142029425094a12940129405194a0094a108004014a129425284a5094200002528442294a1014a5000a529420014a4190a5014a52800400405280a5094a1294050800008c04294052908529404194a129405094a0284a1000a5280a1014a1194a129425194a128c20214a5200a52808119003
+  decide +kernel
+
+theorem check_llllllrlrrllrrrr : ((((((((((((((((extended.l 0).l 2).l 1).l 0).l 3).l 2).r 3).l 1).r 4).r 0).l 1).l 0).r 1).r 3).r 0).r 1).ok :=
+  Job.join _ 4 check_llllllrlrrllrrrrl check_llllllrlrrllrrrrr
+
+theorem check_llllllrlrrllrrr : (((((((((((((((extended.l 0).l 2).l 1).l 0).l 3).l 2).r 3).l 1).r 4).r 0).l 1).l 0).r 1).r 3).r 0).ok :=
+  Job.join _ 1 check_llllllrlrrllrrrl check_llllllrlrrllrrrr
+
+theorem check_llllllrlrrlr : ((((((((((((extended.l 0).l 2).l 1).l 0).l 3).l 2).r 3).l 1).r 4).r 0).l 1).r 0).ok := by
+  apply Job.checked _ 10 0x14a52900029485290a50946508005190a529420294a400ca5014a508061294a128401294a521003114a5090a521465290a508c8029485284a5190032948528065284a5094642942529003004a521465094a3294a0200a5204a50040129405290a52900400c80
+  decide +kernel
+
+theorem check_llllllrlrrrlll : ((((((((((((((extended.l 0).l 2).l 1).l 0).l 3).l 2).r 3).l 1).r 4).r 0).r 1).l 0).l 3).l 2).ok := by
+  apply Job.checked _ 11 0x529405180a501464294852900329405194a128c85284a3294042940520c0129425194a42948129483014a329405184a5090a519483014a528480294a100ca5194a328ca519461010a50140528c25284a4194a128c8528ca5184a509060084a5284052846528ca5014a0184a50146528ca500c20094a12940529420294000848510ca5194a028c2528485280a02940329404294a1014a0014a028065284a02042528445294a008464
+  decide +kernel
+
+theorem check_llllllrlrrrllrllll : ((((((((((((((((((extended.l 0).l 2).l 1).l 0).l 3).l 2).r 3).l 1).r 4).r 0).r 1).l 0).l 3).r 2).l 4).l 1).l 2).l 3).ok := by
+  apply Job.checked _ 11 0x529460294a4004a5214a0290a500403294a509001294a40944528ca5214a2004a2094a5090a5014a4194a129460080a5214a12942400425294a0084a511483294a52042229485094a4284a52142429481004a528422180a509405114a4294a4184a2294251002528ca5188a22946529463090a5114a520c25100a5214a4114a5010a520865288a521443014a31042529421294202944520ca528425284022942528005280a50002528865280a029425004a509483114a229445208a509482204a528022180a5094a4014a500ca5190a5214a30802529420294a1014a02886529480080a528005284a129465280200102528ca52902529001294052846529401014a02942329460094a1294002942518c81014a5084a4114a429064
+  decide +kernel
+
+theorem check_llllllrlrrrllrlllr : ((((((((((((((((((extended.l 0).l 2).l 1).l 0).l 3).l 2).r 3).l 1).r 4).r 0).r 1).l 0).l 3).r 2).l 4).l 1).l 2).r 3).ok := by
+  apply Job.checked _ 10 0x14a4294a0204a5214a4114a0290a501483080a5194a520025280a229405114a029463084032948528c65280a42940520c25280a0288a5194a3214a52040510464294a50800529420194a5090a5194a3200a5214a028c01294a508c0528ca528001214a42946008c05294a1200a501485280a4180a528085280a529003004a529424014a0290a52144328805294802946528ca51800008c812942528045290a520ca510025284a2294a009445290a200465288a5014a0184a51140528ca520023214a0290a509483294852906029485280a4194a3004a5014a4194a3294650044528c45280a42940528083294852906008ca5194a3094a329480094a42948329460294852906528c0119020
+  decide +kernel
+
+theorem check_llllllrlrrrllrlll : (((((((((((((((((extended.l 0).l 2).l 1).l 0).l 3).l 2).r 3).l 1).r 4).r 0).r 1).l 0).l 3).r 2).l 4).l 1).l 2).ok :=
+  Job.join _ 3 check_llllllrlrrrllrllll check_llllllrlrrrllrlllr
+
+end StatePeaks.Proof.CorrectionProof.LowTree
