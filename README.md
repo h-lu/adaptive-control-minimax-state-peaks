@@ -106,7 +106,7 @@ All 13 selected principal results have passed the official Lean verification wor
 
 | Verified declarations | Official CI |
 | --- | --- |
-| `fixedBounds`, `fixedLimits`, `fixedOrder`, `joint`, `horizonComparison`, `effectiveLimit` | [6 passed](https://github.com/h-lu/adaptive-control-minimax-state-peaks/actions/runs/52728695742) |
+| `fixedBounds`, `fixedLimits`, `fixedOrder`, `joint`, `horizonComparison`, `effectiveLimit` | [6 passed (archived receipts)](formalization/evidence/OFFICIAL-CI-52728695742.json) |
 | `oneCorrection` | [1 passed](https://github.com/h-lu/adaptive-control-minimax-state-peaks/actions/runs/52869968464) |
 | `planeAttack`, `start` | [2 passed](https://github.com/h-lu/adaptive-control-minimax-state-peaks/actions/runs/52945922062) |
 | `plane`, `firstActions`, `storage`, `branches` | [4 passed](https://github.com/h-lu/adaptive-control-minimax-state-peaks/actions/runs/53153348584) |
