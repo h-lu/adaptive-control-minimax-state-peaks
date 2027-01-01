@@ -1,0 +1,111 @@
+{
+  "description": "Archived key fields from the three original GitHub official mechanical reports, not a new CI run. Original raw reports are identified by SHA-256; paths and verbose runner logs omitted. The workflow run link no longer resolves. Correction was not part of these six passed results and passed separately.",
+  "run_id": 52728695742,
+  "results": [
+    {
+      "group": "Fixed",
+      "original_report_sha256": "42188c5987ab932aa803e6ede83c044f7e0827c01c3ceac43f0e56b7524b7ce8",
+      "checked_at": "2026-12-30T10:23:15Z",
+      "status": "pass",
+      "stage": "complete",
+      "source_commit": "5cadfa9bf3ef1259fb2c31e86c62e8d12ceb7781",
+      "pipeline_commit": "e6254aed82dfc3bace3b4a7109c2c29a1cca56e8",
+      "comparator_config": "formalization/comparators/fixed.json",
+      "comparator_sha256": "4297e0b143506d0b9ead4fb69815456028afd4966def8d181ab143b82778824d",
+      "theorem_names": [
+        "StatePeaks.Target.fixedBounds",
+        "StatePeaks.Target.fixedLimits",
+        "StatePeaks.Target.fixedOrder"
+      ],
+      "kernel_attempts": [
+        {
+          "detail": "con-ron: accepted 40874 declarations (--verified)",
+          "exit_code": 0,
+          "name": "con-ron",
+          "reason": "complete",
+          "status": "accepted"
+        },
+        {
+          "detail": "",
+          "exit_code": 0,
+          "name": "nanoda",
+          "reason": "complete",
+          "status": "accepted"
+        }
+      ],
+      "errors": [],
+      "warnings": [
+        "configured Challenge source exceeds the preferred 32 KiB / 300-line review surface"
+      ]
+    },
+    {
+      "group": "Joint",
+      "original_report_sha256": "3eecca4060ef942b7b7c87f03545359480871812e06e37b0cc6c9f7c649be7d8",
+      "checked_at": "2026-12-30T10:23:45Z",
+      "status": "pass",
+      "stage": "complete",
+      "source_commit": "5cadfa9bf3ef1259fb2c31e86c62e8d12ceb7781",
+      "pipeline_commit": "e6254aed82dfc3bace3b4a7109c2c29a1cca56e8",
+      "comparator_config": "formalization/comparators/joint.json",
+      "comparator_sha256": "c39bee7383a12c28cf36d6e935d613f45728f9b9fb5787e07879a022124c1663",
+      "theorem_names": [
+        "StatePeaks.Target.joint"
+      ],
+      "kernel_attempts": [
+        {
+          "detail": "con-ron: accepted 56802 declarations (--verified)",
+          "exit_code": 0,
+          "name": "con-ron",
+          "reason": "complete",
+          "status": "accepted"
+        },
+        {
+          "detail": "",
+          "exit_code": 0,
+          "name": "nanoda",
+          "reason": "complete",
+          "status": "accepted"
+        }
+      ],
+      "errors": [],
+      "warnings": [
+        "configured Challenge source exceeds the preferred 32 KiB / 300-line review surface"
+      ]
+    },
+    {
+      "group": "Horizon",
+      "original_report_sha256": "676bf44400a926f6990baf985696fa794aee075c5d0e2cc3024d5aca47a38fdb",
+      "checked_at": "2026-12-30T10:30:52Z",
+      "status": "pass",
+      "stage": "complete",
+      "source_commit": "5cadfa9bf3ef1259fb2c31e86c62e8d12ceb7781",
+      "pipeline_commit": "e6254aed82dfc3bace3b4a7109c2c29a1cca56e8",
+      "comparator_config": "formalization/comparators/horizon.json",
+      "comparator_sha256": "36177ed9b2d023bbdb9e81eaa3412f158e3a16fa38128200e4853f8ca93e4a48",
+      "theorem_names": [
+        "StatePeaks.Target.horizonComparison",
+        "StatePeaks.Target.effectiveLimit"
+      ],
+      "kernel_attempts": [
+        {
+          "detail": "con-ron: accepted 27069 declarations (--verified)",
+          "exit_code": 0,
+          "name": "con-ron",
+          "reason": "complete",
+          "status": "accepted"
+        },
+        {
+          "detail": "",
+          "exit_code": 0,
+          "name": "nanoda",
+          "reason": "complete",
+          "status": "accepted"
+        }
+      ],
+      "errors": [],
+      "warnings": [
+        "configured Challenge source exceeds the preferred 32 KiB / 300-line review surface"
+      ]
+    }
+  ]
+}
