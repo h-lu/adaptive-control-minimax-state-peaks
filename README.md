@@ -1,8 +1,8 @@
 # Minimax state peaks in adaptive control
 
-[![Latest Lean CI](https://github.com/h-lu/adaptive-control-minimax-state-peaks/actions/workflows/lean-plane-initial.yml/badge.svg?branch=ho-four-heavy-stack-ci-20270101)](https://github.com/h-lu/adaptive-control-minimax-state-peaks/actions/runs/53153348584)
+[![Lean CI](https://github.com/h-lu/adaptive-control-minimax-state-peaks/actions/workflows/lean-first-six.yml/badge.svg?branch=ho-first-six-ci-20270102)](https://github.com/h-lu/adaptive-control-minimax-state-peaks/actions/runs/53213884190)
 
-**Lean formalization:** 13/13 principal results passed official verification. [Scope and verification runs](#lean-formalization).
+**Lean formalization:** 13/13 principal results previously passed official verification; the first six are being rechecked. [Scope and verification runs](#lean-formalization).
 
 **Haibo Lu · Shanghai Institute of Technology**  
 27 December 2026
@@ -102,11 +102,11 @@ This connects the infinite-time adaptive-control problem to an explicitly bounde
 
 ## Lean formalization
 
-All 13 selected principal results have passed the official Lean verification workflow (Lean, Con-Ron and NanoDa). They cover fixed-dimension bounds and limits, joint growth, finite-horizon comparison, the correction theorem, the exact planar value, optimal first actions and feedback storage/branches.
+All 13 selected principal results have passed the official Lean verification workflow (Lean, Con-Ron and NanoDa); a fresh CI run for the first six is in progress. They cover fixed-dimension bounds and limits, joint growth, finite-horizon comparison, the correction theorem, the exact planar value, optimal first actions and feedback storage/branches.
 
 | Verified declarations | Official CI |
 | --- | --- |
-| `fixedBounds`, `fixedLimits`, `fixedOrder`, `joint`, `horizonComparison`, `effectiveLimit` | [6 passed (archived receipts)](formalization/evidence/OFFICIAL-CI-52728695742.json) |
+| `fixedBounds`, `fixedLimits`, `fixedOrder`, `joint`, `horizonComparison`, `effectiveLimit` | [6 previously passed; rechecking](https://github.com/h-lu/adaptive-control-minimax-state-peaks/actions/runs/53213884190) |
 | `oneCorrection` | [1 passed](https://github.com/h-lu/adaptive-control-minimax-state-peaks/actions/runs/52869968464) |
 | `planeAttack`, `start` | [2 passed](https://github.com/h-lu/adaptive-control-minimax-state-peaks/actions/runs/52945922062) |
 | `plane`, `firstActions`, `storage`, `branches` | [4 passed](https://github.com/h-lu/adaptive-control-minimax-state-peaks/actions/runs/53153348584) |
