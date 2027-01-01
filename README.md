@@ -1,5 +1,11 @@
 # Minimax state peaks in adaptive control
 
+[![Original seven-target verification run](https://github.com/h-lu/adaptive-control-minimax-state-peaks/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/h-lu/adaptive-control-minimax-state-peaks/actions/workflows/lean.yml)
+[![Correction-only official verifier](https://github.com/h-lu/adaptive-control-minimax-state-peaks/actions/workflows/lean-correction.yml/badge.svg?branch=main)](https://github.com/h-lu/adaptive-control-minimax-state-peaks/actions/workflows/lean-correction.yml)
+[![Plane initial targets official verifier](https://github.com/h-lu/adaptive-control-minimax-state-peaks/actions/workflows/lean-plane-initial.yml/badge.svg?branch=main)](https://github.com/h-lu/adaptive-control-minimax-state-peaks/actions/workflows/lean-plane-initial.yml)
+
+**Formalization scope:** 9 of 13 principal targets have official verification; the other four await resource-bounded verification. The badges track separate workflows, not the entire paper. See the detailed principal-target table below.
+
 **Haibo Lu · Shanghai Institute of Technology**  
 27 December 2026
 
@@ -98,11 +104,8 @@ This connects the infinite-time adaptive-control problem to an explicitly bounde
 
 ## Lean formalization
 
-[![Original seven-target verification run](https://github.com/h-lu/adaptive-control-minimax-state-peaks/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/h-lu/adaptive-control-minimax-state-peaks/actions/workflows/lean.yml)
 
-[![Correction-only official verifier](https://github.com/h-lu/adaptive-control-minimax-state-peaks/actions/workflows/lean-correction.yml/badge.svg?branch=main)](https://github.com/h-lu/adaptive-control-minimax-state-peaks/actions/workflows/lean-correction.yml)
 
-[![Plane initial targets official verifier](https://github.com/h-lu/adaptive-control-minimax-state-peaks/actions/workflows/lean-plane-initial.yml/badge.svg?branch=main)](https://github.com/h-lu/adaptive-control-minimax-state-peaks/actions/workflows/lean-plane-initial.yml)
 
 The isolated [Plane initial entry](formalization/PeakReview/PlaneInitial/Solution.lean) verifies `planeAttack` and `start` with a smaller dependency closure, using the unchanged original proof lemmas. Its [comparison module](formalization/PeakReview/PlanarChallenge.lean) preserves the exact statement types and aligns an identical numeral-instance proof name. Both targets have passed local exact comparison, the three-standard-axiom audit and three local kernel replays. The dedicated workflow tracks official verification; the other four resource-intensive targets are not included in this run.
 
