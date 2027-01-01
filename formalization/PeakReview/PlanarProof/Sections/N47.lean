@@ -1,0 +1,162 @@
+module
+
+import all Mathlib.Data.List.Sort
+public import PeakReview.PlanarProof.SectionBlocks
+
+/-! Rational pairs and split witnesses in the order of the frozen section roots. -/
+
+@[expose] public section
+noncomputable section
+
+namespace StatePeaks.Proof.PlanarProof.Sections
+open Sparse.Pack.Section
+
+set_option maxHeartbeats 30000000
+set_option maxRecDepth 16384
+
+def w47 : List SectionWitness :=
+  [.leaf ⟨false,0,-2,1,0,1⟩,
+   .leaf ⟨false,0,-2,1,0,1⟩,
+   .leaf ⟨false,0,-20,7,0,1⟩,
+   .leaf ⟨false,0,-2,1,0,1⟩,
+   .leaf ⟨false,0,-11,3,0,1⟩,
+   .leaf ⟨false,0,-11,3,0,1⟩,
+   .leaf ⟨false,0,-11,3,0,1⟩,
+   .leaf ⟨false,0,-11,3,0,1⟩,
+   .leaf ⟨false,0,-11,3,0,1⟩,
+   .leaf ⟨false,0,-77,13,0,1⟩,
+   .leaf ⟨false,0,-11,3,0,1⟩,
+   .leaf ⟨false,0,-2,1,0,1⟩,
+   .leaf ⟨false,0,-9,4,0,1⟩,
+   .leaf ⟨false,0,-9,5,0,1⟩,
+   .leaf ⟨false,0,-53,17,0,1⟩,
+   .leaf ⟨false,0,-29,15,0,1⟩,
+   .leaf ⟨false,0,-9,4,0,1⟩,
+   .leaf ⟨false,0,-117,37,0,1⟩,
+   .leaf ⟨false,0,-2,1,0,1⟩,
+   .leaf ⟨false,0,-2,1,0,1⟩,
+   .leaf ⟨false,0,-11,3,0,1⟩,
+   .leaf ⟨false,0,-2,1,0,1⟩,
+   .leaf ⟨false,0,-7,2,0,1⟩,
+   .leaf ⟨false,0,-7,2,0,1⟩,
+   .leaf ⟨false,0,-7,2,0,1⟩,
+   .leaf ⟨false,0,-9,4,0,1⟩,
+   .leaf ⟨false,0,-9,4,0,1⟩,
+   .leaf ⟨false,0,-7,2,0,1⟩,
+   .leaf ⟨false,0,-20,7,0,1⟩,
+   .leaf ⟨false,0,-20,7,0,1⟩,
+   .leaf ⟨false,0,-20,7,0,1⟩,
+   .leaf ⟨false,0,-20,7,0,1⟩,
+   .leaf ⟨false,0,0,1,0,1⟩,
+   .leaf ⟨false,0,-2,3,0,1⟩,
+   .leaf ⟨false,0,-97,85,0,1⟩,
+   .leaf ⟨false,0,-1,4,0,1⟩,
+   .leaf ⟨false,0,0,1,0,1⟩,
+   .leaf ⟨false,0,-1,4,0,1⟩,
+   .leaf ⟨true,0,1,7,0,1⟩,
+   .leaf ⟨false,0,0,1,0,1⟩,
+   .leaf ⟨true,0,1,7,0,1⟩,
+   .leaf ⟨true,0,-7,15,0,1⟩,
+   .leaf ⟨false,0,-1,4,0,1⟩,
+   .leaf ⟨false,0,-2,3,0,1⟩,
+   .leaf ⟨false,0,0,1,0,1⟩,
+   .leaf ⟨false,0,-2,3,0,1⟩,
+   .leaf ⟨true,0,1,7,0,1⟩,
+   .leaf ⟨false,0,-2,3,0,1⟩,
+   .leaf ⟨false,0,0,1,0,1⟩,
+   .leaf ⟨true,0,1,7,0,1⟩,
+   .leaf ⟨false,0,0,1,0,1⟩,
+   .leaf ⟨false,0,-2,3,0,1⟩,
+   .leaf ⟨true,0,1,7,0,1⟩,
+   .leaf ⟨false,0,-1,4,0,1⟩,
+   .leaf ⟨false,0,0,1,0,1⟩,
+   .leaf ⟨false,0,0,1,0,1⟩,
+   .leaf ⟨true,0,1,7,0,1⟩,
+   .leaf ⟨false,0,0,1,0,1⟩,
+   .leaf ⟨false,0,0,1,0,1⟩,
+   .leaf ⟨true,0,1,7,0,1⟩,
+   .leaf ⟨false,0,0,1,0,1⟩,
+   .leaf ⟨true,0,1,7,0,1⟩,
+   .leaf ⟨true,0,-7,19,0,1⟩,
+   .leaf ⟨false,0,-1,4,0,1⟩,
+   .leaf ⟨false,0,-2,1,0,1⟩,
+   .leaf ⟨false,0,-2,1,0,1⟩,
+   .leaf ⟨false,0,-20,7,0,1⟩,
+   .leaf ⟨false,0,-2,1,0,1⟩,
+   .leaf ⟨false,0,-5,2,0,1⟩,
+   .leaf ⟨false,0,-5,2,0,1⟩,
+   .leaf ⟨false,0,-11,3,0,1⟩,
+   .leaf ⟨false,0,-5,2,0,1⟩,
+   .leaf ⟨false,0,-11,3,0,1⟩,
+   .leaf ⟨false,0,-77,13,0,1⟩,
+   .leaf ⟨false,0,-5,2,0,1⟩,
+   .leaf ⟨false,0,-3,2,0,1⟩,
+   .leaf ⟨false,0,-3,2,0,1⟩,
+   .leaf ⟨false,0,-31,19,0,1⟩,
+   .leaf ⟨false,0,-118,43,0,1⟩,
+   .leaf ⟨false,0,-3,2,0,1⟩,
+   .leaf ⟨false,0,-3,2,0,1⟩,
+   .leaf ⟨false,0,-7,3,0,1⟩,
+   .leaf ⟨false,0,-3,2,0,1⟩,
+   .leaf ⟨false,0,-2,1,0,1⟩,
+   .leaf ⟨false,0,-79,23,0,1⟩,
+   .leaf ⟨false,0,-3,2,0,1⟩,
+   .leaf ⟨false,0,-7,3,0,1⟩,
+   .leaf ⟨false,0,-7,3,0,1⟩,
+   .leaf ⟨false,0,-7,3,0,1⟩,
+   .leaf ⟨false,0,-3,2,0,1⟩,
+   .leaf ⟨false,0,-3,2,0,1⟩,
+   .leaf ⟨false,0,-7,3,0,1⟩,
+   .leaf ⟨false,0,-5,2,0,1⟩,
+   .leaf ⟨false,0,-20,7,0,1⟩,
+   .leaf ⟨false,0,-20,7,0,1⟩,
+   .leaf ⟨false,0,-5,2,0,1⟩,
+   .leaf ⟨false,0,-1,1,0,1⟩,
+   .leaf ⟨false,0,-1,1,0,1⟩,
+   .leaf ⟨false,0,-1,1,0,1⟩,
+   .leaf ⟨false,0,-8,5,0,1⟩,
+   .leaf ⟨false,0,-3,2,0,1⟩,
+   .leaf ⟨false,0,-8,5,0,1⟩,
+   .leaf ⟨false,0,-1,1,0,1⟩,
+   .leaf ⟨false,0,-1,1,0,1⟩,
+   .leaf ⟨false,0,-1,1,0,1⟩,
+   .leaf ⟨false,0,-1,1,0,1⟩,
+   .leaf ⟨false,0,-1,1,0,1⟩,
+   .leaf ⟨false,0,-1,1,0,1⟩,
+   .leaf ⟨false,0,-1,4,0,1⟩,
+   .leaf ⟨false,0,0,1,0,1⟩,
+   .leaf ⟨false,0,-1,4,0,1⟩,
+   .leaf ⟨false,0,0,1,0,1⟩,
+   .leaf ⟨false,0,0,1,0,1⟩,
+   .leaf ⟨false,0,0,1,0,1⟩,
+   .leaf ⟨false,0,0,1,0,1⟩,
+   .leaf ⟨false,0,0,1,0,1⟩,
+   .leaf ⟨false,0,0,1,0,1⟩,
+   .leaf ⟨false,0,0,1,0,1⟩,
+   .leaf ⟨false,0,0,1,0,1⟩,
+   .leaf ⟨false,0,0,1,0,1⟩,
+   .leaf ⟨false,0,-1,1,0,1⟩,
+   .leaf ⟨false,0,-1,1,0,1⟩,
+   .leaf ⟨false,0,-1,1,0,1⟩,
+   .leaf ⟨false,0,-28,19,0,1⟩,
+   .leaf ⟨false,0,-3,2,0,1⟩,
+   .leaf ⟨false,0,-3,2,0,1⟩,
+   .leaf ⟨false,0,-1,1,0,1⟩,
+   .leaf ⟨false,0,-1,1,0,1⟩,
+   .leaf ⟨false,0,-1,1,0,1⟩,
+   .leaf ⟨false,0,-1,1,0,1⟩,
+   .leaf ⟨false,0,-1,1,0,1⟩,
+   .leaf ⟨false,0,-1,1,0,1⟩]
+
+theorem key47_block0 : Scan.scan geometric ⟨.full,.mp,2,1⟩ (List.take 36 (List.take 72 (Lattice.pieces ⟨.full,.mp,2,1⟩))) (List.take 36 (List.take 72 w47)) = true := by decide +kernel
+
+theorem key47_block36 : Scan.scan geometric ⟨.full,.mp,2,1⟩ (List.drop 36 (List.take 72 (Lattice.pieces ⟨.full,.mp,2,1⟩))) (List.drop 36 (List.take 72 w47)) = true := by decide +kernel
+
+theorem key47_block72 : Scan.scan geometric ⟨.full,.mp,2,1⟩ (List.take 36 (List.drop 72 (Lattice.pieces ⟨.full,.mp,2,1⟩))) (List.take 36 (List.drop 72 w47)) = true := by decide +kernel
+
+theorem key47_block108 : Scan.scan geometric ⟨.full,.mp,2,1⟩ (List.drop 36 (List.drop 72 (Lattice.pieces ⟨.full,.mp,2,1⟩))) (List.drop 36 (List.drop 72 w47)) = true := by decide +kernel
+
+theorem key47 : Sparse.Pack.Section.holds ⟨.full,.mp,2,1⟩ :=
+  PlanarProof.SectionBlocks.all geometric_valid (PlanarProof.SectionBlocks.split 72 (PlanarProof.SectionBlocks.split 36 key47_block0 key47_block36) (PlanarProof.SectionBlocks.split 36 key47_block72 key47_block108)) rfl
+
+end StatePeaks.Proof.PlanarProof.Sections

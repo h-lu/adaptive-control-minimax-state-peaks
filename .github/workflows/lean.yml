@@ -1,6 +1,11 @@
-name: Lean official verifier (7 selected principal targets)
+name: Lean CI
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "formalization/**"
+      - ".github/workflows/lean.yml"
 permissions:
   contents: read
 jobs:
@@ -10,7 +15,7 @@ jobs:
       repository: ${{ github.repository }}
       commit: ${{ github.sha }}
       pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
-      request_id: hofx20261230
+      request_id: hofx20270102
       mode: full
       execution_profile: palomar-standard-v1
       options: '{"project_path":"formalization","comparator_config_path":"formalization/comparators/fixed.json","formalization_metadata_path":"formalization/metadata/fixed/formalization.yaml","authorization_relationship":"I have approval from a responsible author or maintainer"}'
@@ -20,7 +25,7 @@ jobs:
       repository: ${{ github.repository }}
       commit: ${{ github.sha }}
       pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
-      request_id: hojt20261230
+      request_id: hojt20270102
       mode: full
       execution_profile: palomar-standard-v1
       options: '{"project_path":"formalization","comparator_config_path":"formalization/comparators/joint.json","formalization_metadata_path":"formalization/metadata/joint/formalization.yaml","authorization_relationship":"I have approval from a responsible author or maintainer"}'
@@ -31,7 +36,7 @@ jobs:
       repository: ${{ github.repository }}
       commit: ${{ github.sha }}
       pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
-      request_id: hohz20261230
+      request_id: hohz20270102
       mode: full
       execution_profile: palomar-standard-v1
       options: '{"project_path":"formalization","comparator_config_path":"formalization/comparators/horizon.json","formalization_metadata_path":"formalization/metadata/horizon/formalization.yaml","authorization_relationship":"I have approval from a responsible author or maintainer"}'
@@ -42,7 +47,29 @@ jobs:
       repository: ${{ github.repository }}
       commit: ${{ github.sha }}
       pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
-      request_id: hocr20261230
+      request_id: hocr20270102
       mode: full
       execution_profile: palomar-standard-v1
       options: '{"project_path":"formalization","comparator_config_path":"formalization/comparators/correction.json","formalization_metadata_path":"formalization/metadata/correction/formalization.yaml","authorization_relationship":"I have approval from a responsible author or maintainer"}'
+  plane-initial:
+    needs: [horizon, correction]
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: hopi20270102
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path":"formalization","comparator_config_path":"formalization/comparators/plane-initial.json","formalization_metadata_path":"formalization/metadata/plane-initial/formalization.yaml","authorization_relationship":"I have approval from a responsible author or maintainer"}'
+  plane-storage:
+    needs: [plane-initial]
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: host20270102
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path":"formalization","comparator_config_path":"formalization/comparators/plane-storage.json","formalization_metadata_path":"formalization/metadata/plane-storage/formalization.yaml","authorization_relationship":"I have approval from a responsible author or maintainer"}'

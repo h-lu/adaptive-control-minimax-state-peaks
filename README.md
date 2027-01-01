@@ -1,153 +1,65 @@
 # Minimax state peaks in adaptive control
 
-[![Lean CI](https://github.com/h-lu/adaptive-control-minimax-state-peaks/actions/workflows/lean-first-six.yml/badge.svg?branch=ho-first-six-ci-20270102)](https://github.com/h-lu/adaptive-control-minimax-state-peaks/actions/runs/53213884190)
+[![Lean CI](https://github.com/h-lu/adaptive-control-minimax-state-peaks/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/h-lu/adaptive-control-minimax-state-peaks/actions/workflows/lean.yml)
 
-**Lean formalization:** 13/13 principal results previously passed official verification; the first six are being rechecked. [Scope and verification runs](#lean-formalization).
+**Haibo Lu · Shanghai Institute of Technology** · 27 December 2026
 
-**Haibo Lu · Shanghai Institute of Technology**  
-27 December 2026
-
-[**Read the article (37 pp.)**](reproduction/output/pdf/article.pdf) · [Supporting proofs (44 pp.)](reproduction/output/pdf/supplement.pdf) · [Complete manuscript](reproduction/output/pdf/complete.pdf) · [Source and reproducibility package](artifacts/minimax-final.zip)
+[Article (37 pp.)](reproduction/output/pdf/article.pdf) · [Supporting proofs (44 pp.)](reproduction/output/pdf/supplement.pdf) · [Complete manuscript](reproduction/output/pdf/complete.pdf) · [Zenodo](https://doi.org/10.5281/zenodo.25672473) · [Hexagon](https://hexagonmath.org/2612.08883v1)
 
 ## Research problem
 
-How small can feedback keep the state of an uncertain dynamical system, uniformly over all time, when the controller must learn the plant from its own observations?
+What is the smallest worst-case state peak achievable by adaptive feedback when a fixed, unknown plant must be learned from its own observations?
 
-Consider the fully actuated discrete-time linear system
+Consider a fully actuated discrete-time linear system
 
 $$
 x_{t+1}=Ax_t+u_t+w_t,\qquad x_0=0,
 $$
 
-$$
-|A_{ij}|\leq\Delta,\qquad \lVert w_t\rVert_\infty\leq1.
-$$
-
-Here $A\in\mathbb R^{n\times n}$ is a fixed but unknown matrix. The controller observes the complete state history and chooses $u_t=K_t(x_0,\ldots,x_t)$ deterministically, with no bound on control amplitude. The minimax peak is
+with $|A_{ij}|\leq\Delta$, $\lVert w_t\rVert_\infty\leq1$, and deterministic causal feedback $u_t=K_t(x_0,\ldots,x_t)$. Define the infinite-horizon minimax peak
 
 $$
-\gamma_n(\Delta)=\inf_K\quad \sup_A\quad \sup_{(w_t)}\quad \sup_{t\geq0}\lVert x_t\rVert_\infty.
+\gamma_n(\Delta)=\inf_K\sup_A\sup_{(w_t)}\sup_{t\geq0}\lVert x_t\rVert_\infty.
 $$
 
-The question originates in [Ho's work on adaptive control, §9](https://arxiv.org/html/2608.13651v1#S9). In the scalar model, the optimal strategy centers the one-step prediction interval. The multidimensional problem asks for the minimax peak and its growth as uncertainty increases.
+This paper addresses the multidimensional minimax problem posed in [Ho's work on adaptive control, §9](https://arxiv.org/html/2608.13651v1#S9), distinguishing optimal long-run feedback from greedy one-step prediction centering.
 
-This problem matters because minimizing the next prediction error and minimizing the worst state over the whole trajectory are fundamentally different objectives. A feedback action can affect both the immediate state and the information available for future decisions. The paper determines when exploiting that distinction yields a genuine improvement.
+## Main results
 
-## Main theorems
+| Result | Conclusion |
+| --- | --- |
+| Exact planar minimax peak | $\gamma_2(\Delta)=V_3(\Delta)=1+2\Delta+2\Delta^2$ for every $\Delta\geq0$. |
+| Greedy feedback is suboptimal | $\Gamma_2^{\mathrm{mid}}(\Delta)=1+2\Delta+3\Delta^2$; the exact gap is $\Delta^2$. |
+| Sharp fixed-dimensional growth | $\gamma_n(\Delta)=\Theta_n(\Delta^n)$ as $\Delta\to\infty$. |
+| Leading asymptotic constants | $c_2=2$, $c_3=8$, $16\leq c_4\leq24$, where $c_n=\lim_{\Delta\to\infty}\gamma_n(\Delta)/\Delta^n$. |
+| Effective finite horizon | For sufficiently large $\Delta$, $V_N\leq\gamma_n\leq(1+K/\Delta)V_N$, with $N=n(n+1)+3$ and $K=4H_nH_{n+1}$. |
 
-### 1. Exact minimax peak in dimension two
-
-**Theorem 1.2.** For every uncertainty radius $\Delta\geq0$,
-
-$$
-\boxed{\gamma_2(\Delta)=V_3(\Delta)=1+2\Delta+2\Delta^2,}
-$$
-
-where $V_3$ is the minimax value through the third transition.
-
-A three-transition lower bound applies to every deterministic causal controller. A constructive feedback law achieves the same bound for all subsequent times, using bounded storage. This resolves the planar minimax question, including optimal first actions.
-
-### 2. Exact cost of greedy prediction centering
-
-The feedback rule that centers the next prediction interval has worst-case peak
-
-$$
-\Gamma_2^{\mathrm{mid}}(\Delta)=1+2\Delta+3\Delta^2.
-$$
-
-Consequently,
-
-$$
-\Gamma_2^{\mathrm{mid}}(\Delta)-\gamma_2(\Delta)=\Delta^2.
-$$
-
-Thus even in dimension two, the greedy strategy is strictly suboptimal whenever $\Delta>0$. The paper characterizes the optimal first actions and the precise range in which coefficient-midpoint feedback is optimal. Its threshold is the positive root of
-
-$$
-2\Delta^3-\Delta^2-\Delta-1=0.
-$$
-
-### 3. Sharp growth order in every fixed dimension
-
-The minimax peak and functional-midpoint policy both have order $\Delta^n$ as $\Delta\to\infty$ for each fixed $n$. In particular,
-
-$$
-\gamma_n(\Delta)=\Theta_n(\Delta^n).
-$$
-
-For $n\geq2$, the normalized minimax peak has a real algebraic limit
-
-$$
-c_n=\lim_{\Delta\to\infty}\frac{\gamma_n(\Delta)}{\Delta^n},
-\qquad
-c_n\leq\frac{H_{n+1}}2,
-$$
-
-where $H_k$ is the largest absolute determinant of a $k\times k$ sign matrix. The paper determines two leading constants exactly and gives a certified interval for the next:
-
-$$
-c_2=2,\qquad c_3=8,\qquad 16\leq c_4\leq24.
-$$
-
-### 4. A finite horizon determines the leading coefficient
-
-Let $N=n(n+1)+3$ and $K=4H_{n+1}H_n$. Theorem 7.2 establishes, for each fixed $n\geq2$ and sufficiently large $\Delta$,
-
-$$
-V_N(\Delta)\leq\gamma_n(\Delta)
-\leq\left(1+\frac{K}{\Delta}\right)V_N(\Delta).
-$$
-
-This connects the infinite-time adaptive-control problem to an explicitly bounded finite-horizon problem. Under the additional sufficient condition on the first action stated in the theorem, the two values coincide exactly.
+The planar lower bound applies to every deterministic causal controller. A constructive bounded-storage policy achieves it for all time; the paper also characterizes the optimal first actions. Here $H_k$ is the maximum absolute determinant of a $k\times k$ sign matrix.
 
 ## Lean formalization
 
-All 13 selected principal results have passed the official Lean verification workflow (Lean, Con-Ron and NanoDa); a fresh CI run for the first six is in progress. They cover fixed-dimension bounds and limits, joint growth, finite-horizon comparison, the correction theorem, the exact planar value, optimal first actions and feedback storage/branches.
+**13 principal results have passed official verification** using Lean, Con-Ron and NanoDa. The complete formalization source is in [formalization/](formalization/).
 
-| Verified declarations | Official CI |
+| Formalized results | Lean declarations |
 | --- | --- |
-| `fixedBounds`, `fixedLimits`, `fixedOrder`, `joint`, `horizonComparison`, `effectiveLimit` | [6 passed](https://github.com/h-lu/adaptive-control-minimax-state-peaks/actions/runs/53213884190) |
-| `oneCorrection` | [1 passed](https://github.com/h-lu/adaptive-control-minimax-state-peaks/actions/runs/52869968464) |
-| `planeAttack`, `start` | [2 passed](https://github.com/h-lu/adaptive-control-minimax-state-peaks/actions/runs/52945922062) |
-| `plane`, `firstActions`, `storage`, `branches` | [4 passed](https://github.com/h-lu/adaptive-control-minimax-state-peaks/actions/runs/53153348584) |
+| Fixed-dimensional bounds, limits, order and joint growth | `fixedBounds`, `fixedLimits`, `fixedOrder`, `joint` |
+| Finite-horizon comparison and effective limit | `horizonComparison`, `effectiveLimit` |
+| One-correction theorem | `oneCorrection` |
+| Planar lower bound and initial-state result | `planeAttack`, `start` |
+| Exact planar value, optimal first actions, bounded storage and feedback branches | `plane`, `firstActions`, `storage`, `branches` |
 
-[Lean source and reproducibility](formalization/) · [Exact verified source for the final four results](https://github.com/h-lu/adaptive-control-minimax-state-peaks/tree/295f99d0a86135dc1c7f4597e3721b65663c9dee/formalization)
+All declarations are in the `StatePeaks.Target` namespace. The verification scope is these 13 principal results, not every auxiliary statement.
 
-The 13 results were verified across the linked source revisions; the four final proofs are retained on a separate branch. All 145 frozen declarations compiled locally, but official verification covers the 13 principal results only. The paper is unchanged. Code: Apache-2.0; paper: CC BY 4.0. [License scope](LICENSE-SCOPE.md).
+## Reproducibility and citation
 
-## Proof method and reproducibility
+- [Source and reproducibility ZIP](artifacts/minimax-final.zip) · [SHA-256](artifacts/minimax-final.zip.sha256)
+- [Reproduction guide](reproduction/README.md) · [Lean verification guide](formalization/README.md)
+- Haibo Lu, *Minimax state peaks in adaptive control* (2026). [DOI: 10.5281/zenodo.25672473](https://doi.org/10.5281/zenodo.25672473).
 
-The results combine analytic lower bounds, constructive feedback laws, finite-horizon comparison, and exact computer-assisted coverings of continuous uncertainty domains. The planar proof is accompanied by rational and integer certificates: the two large coverings contain 44 signed roots and 3,512,908,988 leaves.
+## AI disclosure
 
-The [frozen scientific package](artifacts/minimax-final.zip) contains the manuscript, supporting proofs, source, verification programs, and exact output evidence. The [reproduction directory](reproduction/) preserves that package unchanged, including its [detailed guide](reproduction/README.md), [proof and evidence audit](reproduction/ACCEPTANCE.md), [concordance](reproduction/CONCORDANCE.md), and [SHA-256 manifest](reproduction/SHA256SUMS).
-
-Check the supplied evidence and rebuild the manuscript with:
-
-~~~bash
-cd reproduction
-sha256sum -c SHA256SUMS
-python3 -B reproduce.py check --links
-python3 -B reproduce.py audit --links
-~~~
-
-For the full parallel covering computation, use `python3 -B reproduce.py covers -j 5`. The full replay is `python3 -B reproduce.py replay --links -j 5`. See the reproduction guide for the toolchain and the distinction between bounded checks and the full calculation.
-
-## Citation and files
-
-Haibo Lu. *Minimax state peaks in adaptive control*. 27 December 2026.
-
-[**Zenodo (DOI: 10.5281/zenodo.25672473)**](https://doi.org/10.5281/zenodo.25672473) · [**Hexagon (2612.08883v1)**](https://hexagonmath.org/2612.08883v1)
-
-- [Article PDF](reproduction/output/pdf/article.pdf)
-- [Supporting proofs PDF](reproduction/output/pdf/supplement.pdf)
-- [Complete manuscript PDF](reproduction/output/pdf/complete.pdf)
-- [Standalone expanded LaTeX](reproduction/output/reading-copy.tex)
-- [Source and reproducibility ZIP](artifacts/minimax-final.zip) · [Checksum](artifacts/minimax-final.zip.sha256)
-
-## Use of AI
-
-OpenAI Codex (GPT-6.3 Astra) was used extensively to assist in developing and checking mathematical arguments, searching the literature, preparing and revising the manuscript, and preparing and running reproducible computational materials. The mathematical conclusions are based on the arguments presented in the paper. The author takes responsibility for the manuscript.
+AI tools were used extensively to assist mathematical research, verification and manuscript preparation. The mathematical conclusions are based on the arguments presented in the paper. The author takes responsibility for the manuscript.
 
 ## License
 
-The manuscript and its LaTeX source are licensed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). See [LICENSE.md](PAPER-LICENSE.md) for the scope of the license; scientific records and accompanying reproduction files are preserved as supplied.
+Manuscript: [CC BY 4.0](PAPER-LICENSE.md). Original Lean code: [Apache-2.0](LICENSE). See [license scope](LICENSE-SCOPE.md) for third-party and reproduction materials.
