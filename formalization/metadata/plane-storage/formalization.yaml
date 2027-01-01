@@ -1,0 +1,52 @@
+version: v0.4
+project:
+  name: Minimax state peaks in adaptive control - Plane and bounded-storage targets
+  description: Exact principal results from the unchanged frozen Lean formalization.
+  authors:
+    - Haibo Lu
+  responsible_maintainers:
+    - Haibo Lu
+  license: Apache-2.0
+classification:
+  arxiv:
+    - math.OC
+  msc2020:
+    - 93C40
+    - 93D21
+sources:
+  - title: Minimax state peaks in adaptive control
+    authors:
+      - Haibo Lu
+    type: paper
+    relationship: formalizes
+    license: CC-BY-4.0
+    location: https://github.com/h-lu/adaptive-control-minimax-state-peaks/blob/c27e8e1f0518a61ac74cfaf1188801e082bfae63/reproduction/output/pdf/complete.pdf
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: Lean 4.36.0 and pinned Mathlib
+  notes: AI-assisted formalization and verification.
+review:
+  status: Local proof verification completed
+  notes: Four selected planar and bounded-storage targets passed exact local comparison, standard axiom audit, and three local kernel replays. Hosted verification is tracked separately.
+alignment:
+  statements:
+    - source: Theorem 1.2, exact planar minimax value, attainment, and named laws
+      lean: StatePeaks.Target.plane
+      module: PeakReview.PlaneStorage.Solution
+      status: proved
+    - source: Theorem 1.2, optimal first actions at both horizons
+      lean: StatePeaks.Target.firstActions
+      module: PeakReview.PlaneStorage.Solution
+      status: proved
+    - source: Theorem 1.2 and Proposition 5.9, named bounded-storage controller
+      lean: StatePeaks.Target.storage
+      module: PeakReview.PlaneStorage.Solution
+      status: proved
+    - source: Theorem 1.2 and bounded-storage branch constructions, including shared endpoints
+      lean: StatePeaks.Target.branches
+      module: PeakReview.PlaneStorage.Solution
+      status: proved
+fidelity:
+  divergences: The frozen original definitions, selected theorem types, and original paper remain unchanged. The scoped PlanarChallenge and independent PlaneStorage solution select the four exact principal targets. Original sources are preserved; only additive certificate and proof modules are introduced. Local kernel versions and hosted acceptance are distinguished.

@@ -1,0 +1,15 @@
+{
+  "challenge_module": "PeakReview.PlanarChallenge",
+  "solution_module": "PeakReview.PlaneStorage.Solution",
+  "theorem_names": [
+    "StatePeaks.Target.plane",
+    "StatePeaks.Target.firstActions",
+    "StatePeaks.Target.storage",
+    "StatePeaks.Target.branches"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
