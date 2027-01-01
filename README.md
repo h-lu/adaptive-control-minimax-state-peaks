@@ -1,11 +1,8 @@
 # Minimax state peaks in adaptive control
 
-[![Original seven-target verification run](https://github.com/h-lu/adaptive-control-minimax-state-peaks/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/h-lu/adaptive-control-minimax-state-peaks/actions/workflows/lean.yml)
-[![Correction-only official verifier](https://github.com/h-lu/adaptive-control-minimax-state-peaks/actions/workflows/lean-correction.yml/badge.svg?branch=main)](https://github.com/h-lu/adaptive-control-minimax-state-peaks/actions/workflows/lean-correction.yml)
-[![Plane initial targets official verifier](https://github.com/h-lu/adaptive-control-minimax-state-peaks/actions/workflows/lean-plane-initial.yml/badge.svg?branch=main)](https://github.com/h-lu/adaptive-control-minimax-state-peaks/actions/workflows/lean-plane-initial.yml)
-[![Four heavy targets official verifier](https://github.com/h-lu/adaptive-control-minimax-state-peaks/actions/workflows/lean-plane-initial.yml/badge.svg?branch=ho-four-heavy-stack-ci-20270101)](https://github.com/h-lu/adaptive-control-minimax-state-peaks/actions/runs/53153348584)
+[![Latest Lean CI](https://github.com/h-lu/adaptive-control-minimax-state-peaks/actions/workflows/lean-plane-initial.yml/badge.svg?branch=ho-four-heavy-stack-ci-20270101)](https://github.com/h-lu/adaptive-control-minimax-state-peaks/actions/runs/53153348584)
 
-**Formalization scope:** All 13 principal targets have passed official verification across their exact source commits. The four resource-intensive targets passed on the [verified proof commit](https://github.com/h-lu/adaptive-control-minimax-state-peaks/tree/295f99d0a86135dc1c7f4597e3721b65663c9dee), with the proof files retained on a separate branch. The badges track separate workflows, not the entire paper. See the detailed principal-target table below.
+**Lean formalization:** 13/13 principal results passed official verification. [Scope and verification runs](#lean-formalization).
 
 **Haibo Lu · Shanghai Institute of Technology**  
 27 December 2026
@@ -105,35 +102,18 @@ This connects the infinite-time adaptive-control problem to an explicitly bounde
 
 ## Lean formalization
 
+All 13 selected principal results have passed the official Lean verification workflow (Lean, Con-Ron and NanoDa). They cover fixed-dimension bounds and limits, joint growth, finite-horizon comparison, the correction theorem, the exact planar value, optimal first actions and feedback storage/branches.
 
+| Verified declarations | Official CI |
+| --- | --- |
+| `fixedBounds`, `fixedLimits`, `fixedOrder`, `joint`, `horizonComparison`, `effectiveLimit` | [6 passed](https://github.com/h-lu/adaptive-control-minimax-state-peaks/actions/runs/52728695742) |
+| `oneCorrection` | [1 passed](https://github.com/h-lu/adaptive-control-minimax-state-peaks/actions/runs/52869968464) |
+| `planeAttack`, `start` | [2 passed](https://github.com/h-lu/adaptive-control-minimax-state-peaks/actions/runs/52945922062) |
+| `plane`, `firstActions`, `storage`, `branches` | [4 passed](https://github.com/h-lu/adaptive-control-minimax-state-peaks/actions/runs/53153348584) |
 
+[Lean source and reproducibility](formalization/) · [Exact verified source for the final four results](https://github.com/h-lu/adaptive-control-minimax-state-peaks/tree/295f99d0a86135dc1c7f4597e3721b65663c9dee/formalization)
 
-The isolated [Plane initial entry](formalization/PeakReview/PlaneInitial/Solution.lean) verifies `planeAttack` and `start` with a smaller dependency closure, using the unchanged original proof lemmas. Its [comparison module](formalization/PeakReview/PlanarChallenge.lean) preserves the exact statement types and aligns an identical numeral-instance proof name. Both targets have passed local exact comparison, the three-standard-axiom audit and three local kernel replays. The dedicated workflow tracks official verification; the other four resource-intensive targets are not included in this run.
-
-The [frozen Lean source](formalization/) uses Lean 4.36.0 and a pinned Mathlib revision. The original paper and supporting proofs are unchanged. [Statement.lean](formalization/Statement.lean) gives precise propositions; [Challenge](formalization/PeakReview/Challenge.lean) and existing Solution modules specify corresponding declarations. Certificates are Lean source; compiled objects and exported proof caches are excluded.
-
-**Verification scope (30 December 2026).** All 145 frozen target declarations compiled in Lean and passed the recorded axiom audit. Thirteen principal target declarations passed independent **local** Con-Ron verification, including nine checked in a single run completed after 20 h 34 min. The remaining 132 targets have no full independent-verification verdict. The [local verification receipt](formalization/evidence/PRINCIPAL13-VERDICT.json), [axiom audit](formalization/evidence/all145-axioms.log), and [frozen source manifest](formalization/evidence/FROZEN-SOURCE.sha256) distinguish these scopes. The original 6,486-file source inventory and its receipts remain available at the [prior public commit](https://github.com/h-lu/adaptive-control-minimax-state-peaks/tree/11c14c47aa0ea45f2cb5d12654d0695e3e5d1353). Only the single Correction Solution entry is changed by the current resource repair; all other original files and mathematical statements remain unchanged. A separate [Correction comparison module](formalization/PeakReview/CorrectionChallenge.lean) preserves its exact theorem type and mathematical definitions while aligning the name of an identical generated auxiliary proof used in `oriented`. The unmodified Lake comparator passed locally on the resulting dependency graph. The [resource-repair receipt](formalization/evidence/CORRECTION-RESOURCE-LOCAL-VERDICT.json) records a separate, locally exact proof of the same Correction target, using a smaller certificate and 54 new isolated Lean modules. The existing Challenge, comparator configuration, and mathematical definitions are unchanged. The independent local cold build, exact exported Lake comparison, and recorded three kernel replays succeeded in 38.5 minutes. The locally installed Con-Ron differs from the pinned hosted version; the dedicated hosted Correction run subsequently passed. All other 61 group dependency closures are unchanged. The [candidate notes](formalization/README.md) retain historical build documentation; the dated receipt supersedes their earlier outstanding-status statements.
-
-| Principal declaration group | Local independent verification | GitHub official verifier |
-| --- | --- | --- |
-| Fixed: `fixedBounds`, `fixedLimits`, `fixedOrder` | Passed | [Passed (3)](https://github.com/h-lu/adaptive-control-minimax-state-peaks/actions/runs/52728695742) |
-| Joint: `joint` | Passed | [Passed (1)](https://github.com/h-lu/adaptive-control-minimax-state-peaks/actions/runs/52728695742) |
-| Horizon: `horizonComparison`, `effectiveLimit` | Passed | [Passed (2)](https://github.com/h-lu/adaptive-control-minimax-state-peaks/actions/runs/52728695742) |
-| Correction: `oneCorrection` | [Resource-repaired proof (local)](formalization/evidence/CORRECTION-RESOURCE-LOCAL-VERDICT.json) | [Passed (1)](https://github.com/h-lu/adaptive-control-minimax-state-peaks/actions/runs/52869968464) |
-| Plane initial: `planeAttack`, `start` | Passed | [Passed (2)](https://github.com/h-lu/adaptive-control-minimax-state-peaks/actions/runs/52945922062) |
-| Plane: `plane`, `firstActions` | Passed | [Passed (2)](https://github.com/h-lu/adaptive-control-minimax-state-peaks/actions/runs/53153348584) |
-| Storage: `storage`, `branches` | Passed | [Passed (2)](https://github.com/h-lu/adaptive-control-minimax-state-peaks/actions/runs/53153348584) |
-
-The GitHub workflow calls the pinned Palomar reusable **full** verification workflow for seven selected principal targets. The six successful targets in the original run are unchanged. The six successful official results refer to their historical source commit. The original seven-target workflow remains available for manual dispatch; the separate Correction-only workflow runs the same pinned full verifier on the revised proof, without rerunning the six unchanged targets. The badges report their respective workflows, not Palomar registry admission. The isolated Plane initial workflow covers two additional official targets. The four resource-intensive targets share a large proof dependency graph and are not part of that run. They passed the pinned full comparator in a [separate official run](https://github.com/h-lu/adaptive-control-minimax-state-peaks/actions/runs/53153348584) using [exact proof source 295f99d](https://github.com/h-lu/adaptive-control-minimax-state-peaks/tree/295f99d0a86135dc1c7f4597e3721b65663c9dee/formalization); Lean, Con-Ron and NanoDa all accepted with no errors or warnings. Their source is on the verified branch rather than main. This completes official verification of the 13 selected principal targets across the recorded versions, not of all 145 frozen declarations. Neither local verification nor CI substitutes for external peer review.
-
-Check the current source inventory (the earlier frozen manifest is historical and retained unchanged):
-
-```sh
-cd formalization
-sha256sum -c evidence/CORRECTION-RESOURCE-SOURCE.sha256 --quiet
-```
-
-The original Lean code is Apache-2.0; manuscript licensing remains CC BY 4.0. See [license scope](LICENSE-SCOPE.md).
+The 13 results were verified across the linked source revisions; the four final proofs are retained on a separate branch. All 145 frozen declarations compiled locally, but official verification covers the 13 principal results only. The paper is unchanged. Code: Apache-2.0; paper: CC BY 4.0. [License scope](LICENSE-SCOPE.md).
 
 ## Proof method and reproducibility
 
