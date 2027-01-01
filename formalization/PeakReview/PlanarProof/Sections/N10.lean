@@ -1,8 +1,7 @@
 module
 
 import all Mathlib.Data.List.Sort
-public import PeakReview.PlanarProof.SectionBlocks
-public import PeakReview.Proofs.SecRule
+public import PeakReview.PlanarProof.SectionStaged
 
 /-! Rational pairs and split witnesses in the order of the frozen section roots. -/
 
@@ -131,9 +130,11 @@ def w10 : List SectionWitness :=
    .leaf ⟨false,0,-11,2,0,1⟩,
    .leaf ⟨false,0,-2,1,0,1⟩]
 
-theorem key10_block0 : Scan.scan controlled ⟨.capped,.mp,2,0⟩ (List.take 32 (List.take 64 (Lattice.pieces ⟨.capped,.mp,2,0⟩))) (List.take 32 (List.take 64 w10)) = true := by decide +kernel
+theorem key10_block0 : Scan.scan controlled ⟨.capped,.mp,2,0⟩ (List.take 32 (List.take 64 (Lattice.pieces ⟨.capped,.mp,2,0⟩))) (List.take 32 (List.take 64 w10)) = true := by
+  refine Staged.atIndex 25 ?_ ?_ ?_ ?_ ?_ ?_ <;> decide +kernel
 
-theorem key10_block32 : Scan.scan controlled ⟨.capped,.mp,2,0⟩ (List.drop 32 (List.take 64 (Lattice.pieces ⟨.capped,.mp,2,0⟩))) (List.drop 32 (List.take 64 w10)) = true := by decide +kernel
+theorem key10_block32 : Scan.scan controlled ⟨.capped,.mp,2,0⟩ (List.drop 32 (List.take 64 (Lattice.pieces ⟨.capped,.mp,2,0⟩))) (List.drop 32 (List.take 64 w10)) = true := by
+  refine Staged.atIndex 3 ?_ ?_ ?_ ?_ ?_ ?_ <;> decide +kernel
 
 theorem key10_block64 : Scan.scan controlled ⟨.capped,.mp,2,0⟩ (List.take 36 (List.drop 64 (Lattice.pieces ⟨.capped,.mp,2,0⟩))) (List.take 36 (List.drop 64 w10)) = true := by decide +kernel
 

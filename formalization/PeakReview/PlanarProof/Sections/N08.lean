@@ -1,8 +1,7 @@
 module
 
 import all Mathlib.Data.List.Sort
-public import PeakReview.PlanarProof.SectionBlocks
-public import PeakReview.Proofs.SecRule
+public import PeakReview.PlanarProof.SectionStaged
 
 /-! Rational pairs and split witnesses in the order of the frozen section roots. -/
 
@@ -77,7 +76,9 @@ def w08 : List SectionWitness :=
    .leaf ⟨false,0,-13,1,0,1⟩,
    .leaf ⟨false,0,-12,1,0,1⟩]
 
-theorem key08_block0 : Scan.scan controlled ⟨.capped,.mp,1,0⟩ (List.take 29 (Lattice.pieces ⟨.capped,.mp,1,0⟩)) (List.take 29 w08) = true := by decide +kernel
+theorem key08_block0 : Scan.scan controlled ⟨.capped,.mp,1,0⟩ (List.take 29 (Lattice.pieces ⟨.capped,.mp,1,0⟩)) (List.take 29 w08) = true := by
+  refine Staged.atIndex 26 ?_ ?_ ?_ ?_ ?_
+    (Staged.atIndex 1 ?_ ?_ ?_ ?_ ?_ ?_) <;> decide +kernel
 
 theorem key08_block29 : Scan.scan controlled ⟨.capped,.mp,1,0⟩ (List.drop 29 (Lattice.pieces ⟨.capped,.mp,1,0⟩)) (List.drop 29 w08) = true := by decide +kernel
 
